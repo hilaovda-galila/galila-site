@@ -17,6 +17,8 @@ export const site = {
   // כתובת ה-Web App של Google Apps Script ששומר את הנרשמים ל"חומרים להורדה" בגיליון של הלקוחה
   // (הקוד וההוראות: docs/leads-google-apps-script.gs).
   // כל עוד ריק – העמוד לא מוצג בתפריטים ולא נכנס לגוגל.
+  // מזהה המדידה של Google Analytics (חשבון הגוגל של גלילה, נכס galilagroup.com)
+  analyticsId: 'G-LGH7PM6JC7',
   leadsEndpoint: 'https://script.google.com/macros/s/AKfycbyhRE7ALAAIsbPaXZzn3TYzmXKQfYw7ER3zTdIHHHM5Q7315QXzlstxhwCOr8FgYCs/exec',
 }
 
