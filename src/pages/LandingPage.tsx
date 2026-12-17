@@ -64,7 +64,7 @@ export default function LandingPage({ page }: { page: Page }) {
               )}
               <Rich html={section.html} />
               {section.gallery && (
-                <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
+                <div className={`mt-6 grid grid-cols-2 gap-3 ${section.gallery.length === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
                   {section.gallery.map((photo, i, all) => (
                     <Img
                       key={photo.image}
