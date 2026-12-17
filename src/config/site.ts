@@ -4,8 +4,14 @@ export const site = {
   domain: 'galilagroup.com',
   // הכתובת הראשית ב-Vercel היא עם www; הכתובת בלי www מפנה אליה
   url: 'https://www.galilagroup.com',
-  phoneDisplay: '0549480868',
+  // הטלפון הראשי (גלית) – לכפתורי "שיחה טלפונית" ולנתונים לגוגל
+  phoneDisplay: '054-948-0868',
   phoneHref: 'tel:0549480868',
+  // שני הטלפונים, תמיד עם שם ותחום – כמו בפס התחתון של הקבצים להורדה. של הילה הוא גם הוואטסאפ
+  phones: [
+    { name: 'גלית ברנהולץ', short: 'גלית', role: 'ניתוח התנהגות', display: '054-948-0868', href: 'tel:0549480868' },
+    { name: 'הילה עובדה', short: 'הילה', role: 'טיפול רגשי', display: '050-438-7806', href: 'tel:0504387806' },
+  ],
   // מספר וואטסאפ בפורמט בינלאומי, ספרות בלבד
   whatsappNumber: '972504387806',
   email: 'galit36007@gmail.com',

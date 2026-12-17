@@ -34,9 +34,26 @@ export default function Contact({ intro = DEFAULT_INTRO, defaultArea = '' }: { i
   const [sent, setSent] = useState(false)
 
   // אין לאתר שרת: הטופס מרכיב הודעה ופותח אותה בוואטסאפ, והפונה שולח אותה בעצמו.
+  // במקביל הפרטים נשמרים בלשונית "פניות" בגיליון של גלילה (docs/leads-google-apps-script.gs),
+  // כדי שפנייה לא תאבד גם אם ההורה לא לחץ בסוף "שליחה" בוואטסאפ.
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
+    try {
+      navigator.sendBeacon(
+        site.leadsEndpoint,
+        new URLSearchParams({
+          type: 'contact',
+          name: String(data.get('name') ?? ''),
+          phone: String(data.get('phone') ?? ''),
+          area: String(data.get('area') ?? ''),
+          age: String(data.get('age') ?? ''),
+          page: decodeURIComponent(window.location.pathname),
+        }),
+      )
+    } catch {
+      // אם השמירה נכשלה, הוואטסאפ עדיין נפתח כרגיל
+    }
     const message = [
       'שלום, השארתי פרטים באתר של גלילה.',
       `שם מלא: ${data.get('name')}`,
@@ -87,6 +104,7 @@ export default function Contact({ intro = DEFAULT_INTRO, defaultArea = '' }: { i
             <button type="submit" className="btn cursor-pointer rounded-lg py-4 text-base hover:scale-100 hover:brightness-110 sm:col-span-2">
               שליחת פרטים
             </button>
+            <p className="text-sm text-ink/70 sm:col-span-2">הפרטים נשמרים אצלנו רק כדי לחזור אליכם.</p>
             {sent && (
               <p className="text-sm sm:col-span-2" role="status">
                 הפנייה נפתחה בוואטסאפ – נשאר רק ללחוץ שם על "שליחה". תודה!
@@ -98,9 +116,11 @@ export default function Contact({ intro = DEFAULT_INTRO, defaultArea = '' }: { i
         <div className="p-2 md:p-6">
           <h2 className="text-center text-[30px] leading-tight font-extrabold text-brand md:text-[34px]">פרטי התקשרות</h2>
           <ul className="mx-auto mt-5 w-fit">
-            <Detail icon={<PhoneIcon className={iconClass} />} href={site.phoneHref}>
-              {site.phoneDisplay}
-            </Detail>
+            {site.phones.map((phone) => (
+              <Detail key={phone.href} icon={<PhoneIcon className={iconClass} />} href={phone.href}>
+                {phone.name} ({phone.role}): <span dir="ltr">{phone.display}</span>
+              </Detail>
+            ))}
             <Detail icon={<FacebookIcon className={iconClass} />} href={site.facebook}>
               Facebook
             </Detail>

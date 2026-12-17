@@ -59,7 +59,11 @@ export default function Layout({ title, children, contactIntro, contactArea, con
           <Link to={paths.blog} className="hover:underline">בלוג</Link>
           {site.leadsEndpoint && <Link to={paths.downloads} className="hover:underline">חומרים להורדה בחינם</Link>}
           <Link to={paths.guides} className="hover:underline">קורסים מקוונים</Link>
-          <a href={site.phoneHref} className="hover:underline" dir="ltr">{site.phoneDisplay}</a>
+          {site.phones.map((phone) => (
+            <a key={phone.href} href={phone.href} className="hover:underline">
+              {phone.short}: <span dir="ltr">{phone.display}</span>
+            </a>
+          ))}
         </nav>
         <p className="mt-3 text-sm">© {new Date().getFullYear()} {site.name} – קבוצות חברתיות. כל הזכויות שמורות.</p>
       </footer>

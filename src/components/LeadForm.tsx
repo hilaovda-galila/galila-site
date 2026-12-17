@@ -88,9 +88,13 @@ export default function LeadForm({ submitLabel, onDone }: { submitLabel: string;
         </p>
       )}
       <p className="text-sm text-ink/70 sm:col-span-2">
-        הפרטים נשמרים אצלנו בלבד, ומשמשים רק למשלוח עדכונים ותכנים מגלילה. להסרה מרשימת התפוצה אפשר לכתוב לנו בכל עת לטלפון{' '}
-        <a href={site.phoneHref} className="text-brand-deep underline" dir="ltr">
-          {site.phoneDisplay}
+        הפרטים נשמרים אצלנו בלבד, ומשמשים רק למשלוח עדכונים ותכנים מגלילה. להסרה מרשימת התפוצה אפשר לכתוב לנו בכל עת: לגלית{' '}
+        <a href={site.phones[0].href} className="text-brand-deep underline" dir="ltr">
+          {site.phones[0].display}
+        </a>{' '}
+        או להילה{' '}
+        <a href={site.phones[1].href} className="text-brand-deep underline" dir="ltr">
+          {site.phones[1].display}
         </a>
         .
       </p>

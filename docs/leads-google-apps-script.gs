@@ -2,7 +2,8 @@
  * גלילה – רשימת הנרשמים ל"חומרים להורדה"
  *
  * הקוד הזה רץ בחשבון הגוגל של גלילה, מחובר לגיליון Google Sheets:
- * כל הורה שמשאיר פרטים בעמוד https://www.galilagroup.com/חומרים-להורדה/ נוסף אוטומטית כשורה בלשונית "נרשמים".
+ * כל הורה שמשאיר פרטים ב"חומרים להורדה" או ב"קורסים מקוונים" נוסף אוטומטית כשורה בלשונית "נרשמים",
+ * וכל פנייה מטופס "צרו קשר" (גם אם ההורה לא שלח בסוף את הוואטסאפ) נוספת ללשונית "פניות".
  * לא נשלחים מיילים.
  *
  * התקנה (פעם אחת):
@@ -17,16 +18,24 @@
 
 const SHEET_NAME = 'נרשמים'
 const HEADERS = ['תאריך', 'גיל הילד/ה', 'מאובחן/ת על הרצף', 'מייל', 'טלפון', 'עיר', 'אישור דיוור', 'נוסח האישור', 'עמוד']
+const CONTACTS_SHEET = 'פניות'
+const CONTACTS_HEADERS = ['תאריך', 'שם מלא', 'טלפון', 'אזור', 'גיל הילד/ה', 'עמוד']
 
 // מקבל את הפרטים מהטופס באתר
 function doPost(e) {
   const p = (e && e.parameter) || {}
+  // פנייה מטופס "צרו קשר": נשמרת כדי לחזור להורה (לא לדיוור), ולכן לא צריך אישור דיוור
+  if (p.type === 'contact') {
+    if (!p.phone) return json({ ok: false })
+    withLock(() =>
+      getSheet(CONTACTS_SHEET, CONTACTS_HEADERS).appendRow([new Date(), clean(p.name), asText(p.phone), clean(p.area), clean(p.age), clean(p.page)]),
+    )
+    return json({ ok: true })
+  }
   // בלי מייל או בלי אישור דיוור לא שומרים כלום
   if (!p.email || p.consent !== 'yes') return json({ ok: false })
-  const lock = LockService.getScriptLock()
-  lock.waitLock(10000)
-  try {
-    getSheet().appendRow([
+  withLock(() =>
+    getSheet(SHEET_NAME, HEADERS).appendRow([
       new Date(),
       clean(p.age),
       clean(p.diagnosed),
@@ -36,24 +45,34 @@ function doPost(e) {
       'כן',
       clean(p.consentText),
       clean(p.page),
-    ])
-  } finally {
-    lock.releaseLock()
-  }
+    ]),
+  )
   return json({ ok: true })
 }
 
-// הרצה ראשונה: יוצר את הלשונית "נרשמים" עם הכותרות (אפשר להריץ שוב בלי נזק)
+// הרצה ראשונה: יוצר את הלשוניות "נרשמים" ו"פניות" עם הכותרות (אפשר להריץ שוב בלי נזק)
 function setup() {
-  getSheet()
+  getSheet(SHEET_NAME, HEADERS)
+  getSheet(CONTACTS_SHEET, CONTACTS_HEADERS)
 }
 
-function getSheet() {
+// שתי פניות באותו רגע לא דורסות זו את זו
+function withLock(fn) {
+  const lock = LockService.getScriptLock()
+  lock.waitLock(10000)
+  try {
+    fn()
+  } finally {
+    lock.releaseLock()
+  }
+}
+
+function getSheet(name, headers) {
   const ss = SpreadsheetApp.getActiveSpreadsheet()
-  let sheet = ss.getSheetByName(SHEET_NAME)
+  let sheet = ss.getSheetByName(name)
   if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME)
-    sheet.appendRow(HEADERS)
+    sheet = ss.insertSheet(name)
+    sheet.appendRow(headers)
     sheet.setFrozenRows(1)
     sheet.setRightToLeft(true)
   }
