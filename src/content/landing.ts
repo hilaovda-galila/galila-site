@@ -11,7 +11,8 @@ export type LandingPage = {
   h1: string
   subtitle: string
   intro: string
-  sections: { h2: string; html: string }[]
+  // gallery: תמונות מהמקום (שם הקובץ מ-images.json ותיאור). רק תמונות שבהן אי אפשר לזהות את הילדים
+  sections: { h2: string; html: string; gallery?: { image: string; alt: string }[] }[]
   faq: { q: string; a: string }[]
   cta: string
 }

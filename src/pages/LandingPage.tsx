@@ -63,6 +63,20 @@ export default function LandingPage({ page }: { page: Page }) {
                 </div>
               )}
               <Rich html={section.html} />
+              {section.gallery && (
+                <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
+                  {section.gallery.map((photo, i, all) => (
+                    <Img
+                      key={photo.image}
+                      name={photo.image}
+                      alt={photo.alt}
+                      sizes="(min-width: 900px) 290px, 50vw"
+                      // בטלפון (שתי עמודות) תמונה אחרונה שנשארת לבד נפרסת לכל הרוחב
+                      className={`w-full rounded-xl object-cover ${i === all.length - 1 && all.length % 2 ? 'col-span-2 aspect-video md:col-span-1 md:aspect-[3/4]' : 'aspect-[3/4]'}`}
+                    />
+                  ))}
+                </div>
+              )}
               {isPlace && area && (
                 <p className="mt-4 flex flex-wrap gap-3">
                   <a href={mapsLink(area.address)} target="_blank" rel="noopener noreferrer" className="btn rounded-lg">

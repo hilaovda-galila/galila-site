@@ -314,6 +314,51 @@
       1024
     ]
   },
+  "/images/2026/12/hila-galit-kriger.jpg": {
+    "w": 953,
+    "h": 1271,
+    "variants": [
+      320,
+      640,
+      828
+    ]
+  },
+  "/images/2026/12/kriger-circle.jpg": {
+    "w": 1024,
+    "h": 767,
+    "variants": [
+      320,
+      640,
+      828
+    ]
+  },
+  "/images/2026/12/kriger-room-chairs.jpg": {
+    "w": 953,
+    "h": 1271,
+    "variants": [
+      320,
+      640,
+      828
+    ]
+  },
+  "/images/2026/12/kriger-window-kids.jpg": {
+    "w": 953,
+    "h": 1271,
+    "variants": [
+      320,
+      640,
+      828
+    ]
+  },
+  "/images/2026/12/kriger-yard.jpg": {
+    "w": 1024,
+    "h": 767,
+    "variants": [
+      320,
+      640,
+      828
+    ]
+  },
   "/images/replacements/pexels-28490731.jpg": {
     "w": 1600,
     "h": 1067,
