@@ -23,7 +23,8 @@ export default function LeadForm({ submitLabel, onDone }: { submitLabel: string;
       city: String(data.get('city') ?? ''),
       consent: data.get('consent') ? 'yes' : 'no',
       consentText: CONSENT_TEXT,
-      page: window.location.href,
+      // בגיליון רואים מאיזה עמוד הגיע הנרשם, בעברית קריאה (למשל /קורסים-מקוונים/)
+      page: decodeURIComponent(window.location.pathname),
     })
     try {
       // Google Apps Script לא מחזיר כותרות CORS לבקשה רגילה, ולכן no-cors: הבקשה נשלחת, ואת התשובה לא קוראים
