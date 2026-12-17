@@ -20,6 +20,7 @@
 
 - התוכנית: `seo/PLAN.md`. הדוח לאורך זמן: `seo/REPORT.md` (נוצר אוטומטית, לא לערוך ידנית).
 - `npm run seo:snapshot` — מדידה חודשית של האתר החי: בריאות טכנית, Lighthouse בנייד (דורש Chrome, כ-6 דקות), ונתוני Search Console אם קיים `seo/secrets/gsc-service-account.json` (לא נכנס ל-Git). `-- --no-lighthouse` לבדיקה מהירה.
+- **מבקרים**: Google Analytics (GA4, מזהה `site.analyticsId` = G-LGH7PM6JC7, בחשבון הגוגל של הלקוחה), נטען ב-`src/main.tsx` רק בדומיין החי ורק אחרי סיום טעינת העמוד. מיקומים וחיפושים: Search Console, הנכס `https://www.galilagroup.com/` (נכס הדומיין לא מאומת).
 - נתונים ידניים (מבקרים, כניסות מ-AI, פניות) נרשמים ב-`seo/metrics/manual.csv` כשהלקוחה שולחת אותם.
 - נתונים מובנים (schema.org) מוגדרים ב-`src/seo.ts` ונכנסים ל-HTML ב-`scripts/prerender.mjs`, שיוצר גם את `sitemap.xml`, `robots.txt` ו-`llms.txt`.
 - מודדים לפני שמשפרים: לא משנים משהו שמשפיע על המדדים בלי שיש שורת מדידה שקדמה לשינוי.
