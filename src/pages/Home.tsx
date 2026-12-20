@@ -8,7 +8,7 @@ import { PinIcon } from '../components/icons'
 import { areas, introVideo, shorts, youtubeChannel } from '../config/site'
 import { groupFormats, groupsTogether } from '../content/groups'
 import { home } from '../content'
-import { goals, parentSees, profile, withParents, workStories } from '../content/homeStory'
+import { goals, parentSees, profile, withParents, workCycle, workStories } from '../content/homeStory'
 import { testimonials } from '../content/testimonials'
 import { homeFaq } from '../content/homeFaq'
 
@@ -84,15 +84,28 @@ export default function Home() {
           <p>{profile.outro}</p>
         </div>
 
-        <h3 className="mt-12 mb-6 text-center text-[28px] leading-tight font-extrabold text-brand md:text-[32px]">כך זה נראה בפועל</h3>
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {workCycle.map((stage) => (
+            <div key={stage.title} className="rounded-2xl bg-sand p-6">
+              <h3 className="text-center text-[23px] leading-tight font-extrabold text-brand">{stage.title}</h3>
+              <ul className="mt-4 list-disc space-y-3 ps-5">
+                {stage.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="mt-14 mb-6 text-center text-[28px] leading-tight font-extrabold text-brand md:text-[32px]">וכשמשהו לא עובד, חושבות מחדש</h3>
+        <div className="grid gap-6 md:grid-cols-3">
           {workStories.map((item) => (
-            <article key={item.name} className="card flex flex-col p-6 md:p-8">
-              <h4 className="text-[23px] leading-tight font-extrabold">{item.name}</h4>
+            <article key={item.name} className="card flex flex-col p-6">
+              <h4 className="text-[21px] leading-tight font-extrabold">{item.name}</h4>
               <dl className="mt-4 grow space-y-3">
                 {[
                   ['מה ראינו', item.saw],
-                  ['מה החלטנו', item.decided],
+                  ['מה חשבנו שעומד מאחורי זה', item.thought],
                   ['מה עשינו', item.did],
                 ].map(([label, text]) => (
                   <div key={label}>
@@ -101,13 +114,15 @@ export default function Home() {
                   </div>
                 ))}
               </dl>
-              <a href={`/גלילה-קבוצות-חברתיות-2/#story-${item.story}`} className="mt-4 font-medium text-brand-deep underline hover:text-sky">
-                לסיפור המלא
-              </a>
+              {item.story && (
+                <a href={`/גלילה-קבוצות-חברתיות-2/#story-${item.story}`} className="mt-4 font-medium text-brand-deep underline hover:text-sky">
+                  לסיפור המלא
+                </a>
+              )}
             </article>
           ))}
         </div>
-        <p className="mt-5 text-center text-sm text-ink/70">כל השמות בדויים.</p>
+        <p className="mt-5 text-center text-sm text-ink/70">השמות בדויים, ופרטים שונו כדי לשמור על פרטיות הילדים.</p>
       </section>
 
       {/* השירותים שלנו */}
@@ -186,7 +201,7 @@ export default function Home() {
       <section className="mx-auto max-w-[1100px] px-5 py-10">
         <span id="6" />
         <h2 className="title text-center">{w['718463c'].text}</h2>
-        <p className="mx-auto mt-4 mb-10 max-w-[640px] text-center text-lg">אחת השאלות הראשונות היא פשוטה: מי יהיה שם עם הילד שלי? אז נכיר.</p>
+        <p className="mx-auto mt-4 mb-10 max-w-[640px] text-center text-lg">אחת השאלות הראשונות היא פשוטה: מי יהיה שם עם הילד שלי? אז נכיר. את כל הקבוצות אנחנו מנחות יחד, אחת מהעולם הרגשי ואחת מעולם ניתוח ההתנהגות.</p>
         <div className="grid gap-6 md:grid-cols-2">
           {team.map((member) => (
             <article key={member.name} className="card flex flex-col items-center p-6 text-center md:p-8">
@@ -200,6 +215,9 @@ export default function Home() {
             </article>
           ))}
         </div>
+        <blockquote className="mx-auto mt-8 max-w-[720px] text-center text-[21px] leading-snug font-semibold text-brand-deep">
+          "ביחד ולחוד אנחנו אוהבות לרדת לפרטים הקטנים, לנתח תהליכים ארוכים וליצור משמעות בחיים של ילדים."
+        </blockquote>
         <div className="mt-8 text-center">
           <a href="/הצוות-שלנו/" className="btn">
             עוד על הצוות
@@ -225,7 +243,7 @@ export default function Home() {
         <h2 id="parents-title" className="title text-center">שיתוף הפעולה איתכם</h2>
         <span className="divider mx-auto my-5" />
         <p className="mx-auto max-w-[680px] text-center text-lg">אנחנו מאמינות שתמיכה של כל המעגלים סביב הילד היא המפתח להצלחה.</p>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {withParents.map((item) => (
             <div key={item.title} className="card p-6 text-center">
               <h3 className="text-[22px] font-extrabold">{item.title}</h3>
@@ -267,7 +285,7 @@ export default function Home() {
             {[
               ['השאירו פרטים', 'שם מלא, טלפון, אזור וגיל הילד/ה.'],
               ['נחזור אליכם בשיחה טלפונית', 'שיחת הטלפון הראשונה ללא עלות.'],
-              ['מפגש היכרות', 'בשיחה נתאם יחד מפגש היכרות.'],
+              ['מפגש היכרות', 'נפגש עם הילד ונכיר אותו דרך משחק משותף, תנועה ומוזיקה.'],
             ].map(([title, text], i) => (
               <li key={title} className="card p-6">
                 <span className="mx-auto flex size-11 items-center justify-center rounded-full bg-brand text-lg font-extrabold text-ink">{i + 1}</span>
