@@ -29,7 +29,7 @@ export default function Tabs({ tabs, label }: { tabs: Tab[]; label: string }) {
 
   return (
     <div>
-      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-6">
+      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="grid grid-cols-2 gap-x-4 border-b border-ink/10 md:grid-cols-3 lg:grid-cols-6">
         {tabs.map((tab, i) => (
           <button
             key={tab.label}
@@ -43,8 +43,8 @@ export default function Tabs({ tabs, label }: { tabs: Tab[]; label: string }) {
             aria-selected={i === active}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className={`min-h-12 cursor-pointer rounded-xl border px-2 py-2 text-[17px] leading-tight font-semibold transition-colors ${
-              i === active ? 'border-brand bg-brand text-ink' : 'border-brand-soft bg-white text-brand-deep hover:bg-powder'
+            className={`min-h-12 cursor-pointer border-b-[3px] px-2 py-3 text-[17px] leading-tight font-semibold transition-colors ${
+              i === active ? 'border-brand text-ink' : 'border-transparent text-ink/70 hover:border-brand-soft hover:text-ink'
             }`}
           >
             {tab.label}
@@ -52,7 +52,7 @@ export default function Tabs({ tabs, label }: { tabs: Tab[]; label: string }) {
         ))}
       </div>
       {tabs.map((tab, i) => (
-        <div key={tab.label} role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} hidden={i !== active} tabIndex={0} className="card mt-4 p-5 md:p-9">
+        <div key={tab.label} role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} hidden={i !== active} tabIndex={0} className="pt-7 md:pt-10">
           {tab.content}
         </div>
       ))}

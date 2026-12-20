@@ -26,9 +26,9 @@ const placePhotos: Record<string, { name: string; alt: string; className: string
     className: 'aspect-[16/10] w-full bg-powder object-cover object-[50%_52%]',
   },
   'תל אביב': {
-    name: 'gymnasia-room.jpg',
-    alt: 'ילדים משחקים עם המנחה בחדר הפעילות בגימנסיה בתל אביב. פני הילדים מכוסות בסמיילי',
-    className: 'aspect-[16/10] w-full bg-powder object-cover object-[50%_32%]',
+    name: 'gymnasia-hand-in-hand.jpg',
+    alt: 'שתי ילדות מהקבוצה בתל אביב הולכות יד ביד, מצולמות מהגב',
+    className: 'aspect-[16/10] w-full bg-powder object-cover',
   },
 }
 
@@ -59,26 +59,25 @@ export default function Home() {
           </div>
         </div>
         <figure>
-          <Img name="galila-group-smiles.jpg" alt="הילה עובדה וגלית ברנהולץ מחייכות יחד עם שלושה ילדים מהקבוצה. פני הילדים מכוסות בסמיילי" loading="eager" fetchPriority="high" sizes="(min-width: 1200px) 600px, (min-width: 768px) 50vw, 92vw" className="aspect-[4/3] w-full rounded-3xl bg-powder object-cover" />
-          <figcaption className="mt-3 text-center text-base text-ink/75">הילה וגלית עם ילדים מהקבוצה. הפנים מכוסות, כדי לשמור על פרטיות הילדים.</figcaption>
+          <Img name="galila-steps.jpg" alt="הילה עובדה וגלית ברנהולץ יושבות מול ילדי הקבוצה ומדברות איתם. הילדים יושבים על המדרגות, מצולמים מהגב" loading="eager" fetchPriority="high" sizes="(min-width: 1200px) 600px, (min-width: 768px) 50vw, 92vw" className="aspect-[3/2] w-full rounded-3xl bg-powder object-cover" />
         </figure>
       </section>
 
       {/* מה ההורה חווה, ולמה הוקמה גלילה (במקום "אודותינו") */}
-      <section id="about" className="bg-sand px-5 py-10 md:py-20">
+      <section id="about" className="px-5 py-10 md:py-20">
         <span id="2" />
         <div className="mx-auto grid max-w-[1100px] items-center gap-8 md:grid-cols-2">
           <div>
-            <h2 className="text-center text-[36px] leading-tight font-bold text-ink md:text-[46px]">{parentSees.title}</h2>
-            <span className="divider mx-auto my-5" />
-            <div className="mx-auto max-w-[480px] space-y-4">
+            <h2 className="text-[36px] leading-tight font-bold text-ink md:text-[46px]">{parentSees.title}</h2>
+            <span className="divider my-5" />
+            <div className="max-w-[480px] space-y-4">
               {parentSees.text.map((line) => (
                 <p key={line}>{line}</p>
               ))}
               <p className="font-semibold">{parentSees.answer}</p>
             </div>
           </div>
-          <Img name="gymnasia-walk.jpg" alt="ילדות וילדים מהקבוצה הולכים יחד בשביל, שתיים מהן יד ביד. מצולמים מהגב" loading="eager" sizes="(min-width: 768px) 530px, 100vw" className="aspect-[4/5] max-h-[560px] w-full rounded-3xl bg-powder object-cover object-[50%_70%]" />
+          <Img name="galila-walk-together.jpg" alt="ילדי הקבוצה הולכים יחד עם גלית לאור השקיעה, שניים מהם יד ביד. מצולמים מהגב" loading="eager" sizes="(min-width: 768px) 530px, 100vw" className="aspect-[4/5] max-h-[560px] w-full rounded-3xl bg-powder object-cover object-top" />
         </div>
       </section>
 
@@ -117,7 +116,7 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <a href={area.page} className="btn mt-5">
+                  <a href={area.page} className="link mt-4">
                     כל הפרטים על הקבוצה ב{area.name}
                   </a>
                   <a
@@ -170,7 +169,7 @@ export default function Home() {
               <div className="size-[92px] shrink-0 md:size-[170px] overflow-hidden rounded-full bg-powder ring-4 ring-brand-soft/50">
                 <Img name={w[member.image].image} alt={w[member.name].text} sizes="170px" className="size-full object-cover object-top" />
               </div>
-              <h3 className="text-[28px] leading-tight md:text-[30px] font-semibold text-brand">
+              <h3 className="text-[28px] leading-tight md:text-[30px] font-semibold text-ink">
                 <a href={member.href} className="inline-flex min-h-11 items-center hover:text-sky">{w[member.name].text}</a>
               </h3>
               </div>
