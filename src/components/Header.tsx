@@ -46,7 +46,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="rounded-[3px] bg-sun p-1.5 text-ink transition-colors hover:bg-brand-soft lg:hidden"
+          className="flex size-11 items-center justify-center rounded-[3px] bg-sun text-ink transition-colors hover:bg-brand-soft lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? 'סגירת תפריט' : 'פתיחת תפריט'}
@@ -64,7 +64,7 @@ export default function Header() {
             event.preventDefault()
             form.scrollIntoView()
           }}
-          className="btn shrink-0 px-2.5 py-2.5 text-sm font-extrabold md:px-6 md:py-3 md:text-[15px]">
+          className="btn inline-flex min-h-11 shrink-0 items-center px-3 py-2 text-base font-extrabold md:px-6">
           ליצירת קשר
         </a>
       </div>

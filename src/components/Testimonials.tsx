@@ -21,13 +21,13 @@ function Card({ item, colorIndex }: { item: Testimonial; colorIndex: number }) {
         <path d="M10 7H6a3 3 0 0 0-3 3v4h5v3H5v2h3a2 2 0 0 0 2-2V7Zm11 0h-4a3 3 0 0 0-3 3v4h5v3h-3v2h3a2 2 0 0 0 2-2V7Z" />
       </svg>
       <div className="mt-3 grow">
-        <blockquote className={`text-[17px] leading-relaxed ${long && !expanded ? 'line-clamp-6' : ''}`}>{item.text}</blockquote>
+        <blockquote className={`text-[17px] leading-relaxed md:text-lg ${long && !expanded ? 'line-clamp-6' : ''}`}>{item.text}</blockquote>
         {long && (
           <button
             type="button"
             onClick={() => setExpanded(!expanded)}
             aria-expanded={expanded}
-            className="mt-2 cursor-pointer text-[15px] font-medium text-brand-deep underline hover:text-sky"
+            className="link mt-1 cursor-pointer"
           >
             {expanded ? 'הצגה מקוצרת' : 'להמשך קריאה'}
           </button>
@@ -42,7 +42,7 @@ function Card({ item, colorIndex }: { item: Testimonial; colorIndex: number }) {
         </span>
         <span>
           <span className="block font-semibold">{item.name}</span>
-          {item.title && <span className="block text-sm text-ink/70">{item.title}</span>}
+          {item.title && <span className="block text-base text-ink/75">{item.title}</span>}
         </span>
       </figcaption>
     </figure>
@@ -92,7 +92,7 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
           <ChevronIcon className="size-6 rotate-180" />
         </button>
       </div>
-      <p className="mt-1 text-center text-sm text-ink/60 md:hidden" aria-hidden="true">
+      <p className="mt-1 text-center text-base text-ink/75 md:hidden" aria-hidden="true">
         החליקו לצדדים להמלצות נוספות
       </p>
     </div>

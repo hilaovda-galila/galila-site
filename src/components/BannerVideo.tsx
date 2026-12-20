@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ENDED, PLAYING, mountPlayer } from './youtube'
+import { ENDED, PLAYING, mountPlayer, type Player } from './youtube'
 
 // סרטון הפתיחה בראש עמוד הבית: רצועה רחבה שמתנגנת בלופ, בלי קול ובלי לחיצה
 // (דפדפנים מרשים ניגון אוטומטי רק כשהסרטון מושתק). הכפתור פותח את הסרטון המלא עם קול.
@@ -8,6 +8,14 @@ export default function BannerVideo({ id, title }: { id: string; title: string }
   const [full, setFull] = useState(false)
   // תמונת הפתיחה נשארת עד שהסרטון באמת מתנגן – אם הדפדפן חוסם ניגון אוטומטי, רואים תמונה ולא מסך שחור
   const [started, setStarted] = useState(false)
+  // כפתור עצירה, למי שתנועה ברקע מפריעה לו (תקן נגישות 2.2.2). בעצירה חוזרים לתמונה
+  const player = useRef<Player | null>(null)
+  const [paused, setPaused] = useState(false)
+  const togglePause = () => {
+    if (paused) player.current?.playVideo()
+    else player.current?.pauseVideo()
+    setPaused(!paused)
+  }
 
   useEffect(() => {
     if (full || !holder.current) return
@@ -35,6 +43,7 @@ export default function BannerVideo({ id, title }: { id: string; title: string }
         { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, disablekb: 1, loop: 1, playlist: id },
         {
           onReady: ({ target }) => {
+            player.current = target
             target.mute()
             target.playVideo()
           },
@@ -100,19 +109,31 @@ export default function BannerVideo({ id, title }: { id: string; title: string }
         ref={holder}
         aria-hidden="true"
         className={`pointer-events-none absolute inset-x-0 top-0 aspect-video w-full transition-opacity duration-700 [&_iframe]:size-full ${
-          started ? 'opacity-100' : 'opacity-0'
+          started && !paused ? 'opacity-100' : 'opacity-0'
         }`}
       />
       <button
         type="button"
         onClick={() => setFull(true)}
-        className="absolute start-3 bottom-3 flex cursor-pointer items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-ink shadow-md transition-transform hover:scale-105 md:start-5 md:bottom-5 md:text-base"
+        className="absolute start-3 bottom-3 flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-base font-semibold text-ink shadow-md transition-transform hover:scale-105 md:start-5 md:bottom-5 md:text-base"
       >
         <svg viewBox="0 0 24 24" fill="currentColor" className="size-5 text-brand" aria-hidden="true">
           <path d="M8 5v14l11-7z" />
         </svg>
         לצפייה בסרטון המלא עם קול
       </button>
+      {started && (
+        <button
+          type="button"
+          onClick={togglePause}
+          className="absolute end-3 bottom-3 flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-base font-semibold text-ink shadow-md md:end-5 md:bottom-5"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" className="size-5 text-brand" aria-hidden="true">
+            <path d={paused ? 'M8 5v14l11-7z' : 'M6 5h4v14H6zM14 5h4v14h-4z'} />
+          </svg>
+          {paused ? 'הפעלת הסרטון' : 'עצירת הסרטון'}
+        </button>
+      )}
     </div>
   )
 }

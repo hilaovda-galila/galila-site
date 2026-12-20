@@ -94,7 +94,15 @@
 
   body {
     @apply bg-cream font-sans text-ink;
-    line-height: 1.5;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.125rem;
+      line-height: 1.6;
+    }
   }
 
   :focus-visible {
@@ -115,7 +123,23 @@
   }
 
   .btn {
-    @apply inline-block rounded-[3px] bg-brand px-6 py-3 text-center text-[15px] leading-none font-semibold text-ink transition-transform duration-300 hover:scale-110;
+    @apply inline-block rounded-[3px] bg-brand px-6 py-3.5 text-center text-[17px] leading-tight font-semibold text-ink transition-transform duration-300 hover:scale-110;
+  }
+
+  /* קישור עצמאי (לא בתוך משפט): שטח לחיצה בגובה 44px לפחות, שיהיה נוח לאצבע */
+  .link {
+    @apply inline-flex min-h-11 items-center font-medium text-brand-deep underline hover:text-sky;
+  }
+
+  /* בטלפון: כרטיסים זה לצד זה שמחליקים לצדדים (קצה הכרטיס הבא מציץ); במחשב – רשת רגילה.
+     בלי scroll-snap: הוא מזיז את הרצועה בטעינה ומשבש את מדידת המהירות (LCP) */
+  .swipe {
+    /* relative: כדי שטקסט נסתר לקוראי מסך בכרטיסים שמחוץ למסך לא ירחיב את העמוד */
+    @apply relative max-md:-mx-5 max-md:flex max-md:items-start max-md:gap-4 max-md:overflow-x-auto max-md:px-5 max-md:pb-4;
+    scrollbar-width: none;
+  }
+  .swipe > * {
+    @apply max-md:w-[84%] max-md:shrink-0;
   }
 
   .divider {
@@ -124,6 +148,14 @@
 
   .card {
     @apply rounded-2xl border border-brand-soft/60 bg-white shadow-[0_4px_18px_rgba(236,99,148,0.1)];
+  }
+
+  /* ארבעת התחומים: בטלפון כרטיס אחד עם קווי הפרדה, במחשב כרטיס לכל תחום */
+  .goals {
+    @apply max-md:rounded-2xl max-md:border max-md:border-brand-soft/60 max-md:bg-white max-md:shadow-[0_4px_18px_rgba(236,99,148,0.1)];
+  }
+  .goal {
+    @apply md:rounded-2xl md:border md:border-brand-soft/60 md:bg-white md:shadow-[0_4px_18px_rgba(236,99,148,0.1)];
   }
 
   /* אפקט גלילה: בפריסת שתי עמודות, העמודה הקצרה נשארת במסך ו"מלווה" את הגלילה לאורך
@@ -187,6 +219,7 @@
   }
   .rich a {
     @apply font-medium text-brand-deep underline;
+    overflow-wrap: anywhere; /* כתובת ארוכה נשברת לשורות ולא מרחיבה את העמוד בטלפון */
   }
   .rich blockquote {
     @apply border-s-[3px] border-sun ps-4;
