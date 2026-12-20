@@ -245,7 +245,7 @@ export default function Home() {
       <section className="mx-auto max-w-[1100px] px-5 py-14" aria-labelledby="parents-title">
         <h2 id="parents-title" className="title text-center">שיתוף הפעולה איתכם</h2>
         <span className="divider mx-auto my-5" />
-        <p className="mx-auto max-w-[680px] text-center text-lg">אנחנו מאמינות שתמיכה של כל המעגלים סביב הילד היא המפתח להצלחה.</p>
+        <p className="mx-auto max-w-[680px] text-center text-lg">אתם מלווים את הילד לאורך כל החיים, ואתם יודעים עליו הכי הרבה. לכן אתם העמיתים שלנו בתהליך הלמידה שלו. אנחנו מאמינות שתמיכה של כל המעגלים סביב הילד היא המפתח להצלחה.</p>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {withParents.map((item) => (
             <div key={item.title} className="card p-6 text-center">
