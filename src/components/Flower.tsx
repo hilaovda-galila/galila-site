@@ -43,6 +43,16 @@ export function FlowerMark({ className = '' }: { className?: string }) {
   return <img src="/images/brand/flower.webp" alt="" width={440} height={440} decoding="async" className={className} />
 }
 
+// המילה "גלילה" בכתב של הלוגו, ומתחתיה "קבוצות חברתיות"
+export function BrandName({ className = '', textClass = '' }: { className?: string; textClass?: string }) {
+  return (
+    <span className="flex flex-col items-center">
+      <img src="/images/brand/name.webp" alt="גלילה" width={392} height={119} decoding="async" className={`h-auto ${className}`} />
+      <span className={`leading-tight font-semibold whitespace-nowrap text-ink ${textClass}`}>קבוצות חברתיות</span>
+    </span>
+  )
+}
+
 // הפרח שנפתח בשאלון: כל תשובה ממלאת עלה, ובתשובה המסכמת נדלק התשיעי ונפתח הלב – הפרח השלם של הלוגו
 export function QuizFlower({ lit, center, className = '' }: { lit: number; center?: string; className?: string }) {
   const open = lit >= PETALS

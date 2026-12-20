@@ -44,10 +44,10 @@ export default function GroupTabs() {
           ),
         },
         {
-          label: 'היכרות עם הילד',
+          label: 'התאמה אישית לילד',
           content: (
             <>
-              <h3 className={heading}>איך אנחנו מכירות את הילד</h3>
+              <h3 className={heading}>איך אנחנו מכוונות את עצמנו לכל ילד</h3>
               <p className="mt-3 max-w-[760px]">{profile.intro}</p>
               <ul className="my-4 grid gap-2 md:grid-cols-2 md:gap-3">
                 {profile.questions.map((question) => (
@@ -143,10 +143,10 @@ export default function GroupTabs() {
           ),
         },
         {
-          label: 'איתכם, ההורים',
+          label: 'תקשורת עם ההורים',
           content: (
             <>
-              <h3 className={heading}>שיתוף הפעולה איתכם</h3>
+              <h3 className={heading}>התקשורת שלנו עם ההורים</h3>
               <p className="mt-3 max-w-[760px]">אתם מלווים את הילד לאורך כל החיים, ואתם יודעים עליו הכי הרבה. לכן אתם העמיתים שלנו בתהליך הלמידה שלו. אנחנו מאמינות שתמיכה של כל המעגלים סביב הילד היא המפתח להצלחה.</p>
               <div className="mt-4 grid gap-4 md:grid-cols-3 md:gap-8">
                 {withParents.map((item) => (

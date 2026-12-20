@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { QuizFlower } from '../components/Flower'
 import Layout from '../components/Layout'
 import { site, whatsappLink } from '../config/site'
-import { decide, diagnosisNotes, fitQuiz, isHurting, painLines, questions, results, safetyNote, type Answers } from '../content/fitQuiz'
+import { decide, diagnosisNotes, fitQuiz, humble, painLines, questions, results, safetyNotes, UNSURE, type Answers, youngNote, type Question } from '../content/fitQuiz'
 
 // "מה יעזור לילד שלכם למצוא חבר?" – שאלה אחת בכל פעם, ובסוף תשובה כתובה.
 // הכול קורה בדפדפן של ההורה: שום תשובה לא נשמרת ולא נשלחת, אלא אם ההורה בוחר לשלוח בוואטסאפ.
@@ -29,9 +29,24 @@ export default function FitQuiz() {
 
   const done = step === questions.length
   const question = questions[step]
+  const picked = (question && answers[question.id]) ?? []
+
+  // שאלה עם תשובה אחת עוברת הלאה לבד; בשאלה עם כמה תשובות מסמנים ולוחצים "המשך"
+  const choose = (q: Question, id: string) => {
+    if (!q.multi) {
+      setAnswers({ ...answers, [q.id]: [id] })
+      go(step + 1)
+      return
+    }
+    setAnswers((prev) => {
+      const now = prev[q.id] ?? []
+      if (now.includes(id)) return { ...prev, [q.id]: now.filter((x) => x !== id) }
+      return { ...prev, [q.id]: id === UNSURE ? [UNSURE] : [...now.filter((x) => x !== UNSURE), id] }
+    })
+  }
 
   return (
-    <Layout title={fitQuiz.metaTitle} contact={false}>
+    <Layout floatOnPhone={false} title={fitQuiz.metaTitle} contact={false}>
       <section className="bg-sand px-5 py-10 md:py-16">
         <div className="mx-auto max-w-[760px]">
           <header className="text-center">
@@ -49,29 +64,40 @@ export default function FitQuiz() {
                 <p className="text-center text-base text-ink/75">
                   שאלה {step + 1} מתוך {questions.length}
                 </p>
-                <h2 id="quiz-q" ref={heading} tabIndex={-1} className="mt-3 text-center text-[26px] leading-tight md:text-[32px]">
+                <h2 id="quiz-q" ref={heading} tabIndex={-1} className="mt-3 text-center text-[26px] outline-none leading-tight md:text-[32px]">
                   {question.q}
                 </h2>
-                {question.hint && <p className="mt-2 text-center text-ink/75">{question.hint}</p>}
-                <div role="group" aria-labelledby="quiz-q" className="mt-6 grid gap-3">
-                  {question.options.map((option, i) => {
-                    const chosen = answers[question.id] === i
+                {question.multi && <p className="mt-2 text-center text-ink/75">עברו על הרשימה וסמנו מה שמוכר לכם. גם תשובה אחת מספיקה.</p>}
+                <div role="group" aria-labelledby="quiz-q" className={`mt-6 grid gap-2.5 ${question.multi ? 'md:grid-cols-2' : ''}`}>
+                  {question.options.map((option) => {
+                    const chosen = picked.includes(option.id)
                     return (
+                      <Fragment key={option.id}>
+                      {option.head && <p className="mt-6 text-[20px] leading-tight font-extrabold text-brand-deep first:mt-0 md:col-span-2">{option.head}</p>}
                       <button
-                        key={option.label}
                         type="button"
                         aria-pressed={chosen}
-                        onClick={() => {
-                          setAnswers({ ...answers, [question.id]: i })
-                          go(step + 1)
-                        }}
-                        className={`min-h-14 cursor-pointer rounded-xl border px-5 py-3 text-start font-medium transition-colors ${chosen ? 'border-brand-deep bg-powder' : 'border-brand bg-white hover:bg-powder'}`}
+                        onClick={() => choose(question, option.id)}
+                        className={`flex min-h-13 cursor-pointer items-center gap-3 rounded-xl border px-4 py-2.5 text-start leading-snug font-medium transition-colors ${chosen ? 'border-brand-deep bg-powder ring-1 ring-brand-deep' : 'border-brand-soft bg-white hover:bg-powder'}`}
                       >
+                        {question.multi && (
+                          <span aria-hidden="true" className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-ink text-sm font-extrabold ${chosen ? 'bg-sun' : 'bg-white'}`}>
+                            {chosen ? '✓' : ''}
+                          </span>
+                        )}
                         {option.label}
                       </button>
+                      </Fragment>
                     )
                   })}
                 </div>
+                {question.multi && (
+                  <div className={`mt-6 text-center ${picked.length ? 'max-md:sticky max-md:bottom-0 max-md:z-20 max-md:-mx-6 max-md:bg-white/95 max-md:py-3' : ''}`}>
+                    <button type="button" disabled={picked.length === 0} onClick={() => go(step + 1)} className="btn min-w-[200px] cursor-pointer disabled:cursor-not-allowed disabled:bg-powder disabled:text-ink/75">
+                      {picked.length === 0 ? 'סמנו לפחות תשובה אחת' : 'המשך'}
+                    </button>
+                  </div>
+                )}
                 {step > 0 && (
                   <button type="button" onClick={() => go(step - 1)} className="link mt-5 cursor-pointer">
                     חזרה לשאלה הקודמת
@@ -99,56 +125,72 @@ type ResultProps = {
 }
 
 function Result({ answers, note, setNote, heading, restart }: ResultProps) {
-  const result = results[decide(answers)]
-  const seen = questions.flatMap((q) => q.options[answers[q.id] ?? -1]?.seen ?? [])
+  const id = decide(answers)
+  const result = results[id]
+  const chosen = (q: Question) => q.options.filter((option) => answers[q.id]?.includes(option.id))
+  const seen = questions.flatMap((q) => chosen(q).flatMap((option) => option.seen ?? []))
+  // עד שלוש מחשבות, כדי לא להעמיס
+  const maybe = questions.flatMap((q) => chosen(q).flatMap((option) => option.maybe ?? [])).slice(0, 3)
+  const painLine = painLines[answers.pain?.[0] ?? '']
+  const diagnosisNote = diagnosisNotes[answers.diagnosis?.[0] ?? '']
   const message = [
     'שלום, מילאתי את השאלון באתר של גלילה.',
     `הכיוון שקיבלתי: ${result.title}`,
     '',
-    ...questions.map((q) => `${q.q} ${q.options[answers[q.id] ?? -1]?.label ?? ''}`),
+    ...questions.map((q) => `${q.q} ${chosen(q).map((option) => option.label).join('; ')}`),
     ...(note.trim() ? ['', `חשוב לי שתדעו: ${note.trim()}`] : []),
   ].join('\n')
 
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-medium text-brand-deep">כיוון ראשוני לחשיבה</p>
-        <h2 ref={heading} tabIndex={-1} className="mt-1 text-[30px] leading-tight md:text-[38px]">
+        <p className="text-center font-medium text-brand-deep">כיוון ראשוני לחשיבה</p>
+        <h2 ref={heading} tabIndex={-1} className="mt-1 text-center text-[30px] leading-tight outline-none md:text-[38px]">
           {result.title}
         </h2>
       </div>
-      {isHurting(answers) && <p className="rounded-2xl border-2 border-brand-deep bg-white p-5 font-medium">{safetyNote}</p>}
-      {decide(answers) !== 'diagnosis' && diagnosisNotes[answers.diagnosis ?? 0] && (
-        <p className="rounded-2xl bg-sun/30 p-5">{diagnosisNotes[answers.diagnosis ?? 0]}</p>
+      {safetyNotes(answers).map((line) => (
+        <p key={line} className="rounded-2xl border-2 border-brand-deep bg-white p-5 font-medium">
+          {line}
+        </p>
+      ))}
+      <p>{humble}</p>
+      {answers.age?.includes('young') && id !== 'young' && <p className="rounded-2xl bg-sun/30 p-5">{youngNote}</p>}
+      {id !== 'diagnosis' && diagnosisNote && (
+        <p className="rounded-2xl bg-sun/30 p-5">{diagnosisNote}</p>
       )}
       <div>
-        <h3 className="text-[21px]">מה סיפרתם לנו</h3>
-        <ul className="mt-2 list-disc space-y-1 ps-5">
-          {seen.map((line) => (
-            <li key={line}>{line}.</li>
-          ))}
-        </ul>
-        {answers.pain !== undefined && <p className="mt-3">{painLines[answers.pain]}</p>}
+        {painLine && <p>{painLine}</p>}
+        {seen.length > 0 && (
+          <details className="mt-2">
+            <summary className="link cursor-pointer">לראות מה סימנתם</summary>
+            <ul className="mt-2 list-disc space-y-1 ps-5">
+              {seen.map((line) => (
+                <li key={line}>{line}.</li>
+              ))}
+            </ul>
+          </details>
+        )}
       </div>
       <div>
-        <h3 className="text-[21px]">מה אולי עומד מאחורי זה</h3>
+        <h3 className="text-[21px]">מה יכול לעמוד מאחורי זה</h3>
         <p className="mt-2">{result.behind}</p>
+        {maybe.map((line) => (
+          <p key={line} className="mt-2">
+            {line}
+          </p>
+        ))}
       </div>
       <div>
-        <h3 className="text-[21px]">מה נראה לנו שיכול להתאים עכשיו, ולמה</h3>
+        <h3 className="text-[21px]">מה כדאי לשקול</h3>
         <p className="mt-2">{result.why}</p>
       </div>
       <div className="rounded-2xl bg-powder p-5">
-        <h3 className="text-[21px]">מה אפשר לנסות כבר השבוע</h3>
+        <h3 className="text-[21px]">מה אפשר לנסות בבית</h3>
         <p className="mt-2">{result.home}</p>
       </div>
-      {result.story && (
-        <Link to={result.story.href} className="link">
-          {result.story.text}
-        </Link>
-      )}
       <div className="border-t border-brand-soft/60 pt-6">
-        <p>{result.cta}</p>
+        <p className="text-[21px] leading-snug font-bold">{result.cta}</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {site.phones.map((phone) => (
             <a key={phone.href} href={phone.href} className="btn">
@@ -166,6 +208,13 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
             לכתוב לנו בוואטסאפ, בלי לשלוח את התשובות
           </a>
         </p>
+        {result.story && (
+          <p className="text-center">
+            <Link to={result.story.href} className="link">
+              {result.story.text}
+            </Link>
+          </p>
+        )}
         <div className="mt-6 border-t border-brand-soft/60 pt-6">
           <h3 className="text-[21px]">רוצים שנקרא את התשובות לפני השיחה?</h3>
           <label className="mt-3 block">

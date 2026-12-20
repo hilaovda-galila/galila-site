@@ -1,7 +1,7 @@
 import BannerVideo from '../components/BannerVideo'
 import Blocks, { Rich } from '../components/Blocks'
 import GroupTabs from '../components/GroupTabs'
-import { Arch, FlowerMark, FlowerPhoto, QuizFlower } from '../components/Flower'
+import { Arch, BrandName, FlowerMark, FlowerPhoto, QuizFlower } from '../components/Flower'
 import Img from '../components/Img'
 import Layout from '../components/Layout'
 import ReadMore from '../components/ReadMore'
@@ -39,14 +39,15 @@ export default function Home() {
       </section>
 
       {/* פתיח: למי אנחנו ומה הצעד הבא */}
-      <section className="mx-auto max-w-[1000px] px-5 pt-8 pb-12 text-center md:pb-24 lg:pt-5">
-        <h1>
-          <span className="block text-[36px] leading-[1.12] font-extrabold md:text-[60px]">{w['4d9b430'].text}</span>
+      <section className="mx-auto max-w-[1000px] px-5 pt-5 pb-12 text-center md:pb-24 lg:pt-1">
+        <BrandName className="w-[170px] md:w-[210px]" textClass="mt-1 text-[22px] md:text-[26px]" />
+        <h1 className="mt-5">
+          <span className="block text-[32px] leading-[1.14] font-extrabold md:text-[48px]">{w['4d9b430'].text}</span>
           <span className="sr-only"> – </span>
-          <span className="mt-5 block text-[21px] leading-snug font-medium text-brand-deep md:text-[28px]">{w['c7af937'].text}</span>
+          <span className="mt-3 block text-[21px] leading-snug font-medium text-brand-deep md:text-[28px]">{w['c7af937'].text}</span>
         </h1>
         <p className="mx-auto mt-4 max-w-[640px] md:text-[21px]">{w['20fdeab'].html?.replace(/<[^>]+>|🌈/g, '').trim()}.</p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-x-7 gap-y-2 md:flex-row">
+        <div className="mt-6 flex flex-col items-center justify-center gap-x-7 gap-y-2 md:flex-row">
           <a href="#contact" className="btn px-9 py-4 md:text-[19px]">
             {CTA}
           </a>

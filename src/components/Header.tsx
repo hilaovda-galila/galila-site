@@ -1,10 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { navLinks, site } from '../config/site'
-import Img, { imageSrc } from './Img'
+import { BrandName, FlowerMark } from './Flower'
 import { MenuIcon } from './icons'
-
-const LOGO = 'לוגו-רקע-שקוף-2.png'
 
 function NavItem({ href, label, className, onClick }: { href: string; label: string; className: string; onClick?: () => void }) {
   // עוגנים בעמוד הבית הם קישורים רגילים; עמודים אחרים עוברים דרך הראוטר
@@ -28,13 +26,11 @@ export default function Header() {
 
   return (
     <header id="1" className="relative z-10 border-b-2 border-white/25 bg-cream">
-      <div className="mx-auto flex max-w-site items-center justify-between gap-3 px-3 py-2">
-        <Link to="/" aria-label={`${site.name} – לעמוד הבית`} className="shrink-0">
-          {imageSrc(LOGO) ? (
-            <Img name={LOGO} alt="גלילה – קבוצות חברתיות" loading="eager" sizes="99px" className="w-[73px] md:w-[99px]" />
-          ) : (
-            <span className="text-3xl font-extrabold text-brand">{site.name}</span>
-          )}
+      <div className="mx-auto flex max-w-site items-center justify-between gap-2 px-3 py-2 md:gap-3">
+        <Link to="/" aria-label={`${site.name}, קבוצות חברתיות – לעמוד הבית`} className="flex shrink-0 items-center gap-1.5 md:gap-2.5">
+          {/* הלוגו לרוחב: הפרח, ולידו השם בגודל שאפשר לקרוא */}
+          <FlowerMark className="size-[44px] max-[359px]:size-[34px] md:size-[64px]" />
+          <BrandName className="w-[76px] max-[359px]:w-[62px] md:w-[104px]" textClass="mt-0.5 text-[12px] max-[359px]:text-[10px] md:text-[16px]" />
         </Link>
 
         {/* קישורים נקיים: שורה אחת במסך רחב, 4 בשורה במסך בינוני */}

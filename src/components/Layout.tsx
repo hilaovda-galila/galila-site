@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { areas, paths, site, whatsappLink } from '../config/site'
 import { fitQuiz } from '../content/fitQuiz'
 import Contact from './Contact'
+import { BrandName } from './Flower'
 import Header from './Header'
 import { WhatsAppIcon } from './icons'
 
@@ -14,9 +15,11 @@ type Props = {
   // האזור שמסומן מראש בטופס (בעמודי הערים)
   contactArea?: string
   contact?: boolean
+  // בשאלון, בטלפון: כפתור הוואטסאפ הצף מסתיר תשובות, ויש שם קישורי וואטסאפ בסוף
+  floatOnPhone?: boolean
 }
 
-export default function Layout({ title, children, contactIntro, contactArea, contact = true }: Props) {
+export default function Layout({ title, children, contactIntro, contactArea, contact = true, floatOnPhone = true }: Props) {
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
@@ -44,6 +47,9 @@ export default function Layout({ title, children, contactIntro, contactArea, con
 
       {/* פוטר: הקבוצות בכל עיר (שם, כתובת, יום) וקישורים לעמודים המרכזיים – עוזר גם לגוגל להבין את מבנה האתר */}
       <footer className="bg-brand px-5 pt-10 pb-24 text-ink md:pb-10">
+        <div className="mb-8">
+          <BrandName className="w-[150px]" textClass="mt-1 text-[19px]" />
+        </div>
         <div className="mx-auto grid max-w-[1100px] gap-8 text-center md:grid-cols-3 md:text-start [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline-offset-2 [&_a:hover]:underline">
           <div>
             <p className="text-lg font-extrabold">הקבוצות שלנו</p>
@@ -96,7 +102,7 @@ export default function Layout({ title, children, contactIntro, contactArea, con
         target="_blank"
         rel="noopener noreferrer"
         aria-label="צ'אט בוואטסאפ"
-        className="fixed end-5 bottom-[15px] z-30 rounded-full bg-whatsapp p-3 text-white shadow-md transition-transform hover:scale-110 md:end-[30px] md:bottom-[45px]"
+        className={`fixed end-5 bottom-[15px] z-30 rounded-full bg-whatsapp p-3 text-white shadow-md transition-transform hover:scale-110 md:end-[30px] md:bottom-[45px] ${floatOnPhone ? '' : 'max-md:hidden'}`}
       >
         <WhatsAppIcon className="size-8 md:size-[42px]" />
       </a>
