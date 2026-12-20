@@ -64,7 +64,7 @@ export default function Home() {
               <p className="font-semibold">{parentSees.answer}</p>
             </div>
           </div>
-          <Img name="kriger-window-kids.jpg" alt="שלושה ילדים מהקבוצה עומדים זה לצד זה ומסתכלים יחד מהחלון" sizes="(min-width: 768px) 520px, 100vw" className="aspect-[4/5] w-full rounded-2xl object-cover object-bottom" />
+          <Img name="kriger-window-kids.jpg" alt="שלושה ילדים מהקבוצה עומדים זה לצד זה ומסתכלים יחד מהחלון" sizes="(min-width: 768px) 520px, 100vw" className="aspect-square w-full rounded-2xl object-cover object-bottom md:aspect-[4/5]" />
         </div>
       </section>
 
