@@ -32,9 +32,9 @@ export default function LiteYouTube({ id, title, onPlay, className = '' }: Props
         >
           {/* oar2 היא התמונה הממוזערת האנכית של Shorts */}
           <img src={`https://i.ytimg.com/vi/${id}/oar2.jpg`} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
-          <span className="absolute inset-0 flex items-center justify-center bg-ink/10 transition-colors group-hover:bg-ink/0">
-            <span className="flex size-16 items-center justify-center rounded-full bg-white/90 text-brand shadow-lg transition-transform group-hover:scale-110">
-              <svg viewBox="0 0 24 24" fill="currentColor" className="size-7 translate-x-0.5" aria-hidden="true">
+          <span className="absolute inset-0 flex items-start justify-start p-3">
+            <span className="flex size-12 items-center justify-center rounded-full bg-white/90 text-brand shadow-lg transition-transform group-hover:scale-110">
+              <svg viewBox="0 0 24 24" fill="currentColor" className="size-6 translate-x-0.5" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
               </svg>
             </span>

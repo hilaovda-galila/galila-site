@@ -64,7 +64,7 @@ export default function LandingPage({ page }: { page: Page }) {
               )}
               <Rich html={section.html} />
               {section.gallery && (
-                <div className={`mt-6 grid grid-cols-2 gap-3 ${section.gallery.length === 2 ? 'max-w-[640px]' : section.gallery.length === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
+                <div className={`mt-6 grid grid-cols-2 gap-3 ${section.gallery.length === 1 ? 'max-w-[640px] md:grid-cols-1' : section.gallery.length === 2 ? 'max-w-[640px]' : section.gallery.length === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
                   {section.gallery.map((photo, i, all) => (
                     <Img
                       key={photo.image}
@@ -72,7 +72,7 @@ export default function LandingPage({ page }: { page: Page }) {
                       alt={photo.alt}
                       sizes="(min-width: 900px) 290px, 50vw"
                       // בטלפון (שתי עמודות) תמונה אחרונה שנשארת לבד נפרסת לכל הרוחב
-                      className={`w-full rounded-xl object-cover ${i === all.length - 1 && all.length % 2 ? 'col-span-2 aspect-video md:col-span-1 md:aspect-[3/4]' : 'aspect-[3/4]'}`}
+                      className={`w-full rounded-xl object-cover ${i === all.length - 1 && all.length % 2 ? `col-span-2 aspect-video md:col-span-1 ${all.length > 1 ? 'md:aspect-[3/4]' : ''}` : 'aspect-[3/4]'}`}
                     />
                   ))}
                 </div>

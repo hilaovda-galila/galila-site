@@ -136,7 +136,12 @@
 
   /* קישור עצמאי (לא בתוך משפט): שטח לחיצה בגובה 44px לפחות, שיהיה נוח לאצבע */
   .link {
-    @apply inline-flex min-h-11 items-center font-medium text-brand-deep underline hover:text-sky;
+    @apply inline-flex min-h-11 items-center font-medium text-brand-deep underline hover:text-ink;
+  }
+
+  /* כפתור משני: לא מתחרה בכפתור הפנייה */
+  .btn-quiet {
+    @apply inline-block rounded-full border-2 border-brand-deep px-7 py-3 text-center text-[17px] leading-tight font-semibold text-brand-deep transition-colors duration-200 hover:bg-powder;
   }
 
   /* בטלפון: כרטיסים זה לצד זה שמחליקים לצדדים (קצה הכרטיס הבא מציץ); במחשב – רשת רגילה.
@@ -150,8 +155,15 @@
     @apply max-md:w-[84%] max-md:shrink-0;
   }
 
+  /* קו הפרדה: שלוש נקודות בצבעי הלוגו */
   .divider {
-    @apply block w-16 border-t-[3px] border-sun;
+    display: block;
+    width: 54px;
+    height: 10px;
+    background:
+      radial-gradient(circle at 5px 5px, var(--color-sun) 4.5px, transparent 5px),
+      radial-gradient(circle at 27px 5px, var(--color-brand) 4.5px, transparent 5px),
+      radial-gradient(circle at 49px 5px, var(--color-sky) 4.5px, transparent 5px);
   }
 
   .card {
@@ -178,7 +190,7 @@
   }
 
   .field {
-    @apply w-full rounded-lg border border-brand-soft bg-white px-4 py-2.5 text-ink placeholder:text-ink/50;
+    @apply w-full min-h-[52px] rounded-lg border border-brand bg-white px-4 py-2.5 text-ink placeholder:text-ink/50;
   }
 
   /* טקסט עשיר שמגיע מהתוכן המקורי */

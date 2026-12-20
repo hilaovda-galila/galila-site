@@ -46,7 +46,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="flex size-11 items-center justify-center rounded-[3px] bg-sun text-ink transition-colors hover:bg-brand-soft lg:hidden"
+          className="flex size-11 items-center justify-center ms-auto rounded-full bg-powder text-ink transition-colors hover:bg-brand-soft lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? 'סגירת תפריט' : 'פתיחת תפריט'}

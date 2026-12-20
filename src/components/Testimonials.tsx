@@ -76,7 +76,7 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
         onPointerEnter={enableSnap}
         onTouchStart={enableSnap}
         onFocus={enableSnap}
-        className={`flex ${snap ? 'snap-x snap-mandatory' : ''} gap-5 overflow-x-auto scroll-smooth px-1 pt-1 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+        className={`flex ${snap ? 'snap-x snap-mandatory' : ''} gap-5 overflow-x-auto scroll-smooth px-1 max-md:-mx-5 max-md:scroll-px-5 max-md:px-5 pt-1 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
       >
         {items.map((item, i) => (
           <div key={item.text} className="w-[85%] shrink-0 snap-start sm:w-[60%] md:w-[calc((100%-2.5rem)/3)]">

@@ -92,7 +92,7 @@ export default function BannerVideo({ id, title }: { id: string; title: string }
   }
 
   return (
-    <div className="relative aspect-[16/8] overflow-hidden bg-sand md:aspect-[16/6] lg:aspect-[16/5.4]">
+    <div className="relative aspect-[16/10] overflow-hidden bg-sand md:aspect-[16/7] lg:aspect-[16/5.4]">
       {/* תמונת הפתיחה נשמרת באתר עצמו (scripts/banner-thumbnail.mjs) ונטענת בעדיפות גבוהה, כי היא התוכן הראשון שרואים */}
       <img
         src="/images/banner/intro-video-1280.jpg"
@@ -115,7 +115,7 @@ export default function BannerVideo({ id, title }: { id: string; title: string }
       <button
         type="button"
         onClick={() => setFull(true)}
-        className="absolute start-3 bottom-3 flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-base font-semibold text-ink shadow-md transition-transform hover:scale-105 md:start-5 md:bottom-5 md:text-base"
+        className="absolute start-3 max-lg:top-3 lg:bottom-5 flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-base font-semibold text-ink shadow-md transition-transform hover:scale-105 md:start-5 md:text-base"
       >
         <svg viewBox="0 0 24 24" fill="currentColor" className="size-5 text-brand" aria-hidden="true">
           <path d="M8 5v14l11-7z" />
@@ -126,7 +126,7 @@ export default function BannerVideo({ id, title }: { id: string; title: string }
         <button
           type="button"
           onClick={togglePause}
-          className="absolute end-3 bottom-3 flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-base font-semibold text-ink shadow-md md:end-5 md:bottom-5"
+          className="absolute end-3 max-lg:top-3 lg:bottom-5 flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-base font-semibold text-ink shadow-md md:end-5"
         >
           <svg viewBox="0 0 24 24" fill="currentColor" className="size-5 text-brand" aria-hidden="true">
             <path d={paused ? 'M8 5v14l11-7z' : 'M6 5h4v14H6zM14 5h4v14h-4z'} />

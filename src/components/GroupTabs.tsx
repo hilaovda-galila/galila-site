@@ -29,9 +29,12 @@ export default function GroupTabs() {
                   </div>
                 ))}
                 <h4 className={`mt-4 ${subheading}`}>{groupsTogether.title}</h4>
+                <ul className="mt-2 list-disc ps-5">
+                  <li>{groupsTogether.points[0]}</li>
+                </ul>
                 <ReadMore about={groupsTogether.title}>
                   <ul className="mt-2 list-disc space-y-2 ps-5">
-                    {groupsTogether.points.map((point) => (
+                    {groupsTogether.points.slice(1).map((point) => (
                       <li key={point}>{point}</li>
                     ))}
                   </ul>
@@ -123,7 +126,7 @@ export default function GroupTabs() {
           content: (
             <>
               <h3 className={heading}>מה מתרגלים בקבוצה</h3>
-              <p className="mt-3 max-w-[760px]">המפגש מובנה, צפוי וחוזר על עצמו. כשהילד יודע מה יקרה עכשיו ומה יבוא אחר כך, החרדה יורדת והקשב מתפנה ללמידה.</p>
+              <p className="mt-3 max-w-[760px]">לכל מפגש יש שלד קבוע וצפוי, ובתוכו הילדים בוחרים את המשחקים. כשהילד יודע מה יקרה עכשיו ומה יבוא אחר כך, החרדה יורדת והקשב מתפנה ללמידה.</p>
               <dl className="mt-4 grid gap-3 md:grid-cols-2 md:gap-x-8 md:gap-y-5">
                 {goals.map(([title, text]) => (
                   <div key={title}>

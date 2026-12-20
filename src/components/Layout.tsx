@@ -43,35 +43,56 @@ export default function Layout({ title, children, contactIntro, contactArea, con
       {contact && <Contact intro={contactIntro} defaultArea={contactArea} />}
 
       {/* פוטר: הקבוצות בכל עיר (שם, כתובת, יום) וקישורים לעמודים המרכזיים – עוזר גם לגוגל להבין את מבנה האתר */}
-      <footer className="bg-brand px-5 py-6 text-center text-ink">
-        <ul className="mx-auto flex max-w-[1100px] flex-col items-center gap-1 font-medium md:flex-row md:justify-center md:gap-8">
-          {areas.map((area) => (
-            <li key={area.name}>
-              <Link to={area.page} className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
-                {area.name} – {area.place}, {area.address.split(',')[0]} · {area.groups[0].day}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <nav aria-label="קישורים בתחתית העמוד" className="mt-3 flex flex-wrap justify-center gap-x-5 text-base [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:gap-1">
-          <Link to="/מיומנויות-חברתיות-לילדים-על-הרצף/" className="hover:underline">מיומנויות חברתיות לילדים על הרצף</Link>
-          <Link to="/הצוות-שלנו/" className="hover:underline">הצוות שלנו</Link>
-          <Link to={fitQuiz.path} className="hover:underline">האם קבוצה מתאימה לילד שלי? שאלון להורים</Link>
-          <Link to={paths.cases} className="hover:underline">תיאורי מקרה</Link>
-          <Link to={paths.blog} className="hover:underline">בלוג</Link>
-          {site.leadsEndpoint && <Link to={paths.downloads} className="hover:underline">חומרים להורדה בחינם</Link>}
-          <Link to={paths.guides} className="hover:underline">קורסים מקוונים</Link>
-          {site.phones.map((phone) => (
-            <a key={phone.href} href={phone.href} className="hover:underline">
-              {phone.short}: <span dir="ltr">{phone.display}</span>
-            </a>
-          ))}
-        </nav>
-        <p className="mt-3 text-sm">© {new Date().getFullYear()} {site.name} – קבוצות חברתיות. כל הזכויות שמורות.</p>
+      <footer className="bg-brand px-5 pt-10 pb-24 text-ink md:pb-10">
+        <div className="mx-auto grid max-w-[1100px] gap-8 text-center md:grid-cols-3 md:text-start [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline-offset-2 [&_a:hover]:underline">
+          <div>
+            <p className="text-lg font-extrabold">הקבוצות שלנו</p>
+            <ul className="mt-1">
+              {areas.map((area) => (
+                <li key={area.name}>
+                  <Link to={area.page}>
+                    {area.name} – {area.place}, {area.address.split(',')[0]} · {area.groups[0].day}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <nav aria-label="קישורים בתחתית העמוד">
+            <p className="text-lg font-extrabold">להורים</p>
+            <ul className="mt-1">
+              {[
+                ['/מיומנויות-חברתיות-לילדים-על-הרצף/', 'מיומנויות חברתיות לילדים על הרצף'],
+                [fitQuiz.path, 'האם קבוצה מתאימה לילד שלי? שאלון להורים'],
+                ['/הצוות-שלנו/', 'הצוות שלנו'],
+                [paths.cases, 'תיאורי מקרה'],
+                [paths.blog, 'בלוג'],
+                ...(site.leadsEndpoint ? [[paths.downloads, 'חומרים להורדה בחינם']] : []),
+                [paths.guides, 'קורסים מקוונים'],
+              ].map(([to, label]) => (
+                <li key={to}>
+                  <Link to={to}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <p className="text-lg font-extrabold">מתקשרים אלינו</p>
+            <ul className="mt-1">
+              {site.phones.map((phone) => (
+                <li key={phone.href}>
+                  <a href={phone.href} className="gap-1.5">
+                    {phone.short}, {phone.role}: <span dir="ltr" className="font-semibold whitespace-nowrap">{phone.display}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="mt-8 text-center text-sm">© {new Date().getFullYear()} {site.name} – קבוצות חברתיות. כל הזכויות שמורות.</p>
       </footer>
 
       <a
-        href={whatsappLink()}
+        href={whatsappLink('שלום, הגעתי מהאתר של גלילה ואשמח לשמוע על הקבוצות.')}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="צ'אט בוואטסאפ"

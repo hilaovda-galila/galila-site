@@ -1,14 +1,14 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { areas, site, whatsappLink } from '../config/site'
-import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, PinIcon, UsersIcon } from './icons'
+import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, UsersIcon } from './icons'
 
-const DEFAULT_INTRO = 'השאירו פרטים, ונחזור אליכם בשיחה טלפונית כדי לתאם מפגש היכרות'
+const DEFAULT_INTRO = 'השאירו פרטים, ונחזור אליכם לשיחת טלפון ראשונה, ללא עלות.'
 
 function Detail({ icon, href, children }: { icon: ReactNode; href?: string; children: ReactNode }) {
   const body = (
     <>
       <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-powder text-brand">{icon}</span>
-      <span className="break-all">{children}</span>
+      <span className="min-w-0 [overflow-wrap:anywhere]">{children}</span>
     </>
   )
   const className = 'flex items-center gap-3 py-2'
@@ -69,12 +69,12 @@ export default function Contact({ intro = DEFAULT_INTRO, defaultArea = '' }: { i
   const iconClass = 'size-6'
 
   return (
-    <section id="contact" className="bg-sand px-5 py-16 md:py-20">
+    <section id="contact" className="bg-sand px-5 pt-10 pb-16 md:pt-14 md:pb-24">
       {/* העוגנים המקוריים של "השאירו פרטים" */}
       <span id="25" />
       <span id="7" />
       <div className="mx-auto grid max-w-[1100px] gap-8 md:grid-cols-[1.4fr_1fr]">
-        <div className="card p-6 md:p-9">
+        <div className="card self-start p-6 md:p-9">
           <h2 className="text-center text-[38px] leading-tight font-bold text-ink md:text-[46px]">צרו קשר</h2>
           <p className="mt-3 mb-6 text-center text-lg">{intro}</p>
           <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
@@ -101,13 +101,13 @@ export default function Contact({ intro = DEFAULT_INTRO, defaultArea = '' }: { i
               <span className={labelClass}>גיל הילד/ה</span>
               <input name="age" type="number" required min={1} max={18} step="0.5" inputMode="decimal" className="field" />
             </label>
-            <button type="submit" className="btn cursor-pointer rounded-lg py-4 text-base hover:scale-100 hover:brightness-110 sm:col-span-2">
-              שליחת פרטים
+            <button type="submit" className="btn cursor-pointer py-4 sm:col-span-2">
+              המשך לשליחה בוואטסאפ
             </button>
-            <p className="text-sm text-ink/70 sm:col-span-2">הפרטים נשמרים אצלנו רק כדי לחזור אליכם.</p>
+            <p className="text-base text-ink/75 sm:col-span-2">תיפתח הודעה מוכנה, ונשאר רק ללחוץ על "שליחה". הפרטים נשמרים אצלנו רק כדי לחזור אליכם.</p>
             {sent && (
-              <p className="text-sm sm:col-span-2" role="status">
-                הפנייה נפתחה בוואטסאפ – נשאר רק ללחוץ שם על "שליחה". תודה!
+              <p className="rounded-2xl bg-powder p-4 sm:col-span-2" role="status">
+                ההודעה מוכנה בוואטסאפ, ונשאר רק ללחוץ שם על "שליחה". תודה! הוואטסאפ לא נפתח? אפשר להתקשר אלינו, המספרים מופיעים כאן בעמוד.
               </p>
             )}
           </form>
@@ -118,7 +118,12 @@ export default function Contact({ intro = DEFAULT_INTRO, defaultArea = '' }: { i
           <ul className="mx-auto mt-5 w-fit">
             {site.phones.map((phone) => (
               <Detail key={phone.href} icon={<PhoneIcon className={iconClass} />} href={phone.href}>
-                {phone.name} ({phone.role}): <span dir="ltr">{phone.display}</span>
+                <span dir="ltr" className="block w-fit text-[23px] leading-tight font-bold whitespace-nowrap">
+                  {phone.display}
+                </span>
+                <span className="block text-base">
+                  {phone.name}, {phone.role}
+                </span>
               </Detail>
             ))}
             <Detail icon={<FacebookIcon className={iconClass} />} href={site.facebook}>
@@ -133,11 +138,6 @@ export default function Contact({ intro = DEFAULT_INTRO, defaultArea = '' }: { i
             <Detail icon={<MailIcon className={iconClass} />} href={`mailto:${site.email}`}>
               {site.email}
             </Detail>
-            {areas.map((area) => (
-              <Detail key={area.name} icon={<PinIcon className={iconClass} />}>
-                {area.place}, {area.address}
-              </Detail>
-            ))}
           </ul>
         </div>
       </div>
