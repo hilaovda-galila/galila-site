@@ -8,7 +8,7 @@ import { PinIcon } from '../components/icons'
 import { areas, introVideo, shorts, youtubeChannel } from '../config/site'
 import { groupFormats, groupsTogether } from '../content/groups'
 import { home } from '../content'
-import { goals, parentSees, principles, withParents } from '../content/homeStory'
+import { goals, parentSees, profile, withParents, workStories } from '../content/homeStory'
 import { testimonials } from '../content/testimonials'
 import { homeFaq } from '../content/homeFaq'
 
@@ -68,17 +68,41 @@ export default function Home() {
         </div>
       </section>
 
-      {/* הגישה שלנו דרך הסיפורים מהקבוצה */}
+      {/* העבודה שמאחורי המפגשים: הפרופיל של כל ילד, ואז מה ראינו, מה החלטנו ומה עשינו */}
       <section className="mx-auto max-w-[1100px] px-5 py-14 md:py-20" aria-labelledby="approach-title">
         <h2 id="approach-title" className="title text-center">איך אנחנו עובדות</h2>
         <span className="divider mx-auto my-5" />
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {principles.map((item) => (
-            <article key={item.title} className="card flex flex-col p-6 md:p-8">
-              <h3 className="text-[23px] leading-tight font-extrabold text-brand">{item.title}</h3>
-              <p className="mt-3 grow">{item.text}</p>
+        <div className="mx-auto max-w-[760px] text-center text-lg">
+          <p>{profile.intro}</p>
+          <ul className="my-6 grid gap-3 sm:grid-cols-2">
+            {profile.questions.map((question) => (
+              <li key={question} className="flex items-center justify-center rounded-2xl bg-powder px-5 py-4 font-medium">
+                {question}
+              </li>
+            ))}
+          </ul>
+          <p>{profile.outro}</p>
+        </div>
+
+        <h3 className="mt-12 mb-6 text-center text-[28px] leading-tight font-extrabold text-brand md:text-[32px]">כך זה נראה בפועל</h3>
+        <div className="grid gap-6 md:grid-cols-2">
+          {workStories.map((item) => (
+            <article key={item.name} className="card flex flex-col p-6 md:p-8">
+              <h4 className="text-[23px] leading-tight font-extrabold">{item.name}</h4>
+              <dl className="mt-4 grow space-y-3">
+                {[
+                  ['מה ראינו', item.saw],
+                  ['מה החלטנו', item.decided],
+                  ['מה עשינו', item.did],
+                ].map(([label, text]) => (
+                  <div key={label}>
+                    <dt className="font-semibold text-brand-deep">{label}</dt>
+                    <dd>{text}</dd>
+                  </div>
+                ))}
+              </dl>
               <a href={`/גלילה-קבוצות-חברתיות-2/#story-${item.story}`} className="mt-4 font-medium text-brand-deep underline hover:text-sky">
-                {item.link}
+                לסיפור המלא
               </a>
             </article>
           ))}
