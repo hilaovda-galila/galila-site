@@ -69,26 +69,7 @@
 }
 
 /* ערכת הצבעים נלקחה מהלוגו של גלילה: ורוד, צהוב, כחול ושחור, על רקע בהיר ובלי משטחים כהים */
-/* גופן הכותרות: פרנק רוהל, עברית קלאסית. הטקסט הרץ נשאר ב-Rubik. נטען רק משקל אחד */
-@font-face {
-  font-family: 'Frank Ruhl Libre';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('../node_modules/@fontsource/frank-ruhl-libre/files/frank-ruhl-libre-hebrew-700-normal.woff2') format('woff2');
-  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
-}
-@font-face {
-  font-family: 'Frank Ruhl Libre';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('../node_modules/@fontsource/frank-ruhl-libre/files/frank-ruhl-libre-latin-700-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 @theme {
-  --font-display: 'Frank Ruhl Libre', 'Rubik', Georgia, serif;
   --font-sans: 'Rubik', system-ui, 'Segoe UI', Arial, sans-serif;
 
   /* הוורוד של הלוגו (#EC6394), כהה בגוון אחד כדי שכותרות ורודות על הרקע הבהיר יעמדו בתקן הנגישות לניגודיות */
@@ -128,7 +109,7 @@
   h2,
   h3,
   h4 {
-    @apply font-display font-bold text-ink;
+    @apply font-bold text-ink;
     text-wrap: balance;
   }
 
@@ -146,7 +127,7 @@
 @layer components {
   /* כותרת מקטע */
   .title {
-    @apply text-[38px] leading-[1.1] font-bold text-ink md:text-[54px];
+    @apply text-[36px] leading-[1.12] font-extrabold text-ink md:text-[50px];
   }
 
   .btn {

@@ -1,6 +1,7 @@
 import BannerVideo from '../components/BannerVideo'
 import Blocks, { Rich } from '../components/Blocks'
 import GroupTabs from '../components/GroupTabs'
+import { FlowerMark, FlowerPhoto } from '../components/Flower'
 import Img from '../components/Img'
 import Layout from '../components/Layout'
 import ReadMore from '../components/ReadMore'
@@ -18,19 +19,8 @@ import { homeFaq } from '../content/homeFaq'
 const w = home.widgets
 const CTA = 'אני רוצה לשמוע עוד בשיחה טלפונית'
 
-// תמונה מכל עיר: מי נמצא שם ואיך נראה החדר
-const placePhotos: Record<string, { name: string; alt: string; className: string }> = {
-  חיפה: {
-    name: 'kriger-room-chairs.jpg',
-    alt: 'חדר הפעילות במרכז קריגר בחיפה: כיסאות כחולים מסודרים במעגל',
-    className: 'aspect-[16/10] w-full bg-powder object-cover object-[50%_52%]',
-  },
-  'תל אביב': {
-    name: 'gymnasia-hand-in-hand.jpg',
-    alt: 'שתי ילדות מהקבוצה בתל אביב הולכות יד ביד, מצולמות מהגב',
-    className: 'aspect-[16/10] w-full bg-powder object-cover',
-  },
-}
+// צבע מהלוגו לכל עיר
+const placeColor: Record<string, string> = { חיפה: 'bg-sky/15', 'תל אביב': 'bg-sun/40' }
 
 const team = [
   { name: '1704531', text: '291b3a6', image: '9bbbc86', href: '/הצוות-שלנו/#hila' },
@@ -40,54 +30,57 @@ const team = [
 export default function Home() {
   return (
     <Layout title={home.metaTitle} contactIntro={w['9e3b821']?.html?.replace(/<[^>]+>/g, '')}>
-      {/* פתיח: מי אנחנו ולמי, לצד תמונה שלנו עם הילדים */}
-      <section className="mx-auto grid max-w-[1200px] items-center gap-8 px-5 pt-8 pb-12 md:grid-cols-[1fr_1.1fr] md:gap-14 md:pt-14 md:pb-20">
-        <div>
-          <h1>
-            <span className="block text-[38px] leading-[1.1] lg:text-[56px]">{w['4d9b430'].text}</span>
-            <span className="sr-only"> – </span>
-            <span className="mt-4 block font-sans text-[20px] leading-snug font-medium text-brand-deep md:text-[23px]">{w['c7af937'].text}</span>
-          </h1>
-          <p className="mt-4 md:text-[20px]">{w['20fdeab'].html?.replace(/<[^>]+>|🌈/g, '').trim()}.</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a href="#contact" className="btn">
-              {w['cbf0f2c'].text}
-            </a>
-            <a href={fitQuiz.path} className="link">
-              האם קבוצה מתאימה לילד שלי?
-            </a>
-          </div>
+      {/* סרטון ההיכרות לכל הרוחב; במחשב הרקע עולה לתוכו בקשת, ובראשה הפרח של הלוגו */}
+      <section className="relative" aria-label="סרטון היכרות">
+        <BannerVideo id={introVideo.id} title={introVideo.title} />
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-px hidden h-[110px] w-full text-cream lg:block">
+          <path d="M260 120C420 120 440 10 600 10S780 120 940 120Z" fill="currentColor" />
+        </svg>
+        <div className="pointer-events-none absolute bottom-[6px] left-1/2 hidden -translate-x-1/2 lg:block">
+          <FlowerMark className="size-[124px]" />
         </div>
-        <figure>
-          <Img name="galila-steps.jpg" alt="הילה עובדה וגלית ברנהולץ יושבות מול ילדי הקבוצה ומדברות איתם. הילדים יושבים על המדרגות, מצולמים מהגב" loading="eager" fetchPriority="high" sizes="(min-width: 1200px) 600px, (min-width: 768px) 50vw, 92vw" className="aspect-[3/2] w-full rounded-3xl bg-powder object-cover" />
-        </figure>
+      </section>
+
+      {/* פתיח: למי אנחנו ומה הצעד הבא */}
+      <section className="mx-auto max-w-[1000px] px-5 pt-9 pb-14 text-center md:pb-24 lg:pt-5">
+        <h1>
+          <span className="block text-[36px] leading-[1.12] font-extrabold md:text-[60px]">{w['4d9b430'].text}</span>
+          <span className="sr-only"> – </span>
+          <span className="mt-5 block text-[21px] leading-snug font-medium text-brand-deep md:text-[28px]">{w['c7af937'].text}</span>
+        </h1>
+        <p className="mx-auto mt-4 max-w-[640px] md:text-[21px]">{w['20fdeab'].html?.replace(/<[^>]+>|🌈/g, '').trim()}.</p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-x-7 gap-y-2 md:flex-row">
+          <a href="#contact" className="btn px-9 py-4 md:text-[19px]">
+            {w['cbf0f2c'].text}
+          </a>
+          <a href={fitQuiz.path} className="link">
+            האם קבוצה מתאימה לילד שלי?
+          </a>
+        </div>
       </section>
 
       {/* מה ההורה חווה, ולמה הוקמה גלילה (במקום "אודותינו") */}
-      <section id="about" className="px-5 py-10 md:py-20">
+      <section id="about" className="overflow-hidden bg-sand px-5 py-14 md:py-24">
         <span id="2" />
-        <div className="mx-auto grid max-w-[1100px] items-center gap-8 md:grid-cols-2">
-          <div>
-            <h2 className="text-[36px] leading-tight font-bold text-ink md:text-[46px]">{parentSees.title}</h2>
-            <span className="divider my-5" />
-            <div className="max-w-[480px] space-y-4">
+        <div className="mx-auto grid max-w-[1100px] items-center gap-10 md:grid-cols-2 md:gap-14">
+          <div className="text-center">
+            <h2 className="text-[36px] leading-tight font-extrabold text-ink md:text-[46px]">{parentSees.title}</h2>
+            <span className="divider mx-auto my-5" />
+            <div className="mx-auto max-w-[480px] space-y-4">
               {parentSees.text.map((line) => (
                 <p key={line}>{line}</p>
               ))}
               <p className="font-semibold">{parentSees.answer}</p>
             </div>
           </div>
-          <Img name="galila-walk-together.jpg" alt="ילדי הקבוצה הולכים יחד עם גלית לאור השקיעה, שניים מהם יד ביד. מצולמים מהגב" loading="eager" sizes="(min-width: 768px) 530px, 100vw" className="aspect-[4/5] max-h-[560px] w-full rounded-3xl bg-powder object-cover object-top" />
+          <FlowerPhoto>
+            <Img name="galila-walk-together.jpg" alt="ילדי הקבוצה הולכים יחד עם גלית לאור השקיעה, שניים מהם יד ביד. מצולמים מהגב" sizes="(min-width: 768px) 400px, 75vw" className="size-full object-cover object-top" />
+          </FlowerPhoto>
         </div>
       </section>
 
-      {/* סרטון ההיכרות – לכל רוחב האתר, מתחת לתפריט */}
-      <section className="mx-auto max-w-[1200px] px-5 py-12 md:py-20 [&>*]:overflow-hidden [&>*]:rounded-3xl" aria-label="סרטון היכרות">
-        <BannerVideo id={introVideo.id} title={introVideo.title} />
-      </section>
-
       {/* השירותים שלנו */}
-      <section id="adven" className="bg-sand px-5 py-10 md:py-20">
+      <section id="adven" className="px-5 py-14 md:py-24">
         <span id="3" />
         <div className="mx-auto flex max-w-[1100px] flex-col items-center">
           <h2 className="title text-center">הקבוצות שלנו</h2>
@@ -97,10 +90,13 @@ export default function Home() {
           <div className="grid w-full gap-5 md:grid-cols-2 md:gap-8">
             {areas.map((area) => (
               <article key={area.name} className="card overflow-hidden text-center">
-                <Img {...placePhotos[area.name]} loading="eager" sizes="(min-width: 768px) 530px, 100vw" />
+                <div className={`flex justify-center pt-8 pb-5 ${placeColor[area.name]}`}>
+                  <span className="flex size-[72px] items-center justify-center rounded-full bg-white text-brand">
+                    <PinIcon className="size-9" />
+                  </span>
+                </div>
                 <div className="p-5 md:p-7">
                   <h3 className="flex items-center justify-center gap-2 text-[28px] leading-tight font-bold text-ink">
-                    <PinIcon className="size-6 shrink-0" />
                     {area.name}
                   </h3>
                   <p className="mt-1 text-ink/75">
@@ -137,7 +133,13 @@ export default function Home() {
 
       {/* השאלון להורים */}
       <section className="px-5 pt-12 md:pt-20" aria-labelledby="quiz-title">
-        <div className="mx-auto max-w-[1100px] rounded-3xl bg-powder px-6 py-10 text-center md:px-12 md:py-14">
+        <div className="relative mx-auto max-w-[1100px] overflow-hidden rounded-3xl bg-powder px-6 py-10 text-center md:px-12 md:py-16">
+          <div className="pointer-events-none absolute -start-16 -top-16 hidden lg:block">
+            <FlowerMark className="size-[220px]" />
+          </div>
+          <div className="pointer-events-none absolute -end-14 -bottom-20 hidden lg:block">
+            <FlowerMark className="size-[220px]" />
+          </div>
           <h2 id="quiz-title" className="title">{fitQuiz.title}</h2>
           <p className="mx-auto mt-4 max-w-[620px]">{fitQuiz.lead}</p>
           <a href={fitQuiz.path} className="btn mt-6">

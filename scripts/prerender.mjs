@@ -11,7 +11,7 @@ const serverDir = path.join(root, 'dist-server')
 const { render, pageList, site, redirects } = await import(pathToFileURL(path.join(serverDir, 'entry-server.js')).href)
 // קובצי הגופן העברי נטענים מראש, יחד עם העמוד – כך הטקסט מוצג מיד ב-Rubik ולא "קופץ" כשהגופן מגיע
 const fontPreloads = (await readdir(path.join(dist, 'assets')))
-  .filter((f) => /^(rubik-hebrew-[456]00|frank-ruhl-libre-hebrew-700)-normal-.*\.woff2$/.test(f))
+  .filter((f) => /^(rubik-hebrew-[4568]00)-normal-.*\.woff2$/.test(f))
   .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`)
   .join('\n    ')
 const template = (await readFile(path.join(dist, 'index.html'), 'utf8')).replace('</head>', () => `  ${fontPreloads}\n  </head>`)
