@@ -243,7 +243,7 @@ export default function Home() {
         <h2 id="parents-title" className="title text-center">שיתוף הפעולה איתכם</h2>
         <span className="divider mx-auto my-5" />
         <p className="mx-auto max-w-[680px] text-center text-lg">אנחנו מאמינות שתמיכה של כל המעגלים סביב הילד היא המפתח להצלחה.</p>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
           {withParents.map((item) => (
             <div key={item.title} className="card p-6 text-center">
               <h3 className="text-[22px] font-extrabold">{item.title}</h3>
