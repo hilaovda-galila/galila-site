@@ -4,7 +4,7 @@ import Img from '../components/Img'
 import Layout from '../components/Layout'
 import { cases, type Block } from '../content'
 
-const CASES_CONTACT_INTRO = 'מלאי את הטופס ותלחצי שליחה, ונחזור אלייך בשיחה טלפונית ללא עלות, כדי לתאם מפגש היכרות.'
+const CASES_CONTACT_INTRO = 'השאירו פרטים, ונחזור אליכם בשיחה טלפונית ללא עלות, כדי לתאם מפגש היכרות.'
 
 const intro = cases.blocks.find((b) => b.type === 'heading')
 
@@ -40,7 +40,8 @@ export default function Cases() {
           return (
             <article
               key={story.text.id ?? i}
-              className="card mt-10 grid items-start gap-6 border-b-[3px] border-b-brand-soft p-5 md:grid-cols-[2fr_1fr] md:p-8"
+              id={`story-${i + 1}`}
+              className="card mt-10 scroll-mt-6 grid items-start gap-6 border-b-[3px] border-b-brand-soft p-5 md:grid-cols-[2fr_1fr] md:p-8"
             >
               <div>
                 {heading && <h2 className="mb-4 text-[18px] leading-snug font-bold">{heading}</h2>}
@@ -63,7 +64,7 @@ export default function Cases() {
           </ul>
           <p className="mt-4 text-[18px]">
             את הקבוצות בכל עיר לפי גיל ושעה תמצאו{' '}
-            <a href="/#adven" className="text-brand-deep underline hover:text-sky">בעמוד הבית, בחלק "השירותים שלנו"</a>. ואפשר גם פשוט להשאיר פרטים בטופס כאן למטה.
+            <a href="/#adven" className="text-brand-deep underline hover:text-sky">בעמוד הבית, בחלק "הקבוצות שלנו"</a>. ואפשר גם פשוט להשאיר פרטים בטופס כאן למטה.
           </p>
         </section>
       </div>

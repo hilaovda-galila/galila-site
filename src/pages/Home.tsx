@@ -5,21 +5,16 @@ import Layout from '../components/Layout'
 import ShortsSequence from '../components/ShortsSequence'
 import Testimonials from '../components/Testimonials'
 import { PinIcon } from '../components/icons'
-import { areas, introVideo, shorts, site, youtubeChannel } from '../config/site'
+import { areas, introVideo, shorts, youtubeChannel } from '../config/site'
 import { groupFormats, groupsTogether } from '../content/groups'
 import { home } from '../content'
+import { goals, parentSees, principles, withParents } from '../content/homeStory'
 import { testimonials } from '../content/testimonials'
 import { homeFaq } from '../content/homeFaq'
 
 // המזהים הם מזהי הווידג'טים של העמוד המקורי ב-Elementor (ראו src/content/home.json)
 const w = home.widgets
 const CTA = 'אני רוצה לשמוע עוד בשיחה טלפונית'
-
-const advantages = [
-  { image: '496fdfbd', text: 'f6e16f6' },
-  { image: '4dc0fae8', text: 'b130aad' },
-  { image: '74bde379', text: 'ad309b7' },
-]
 
 const team = [
   { name: '1704531', text: '291b3a6', image: '9bbbc86', href: '/הצוות-שלנו/#hila' },
@@ -43,7 +38,7 @@ export default function Home() {
           <span className="text-[20px] leading-tight md:text-[23px]">{w['c7af937'].text}</span>
         </h1>
         <Rich html={w['20fdeab'].html} />
-        <a href={site.phoneHref} className="btn">
+        <a href="#contact" className="btn">
           {w['cbf0f2c'].text}
         </a>
         <ul className="mt-4 flex flex-wrap justify-center gap-2 text-[15px]">
@@ -55,89 +50,47 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* הצוות שלנו */}
-      <section className="mx-auto max-w-[1100px] px-5 py-10">
-        <span id="6" />
-        <h2 className="title mb-10 text-center">{w['718463c'].text}</h2>
-        <div className="grid gap-6 md:grid-cols-2">
-          {team.map((member) => (
-            <article key={member.name} className="card flex flex-col items-center p-6 text-center md:p-8">
-              <div className="size-[170px] shrink-0 overflow-hidden rounded-full bg-powder ring-4 ring-brand-soft/50">
-                <Img name={w[member.image].image} alt={w[member.name].text} sizes="170px" className="size-full object-cover object-top" />
-              </div>
-              <h3 className="mt-5 mb-3 text-[30px] leading-tight font-semibold text-brand">
-                <a href={member.href} className="hover:text-sky">{w[member.name].text}</a>
-              </h3>
-              <Rich html={w[member.text].html} />
+      {/* מה ההורה חווה, ולמה הוקמה גלילה (במקום "אודותינו") */}
+      <section id="about" className="bg-sand px-5 py-14 md:py-20">
+        <span id="2" />
+        <div className="mx-auto grid max-w-[1100px] items-center gap-8 md:grid-cols-2">
+          <div className="text-center">
+            <h2 className="text-[36px] leading-tight font-extrabold text-brand md:text-[46px]">{parentSees.title}</h2>
+            <span className="divider mx-auto my-5" />
+            <div className="space-y-4 text-lg">
+              {parentSees.text.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+              <p className="font-semibold">{parentSees.answer}</p>
+            </div>
+          </div>
+          <Img name="kriger-window-kids.jpg" alt="שלושה ילדים מהקבוצה עומדים זה לצד זה ומסתכלים יחד מהחלון" sizes="(min-width: 768px) 520px, 100vw" className="aspect-[4/5] w-full rounded-2xl object-cover object-bottom" />
+        </div>
+      </section>
+
+      {/* הגישה שלנו דרך הסיפורים מהקבוצה */}
+      <section className="mx-auto max-w-[1100px] px-5 py-14 md:py-20" aria-labelledby="approach-title">
+        <h2 id="approach-title" className="title text-center">איך אנחנו עובדות</h2>
+        <span className="divider mx-auto my-5" />
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {principles.map((item) => (
+            <article key={item.title} className="card flex flex-col p-6 md:p-8">
+              <h3 className="text-[23px] leading-tight font-extrabold text-brand">{item.title}</h3>
+              <p className="mt-3 grow">{item.text}</p>
+              <a href={`/גלילה-קבוצות-חברתיות-2/#story-${item.story}`} className="mt-4 font-medium text-brand-deep underline hover:text-sky">
+                {item.link}
+              </a>
             </article>
           ))}
         </div>
-        <div className="mt-8 text-center">
-          <a href="/הצוות-שלנו/" className="btn">
-            עוד על הצוות
-          </a>
-        </div>
-      </section>
-
-      {/* הורים ממליצים */}
-      <section className="bg-sand px-5 py-14 md:py-16">
-        <span id="13" />
-        <h2 className="title text-center">{w['3ec2969'].text}</h2>
-        <span className="divider mx-auto mt-5 mb-8" />
-        <Testimonials items={testimonials} />
-        <div className="mt-6 text-center">
-          <a href="/גלילה-קבוצות-חברתיות-2/" className="font-medium text-brand-deep underline hover:text-sky">
-            תיאורי מקרה מתוך הקבוצות
-          </a>
-        </div>
-      </section>
-
-      {/* איך מתחילים */}
-      <section className="px-5 py-14" aria-labelledby="start-title">
-        <div className="mx-auto max-w-[1100px] text-center">
-          <h2 id="start-title" className="title">איך מתחילים</h2>
-          <span className="divider mx-auto my-5" />
-          <ol className="mt-8 grid gap-6 md:grid-cols-3">
-            {[
-              ['השאירו פרטים', 'שם מלא, טלפון, אזור וגיל הילד/ה.'],
-              ['נחזור אליכם בשיחה טלפונית', 'שיחת הטלפון הראשונה ללא עלות.'],
-              ['מפגש היכרות', 'בשיחה נתאם יחד מפגש היכרות.'],
-            ].map(([title, text], i) => (
-              <li key={title} className="card p-6">
-                <span className="mx-auto flex size-11 items-center justify-center rounded-full bg-brand text-lg font-extrabold text-ink">{i + 1}</span>
-                <h3 className="mt-4 text-[22px] font-extrabold">{title}</h3>
-                <p className="mt-2">{text}</p>
-              </li>
-            ))}
-          </ol>
-          <a href="#contact" className="btn mt-10">
-            {CTA}
-          </a>
-        </div>
-      </section>
-
-      {/* אודותינו */}
-      <section id="about" className="px-2.5 py-[60px] md:px-5 lg:px-0 lg:py-20">
-        <span id="2" />
-        {/* הטקסט "מלווה" את הגלילה לצד התמונה (ראו .follow ב-index.css) */}
-        <div className="mx-auto grid max-w-site items-start gap-8 px-2.5 md:grid-cols-2">
-          <div className="follow text-center">
-            <h2 className="title">{w['3ba5a54d'].text}</h2>
-            <span className="divider mx-auto my-5" />
-            <Rich html={w['23f1335a'].html} className="mb-5" />
-            <a href="#contact" className="btn">
-              {CTA}
-            </a>
-          </div>
-          <Img name={w['89acc0e'].image} alt={w['89acc0e'].alt} sizes="(min-width: 768px) 640px, 100vw" className="mx-auto w-full max-w-[640px]" />
-        </div>
+        <p className="mt-5 text-center text-sm text-ink/70">כל השמות בדויים.</p>
       </section>
 
       {/* השירותים שלנו */}
       <section id="adven" className="bg-sand px-5 py-16 md:py-20">
         <span id="3" />
         <div className="mx-auto flex max-w-[1100px] flex-col items-center">
-          <h2 className="title text-center">{w['65f38e61'].text}</h2>
+          <h2 className="title text-center">הקבוצות שלנו</h2>
           <span className="divider my-5" />
           <p className="mb-10 max-w-[640px] text-center text-lg">מיומנויות חברתיות לילדים על הרצף, בקבוצות קטנות של עד 8 ילדים, לפי גיל.</p>
 
@@ -205,42 +158,103 @@ export default function Home() {
         </div>
       </section>
 
-      {/* המודל שלנו */}
-      <section className="mx-auto max-w-site">
-        <span id="4" />
-        {/* הצד הקצר מבין השניים "מלווה" את הגלילה לצד הארוך */}
-        <div className="grid items-start md:grid-cols-2">
-          <div className="follow p-2.5">
-            {/* במחשב התמונה מוצגת בחיתוך גבוה, כדי שלטקסט שלצידה יהיה מרחק ללוות את הגלילה */}
-            <Img name={w['a35332b'].image} alt={w['a35332b'].alt} sizes="(min-width: 768px) 50vw, 100vw" className="w-full object-cover md:aspect-[4/5]" />
-          </div>
-          <div className="follow p-2.5 text-center md:px-8">
-            <h2 className="title">{w['3aba3dd'].text}</h2>
-            <span className="divider mx-auto my-5" />
-            <Rich html={w['f8d558e'].html} />
-            <a href="/מיומנויות-חברתיות-לילדים-על-הרצף/" className="mt-6 inline-block font-medium text-brand-deep underline hover:text-sky">
-              מה מתרגלים בקבוצה: מיומנויות חברתיות לילדים על הרצף
-            </a>
-          </div>
+      {/* הצוות שלנו */}
+      <section className="mx-auto max-w-[1100px] px-5 py-10">
+        <span id="6" />
+        <h2 className="title text-center">{w['718463c'].text}</h2>
+        <p className="mx-auto mt-4 mb-10 max-w-[640px] text-center text-lg">אחת השאלות הראשונות היא פשוטה: מי יהיה שם עם הילד שלי? אז נכיר.</p>
+        <div className="grid gap-6 md:grid-cols-2">
+          {team.map((member) => (
+            <article key={member.name} className="card flex flex-col items-center p-6 text-center md:p-8">
+              <div className="size-[170px] shrink-0 overflow-hidden rounded-full bg-powder ring-4 ring-brand-soft/50">
+                <Img name={w[member.image].image} alt={w[member.name].text} sizes="170px" className="size-full object-cover object-top" />
+              </div>
+              <h3 className="mt-5 mb-3 text-[30px] leading-tight font-semibold text-brand">
+                <a href={member.href} className="hover:text-sky">{w[member.name].text}</a>
+              </h3>
+              <Rich html={w[member.text].html} />
+            </article>
+          ))}
+        </div>
+        <div className="mt-8 text-center">
+          <a href="/הצוות-שלנו/" className="btn">
+            עוד על הצוות
+          </a>
         </div>
       </section>
 
-      {/* היתרונות שלנו */}
-      <section id="services" className="px-2.5 py-[60px] md:px-5 lg:px-0">
+      {/* הורים ממליצים */}
+      <section className="bg-sand px-5 py-14 md:py-16">
+        <span id="13" />
+        <h2 className="title text-center">{w['3ec2969'].text}</h2>
+        <span className="divider mx-auto mt-5 mb-8" />
+        <Testimonials items={testimonials} />
+        <div className="mt-6 text-center">
+          <a href="/גלילה-קבוצות-חברתיות-2/" className="font-medium text-brand-deep underline hover:text-sky">
+            תיאורי מקרה מתוך הקבוצות
+          </a>
+        </div>
+      </section>
+
+      {/* מה ההורים מקבלים */}
+      <section className="mx-auto max-w-[1100px] px-5 py-14" aria-labelledby="parents-title">
+        <h2 id="parents-title" className="title text-center">שיתוף הפעולה איתכם</h2>
+        <span className="divider mx-auto my-5" />
+        <p className="mx-auto max-w-[680px] text-center text-lg">אנחנו מאמינות שתמיכה של כל המעגלים סביב הילד היא המפתח להצלחה.</p>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {withParents.map((item) => (
+            <div key={item.title} className="card p-6 text-center">
+              <h3 className="text-[22px] font-extrabold">{item.title}</h3>
+              <p className="mt-2">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* המודל שלנו – בקצרה; ההסבר המלא במדריך */}
+      <section className="bg-sand px-5 py-14 md:py-16" aria-labelledby="model-title">
+        <span id="4" />
         <span id="5" />
-        <div className="mx-auto max-w-site">
-          <span className="divider mx-auto mb-5" />
-          <div className="grid lg:grid-cols-3">
-            {advantages.map((card) => (
-              <article
-                key={card.text}
-                className="card m-[5px] overflow-hidden border-b-[3px] border-b-brand-soft pb-[15px] md:m-[15px]"
-              >
-                <Img name={w[card.image].image} alt={w[card.image].alt} sizes="(min-width: 1024px) 33vw, 100vw" className="h-[321px] w-full object-cover md:h-[412px]" />
-                <Rich html={w[card.text].html} className="p-5 text-center" />
-              </article>
+        <div className="mx-auto max-w-[1100px] text-center">
+          <h2 id="model-title" className="title">מה מתרגלים בקבוצה</h2>
+          <span className="divider mx-auto my-5" />
+          <p className="mx-auto max-w-[760px] text-lg">המפגש מובנה, צפוי וחוזר על עצמו. כשהילד יודע מה יקרה עכשיו ומה יבוא אחר כך, החרדה יורדת והקשב מתפנה ללמידה.</p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {goals.map(([title, text]) => (
+              <div key={title} className="card p-5">
+                <h3 className="text-[20px] font-extrabold text-brand">{title}</h3>
+                <p className="mt-2">{text}</p>
+              </div>
             ))}
           </div>
+          <p className="mx-auto mt-6 max-w-[760px]">המודל שלנו אינטגרטיבי: הוא משלב עקרונות מהטיפול הפרא-רפואי, ניתוח התנהגות יישומי (ABA) וכלים מהמודל הרגשי-התנהגותי (CBT). לצד מטרות הקבוצה, לכל ילד יש גם מטרות אישיות.</p>
+          <a href="/מיומנויות-חברתיות-לילדים-על-הרצף/" className="mt-5 inline-block font-medium text-brand-deep underline hover:text-sky">
+            למדריך המלא להורים: מיומנויות חברתיות לילדים על הרצף
+          </a>
+        </div>
+      </section>
+
+      {/* איך מתחילים */}
+      <section className="px-5 py-14" aria-labelledby="start-title">
+        <div className="mx-auto max-w-[1100px] text-center">
+          <h2 id="start-title" className="title">איך מתחילים</h2>
+          <span className="divider mx-auto my-5" />
+          <ol className="mt-8 grid gap-6 md:grid-cols-3">
+            {[
+              ['השאירו פרטים', 'שם מלא, טלפון, אזור וגיל הילד/ה.'],
+              ['נחזור אליכם בשיחה טלפונית', 'שיחת הטלפון הראשונה ללא עלות.'],
+              ['מפגש היכרות', 'בשיחה נתאם יחד מפגש היכרות.'],
+            ].map(([title, text], i) => (
+              <li key={title} className="card p-6">
+                <span className="mx-auto flex size-11 items-center justify-center rounded-full bg-brand text-lg font-extrabold text-ink">{i + 1}</span>
+                <h3 className="mt-4 text-[22px] font-extrabold">{title}</h3>
+                <p className="mt-2">{text}</p>
+              </li>
+            ))}
+          </ol>
+          <a href="#contact" className="btn mt-10">
+            {CTA}
+          </a>
         </div>
       </section>
 

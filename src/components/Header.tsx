@@ -55,7 +55,16 @@ export default function Header() {
           <MenuIcon open={open} />
         </button>
 
-        <a href={site.phoneHref} className="btn shrink-0 px-2.5 py-2.5 text-sm font-extrabold md:px-6 md:py-3 md:text-[15px]">
+        <a
+          href="/#contact"
+          // בעמוד שיש בו טופס (למשל עמודי הערים, שבהם העיר כבר מסומנת) גוללים אליו, ולא עוברים לעמוד הבית
+          onClick={(event) => {
+            const form = document.getElementById('contact')
+            if (!form) return
+            event.preventDefault()
+            form.scrollIntoView()
+          }}
+          className="btn shrink-0 px-2.5 py-2.5 text-sm font-extrabold md:px-6 md:py-3 md:text-[15px]">
           ליצירת קשר
         </a>
       </div>

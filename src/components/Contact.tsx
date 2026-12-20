@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { areas, site, whatsappLink } from '../config/site'
 import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, PinIcon, UsersIcon } from './icons'
 
-const DEFAULT_INTRO = 'השאירו פרטים, ונחזור אלייך בשיחה טלפונית כדי לתאם מפגש היכרות'
+const DEFAULT_INTRO = 'השאירו פרטים, ונחזור אליכם בשיחה טלפונית כדי לתאם מפגש היכרות'
 
 function Detail({ icon, href, children }: { icon: ReactNode; href?: string; children: ReactNode }) {
   const body = (
