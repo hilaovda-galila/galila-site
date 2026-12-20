@@ -215,6 +215,9 @@ export default function Home() {
             </article>
           ))}
         </div>
+        <p className="mx-auto mt-8 max-w-[760px] text-center text-lg">
+          אנחנו עובדות יחד כבר הרבה שנים, וקוראות אחת את השנייה. כל אחת מגיעה עם נקודת מבט שונה, והחיבור בינינו יוצר משהו באמצע, שהוא מאוד בריא לילד.
+        </p>
         <blockquote className="mx-auto mt-8 max-w-[720px] text-center text-[21px] leading-snug font-semibold text-brand-deep">
           "ביחד ולחוד אנחנו אוהבות לרדת לפרטים הקטנים, לנתח תהליכים ארוכים וליצור משמעות בחיים של ילדים."
         </blockquote>
