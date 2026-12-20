@@ -356,6 +356,16 @@
       828
     ]
   },
+  "/images/2026/12/hila-galit-portrait.jpg": {
+    "w": 1368,
+    "h": 1167,
+    "variants": [
+      320,
+      640,
+      828,
+      1024
+    ]
+  },
   "/images/2026/12/kriger-circle.jpg": {
     "w": 1024,
     "h": 767,

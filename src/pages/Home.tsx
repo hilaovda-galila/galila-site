@@ -1,5 +1,6 @@
 import BannerVideo from '../components/BannerVideo'
 import Blocks, { Rich } from '../components/Blocks'
+import GroupTabs from '../components/GroupTabs'
 import Img from '../components/Img'
 import Layout from '../components/Layout'
 import ReadMore from '../components/ReadMore'
@@ -7,9 +8,8 @@ import ShortsSequence from '../components/ShortsSequence'
 import Testimonials from '../components/Testimonials'
 import { PinIcon } from '../components/icons'
 import { areas, introVideo, shorts, youtubeChannel } from '../config/site'
-import { groupFormats, groupsTogether } from '../content/groups'
 import { home } from '../content'
-import { goals, parentSees, profile, withParents, workCycle, workStories } from '../content/homeStory'
+import { parentSees } from '../content/homeStory'
 import { testimonials } from '../content/testimonials'
 import { homeFaq } from '../content/homeFaq'
 
@@ -17,7 +17,19 @@ import { homeFaq } from '../content/homeFaq'
 const w = home.widgets
 const CTA = 'אני רוצה לשמוע עוד בשיחה טלפונית'
 
-const firstSentence = (text: string) => text.slice(0, text.indexOf('. ') + 1)
+// תמונה מכל עיר: מי נמצא שם ואיך נראה החדר
+const placePhotos: Record<string, { name: string; alt: string; className: string }> = {
+  חיפה: {
+    name: 'kriger-room-chairs.jpg',
+    alt: 'חדר הפעילות במרכז קריגר בחיפה: כיסאות כחולים מסודרים במעגל',
+    className: 'aspect-[16/10] w-full bg-powder object-cover object-[50%_52%]',
+  },
+  'תל אביב': {
+    name: 'hila-galit-gymnasia.jpg',
+    alt: 'הילה עובדה וגלית ברנהולץ בחדר הפעילות בגימנסיה בתל אביב, ומאחוריהן מעגל כיסאות',
+    className: 'aspect-[16/10] w-full bg-powder object-cover object-top',
+  },
+}
 
 const team = [
   { name: '1704531', text: '291b3a6', image: '9bbbc86', href: '/הצוות-שלנו/#hila' },
@@ -43,6 +55,10 @@ export default function Home() {
         <a href="#contact" className="btn">
           {w['cbf0f2c'].text}
         </a>
+        <figure className="mt-4 w-full max-w-[600px] px-2.5">
+          <Img name="hila-galit-portrait.jpg" alt="גלית ברנהולץ והילה עובדה, המנחות של גלילה, מחייכות" loading="eager" sizes="(min-width: 640px) 600px, 92vw" className="aspect-[6/5] w-full rounded-2xl bg-powder object-cover" />
+          <figcaption className="mt-2 font-medium">מימין: הילה עובדה וגלית ברנהולץ, מנחות יחד את כל הקבוצות</figcaption>
+        </figure>
         <ul className="mt-4 flex flex-wrap justify-center gap-2 text-base">
           {['קבוצות קטנות, עד 8 ילדים בקבוצה', 'בחיפה ובתל אביב', 'מטפלת רגשית ומנתחת התנהגות'].map((item) => (
             <li key={item} className="rounded-full bg-powder px-4 py-1.5 font-medium text-brand-deep">
@@ -66,71 +82,8 @@ export default function Home() {
               <p className="font-semibold">{parentSees.answer}</p>
             </div>
           </div>
-          <Img name="kriger-window-kids.jpg" alt="שלושה ילדים מהקבוצה עומדים זה לצד זה ומסתכלים יחד מהחלון" sizes="(min-width: 768px) 520px, 100vw" className="aspect-[5/4] w-full rounded-2xl object-cover object-[50%_85%] md:aspect-[4/5] md:object-bottom" />
+          <Img name="kids-holding-hands.jpg" alt="שני ילדים מהקבוצה הולכים יד ביד, מצולמים מהגב" loading="eager" sizes="(min-width: 768px) 530px, 100vw" className="aspect-[4/3] w-full rounded-2xl bg-powder object-cover" />
         </div>
-      </section>
-
-      {/* העבודה שמאחורי המפגשים: הפרופיל של כל ילד, ואז מה ראינו, מה החלטנו ומה עשינו */}
-      <section className="mx-auto max-w-[1100px] px-5 py-10 md:py-20" aria-labelledby="approach-title">
-        <h2 id="approach-title" className="title text-center">איך אנחנו עובדות</h2>
-        <span className="divider mx-auto my-5" />
-        <div className="mx-auto max-w-[760px]">
-          <p>{profile.intro}</p>
-          <ul className="mt-5 mb-4 grid gap-2 md:my-6 md:grid-cols-2 md:gap-3">
-            {profile.questions.map((question) => (
-              <li key={question} className="flex items-center rounded-2xl bg-powder px-4 py-2.5 font-medium md:px-5 md:py-4">
-                {question}
-              </li>
-            ))}
-          </ul>
-          <p>{profile.outro}</p>
-        </div>
-
-        <div className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-6">
-          {workCycle.map((stage) => (
-            <div key={stage.title} className="rounded-2xl bg-sand p-5 md:p-6">
-              <h3 className="text-[25px] leading-tight font-extrabold text-brand">{stage.title}</h3>
-              <ul className="mt-4 list-disc ps-5">
-                <li>{stage.points[0]}</li>
-              </ul>
-              <ReadMore about={stage.title}>
-                <ul className="mt-3 list-disc space-y-3 ps-5">
-                  {stage.points.slice(1).map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </ReadMore>
-            </div>
-          ))}
-        </div>
-
-        <h3 className="mt-10 mb-6 text-center md:mt-14 text-[28px] leading-tight font-extrabold text-brand md:text-[32px]">וכשמשהו לא עובד, חושבות מחדש</h3>
-        <div className="swipe md:grid md:grid-cols-3 md:gap-6">
-          {workStories.map((item) => (
-            <article key={item.name} className="card p-6">
-              <h4 className="text-[21px] leading-tight font-extrabold">{item.name}</h4>
-              <p className="mt-4 font-semibold text-brand-deep">מה ראינו</p>
-              <p>{item.saw}</p>
-              <ReadMore about={item.name}>
-                {[
-                  ['מה חשבנו שעומד מאחורי זה', item.thought],
-                  ['מה עשינו', item.did],
-                ].map(([label, text]) => (
-                  <div key={label} className="mt-3">
-                    <p className="font-semibold text-brand-deep">{label}</p>
-                    <p>{text}</p>
-                  </div>
-                ))}
-                {item.story && (
-                  <a href={`/גלילה-קבוצות-חברתיות-2/#story-${item.story}`} className="link mt-2">
-                    לסיפור המלא<span className="sr-only">: {item.name}</span>
-                  </a>
-                )}
-              </ReadMore>
-            </article>
-          ))}
-        </div>
-        <p className="mt-5 text-center text-base text-ink/75">השמות בדויים, ופרטים שונו כדי לשמור על פרטיות הילדים.</p>
       </section>
 
       {/* השירותים שלנו */}
@@ -141,84 +94,64 @@ export default function Home() {
           <span className="divider my-5" />
           <p className="mb-10 max-w-[640px] text-center">מיומנויות חברתיות לילדים על הרצף, בקבוצות קטנות של עד 8 ילדים, לפי גיל.</p>
 
-          <div className="grid w-full gap-8 md:grid-cols-2">
+          <div className="grid w-full gap-5 md:grid-cols-2 md:gap-8">
             {areas.map((area) => (
-              <div key={area.name} className="text-center">
-                <h3 className="flex items-center justify-center gap-2 text-[28px] leading-tight font-extrabold text-brand">
-                  <PinIcon className="size-6 shrink-0" />
-                  {area.name}
-                </h3>
-                <p className="mt-1 mb-4 text-ink/75">
-                  {area.place} · {area.address}
-                </p>
-                <div className="grid grid-cols-2 gap-3 md:gap-4">
-                  {area.groups.map((group) => (
-                    <article key={group.title} className="card px-2 py-4 md:p-5">
-                      <h4 className="text-lg leading-snug md:text-xl font-semibold">{group.title}</h4>
-                      <p className="mt-3 inline-block rounded-full bg-powder px-3 py-1 text-base font-medium text-brand-deep">
-                        {group.day} · {group.time}
-                      </p>
-                    </article>
-                  ))}
+              <article key={area.name} className="card overflow-hidden text-center">
+                <Img {...placePhotos[area.name]} loading="eager" sizes="(min-width: 768px) 530px, 100vw" />
+                <div className="p-5 md:p-7">
+                  <h3 className="flex items-center justify-center gap-2 text-[28px] leading-tight font-extrabold text-brand">
+                    <PinIcon className="size-6 shrink-0" />
+                    {area.name}
+                  </h3>
+                  <p className="mt-1 text-ink/75">
+                    {area.place} · {area.address}
+                  </p>
+                  <ul className="mt-3 divide-y divide-brand-soft/60 border-y border-brand-soft/60">
+                    {area.groups.map((group) => (
+                      <li key={group.title} className="py-2.5">
+                        <span className="block font-semibold">{group.title}</span>
+                        <span className="text-brand-deep">
+                          {group.day} · {group.time}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={area.page} className="btn mt-5">
+                    כל הפרטים על הקבוצה ב{area.name}
+                  </a>
+                  <a
+                    href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(area.address)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link mt-1 flex justify-center"
+                  >
+                    ניווט אל {area.place}
+                    <span className="sr-only"> בגוגל מפות, {area.address} (נפתח בחלון חדש)</span>
+                  </a>
                 </div>
-                <a href={area.page} className="btn mt-5">
-                  כל הפרטים על הקבוצה ב{area.name}
-                </a>
-                <a
-                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(area.address)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link mt-2 flex justify-center"
-                >
-                  ניווט אל {area.place}
-                  <span className="sr-only"> בגוגל מפות, {area.address} (נפתח בחלון חדש)</span>
-                </a>
-              </div>
+              </article>
             ))}
           </div>
-
-          {/* איך נראה מפגש בכל קבוצת גיל */}
-          <div className="mt-12 w-full">
-            <h3 className="mb-6 text-center text-[28px] leading-tight font-extrabold text-brand md:text-[32px]">איך נראה מפגש</h3>
-            <Img name="kriger-room-chairs.jpg" alt="חדר הפעילות לפני מפגש: כיסאות כחולים מסודרים במעגל" sizes="(min-width: 1100px) 1100px, 100vw" className="mb-6 aspect-[16/9] w-full rounded-2xl object-cover object-[50%_52%] md:aspect-[21/8]" />
-            <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-              {groupFormats.map((group) => (
-                <article key={group.title} className="card p-5 md:p-8">
-                  <h4 className="text-[24px] leading-tight font-extrabold">{group.title}</h4>
-                  <p className="mt-2 inline-block rounded-full bg-powder px-3 py-1 text-base font-medium text-brand-deep">{group.ages}</p>
-                  <p className="mt-4">{firstSentence(group.text)}</p>
-                  <ReadMore about={group.title}>
-                    <p className="mt-2">{group.text.slice(firstSentence(group.text).length + 1)}</p>
-                  </ReadMore>
-                </article>
-              ))}
-            </div>
-            <article className="card mt-4 p-5 md:mt-6 md:p-8">
-              <h4 className="text-[24px] leading-tight font-extrabold">{groupsTogether.title}</h4>
-              <ul className="mt-4 list-disc ps-5">
-                <li>{groupsTogether.points[0]}</li>
-              </ul>
-              <ReadMore about={groupsTogether.title}>
-                <ul className="mt-3 list-disc space-y-3 ps-5">
-                  {groupsTogether.points.slice(1).map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </ReadMore>
-            </article>
-          </div>
-
-          <a href="#contact" className="btn mt-7 md:mt-10">
-            {CTA}
-          </a>
         </div>
       </section>
 
+      {/* כל ההסברים על הקבוצה, ברובריקות */}
+      <section className="mx-auto max-w-[1100px] px-5 py-10 md:py-16" aria-labelledby="group-title">
+        <span id="4" />
+        <span id="5" />
+        <h2 id="group-title" className="title text-center">הכול על הקבוצה</h2>
+        <span className="divider mx-auto my-5" />
+        <p className="mb-5 text-center">בחרו מה מעניין אתכם:</p>
+        <GroupTabs />
+      </section>
+
       {/* הצוות שלנו */}
-      <section className="mx-auto max-w-[1100px] px-5 py-10">
+      <section className="bg-sand px-5 py-10 md:py-16">
+        <div className="mx-auto max-w-[1100px]">
         <span id="6" />
         <h2 className="title text-center">{w['718463c'].text}</h2>
         <p className="mx-auto mt-4 mb-6 max-w-[680px] md:mb-10">אחת השאלות הראשונות היא פשוטה: מי יהיה שם עם הילד שלי? אז נכיר. את כל הקבוצות אנחנו מנחות יחד, אחת מהעולם הרגשי ואחת מעולם ניתוח ההתנהגות.</p>
+        <Img name="hila-galit-working.jpg" alt="גלית והילה יושבות יחד ליד המחשב ומתכננות, עם ציוד המשחק של הקבוצה" sizes="(min-width: 1100px) 1100px, 100vw" className="mb-5 aspect-[4/3] w-full rounded-2xl bg-powder object-cover md:mb-8 md:aspect-[2/1]" />
         <div className="grid gap-4 md:grid-cols-2 md:gap-6">
           {team.map((member) => (
             <article key={member.name} className="card p-5 md:p-8 md:text-center">
@@ -234,24 +167,22 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <div className="mt-8 grid items-center gap-8 md:grid-cols-2">
-          <Img name="hila-galit-kriger.jpg" alt="הילה עובדה וגלית ברנהולץ יושבות יחד על כיסאות הילדים בחדר הפעילות של גלילה" sizes="(min-width: 768px) 530px, 100vw" className="aspect-[4/3] w-full rounded-2xl object-cover object-[50%_65%]" />
-          <div>
-        <p>
+        <p className="mx-auto mt-6 max-w-[760px]">
           אנחנו עובדות יחד כבר הרבה שנים, וקוראות אחת את השנייה. כל אחת מגיעה עם נקודת מבט שונה, והחיבור בינינו יוצר משהו באמצע, שהוא מאוד בריא לילד.
         </p>
-        <blockquote className="mt-6 border-s-[3px] border-sun ps-4 text-[21px] leading-snug font-semibold text-brand-deep">
+        <blockquote className="mx-auto mt-4 max-w-[760px] text-[21px] leading-snug font-semibold text-brand-deep">
           "ביחד ולחוד אנחנו אוהבות לרדת לפרטים הקטנים, לנתח תהליכים ארוכים וליצור משמעות בחיים של ילדים."
         </blockquote>
-        <a href="/הצוות-שלנו/" className="btn mt-6">
-          עוד על הצוות
-        </a>
-          </div>
+        <div className="mt-6 text-center">
+          <a href="/הצוות-שלנו/" className="btn">
+            עוד על הצוות
+          </a>
+        </div>
         </div>
       </section>
 
       {/* הורים ממליצים */}
-      <section className="bg-sand px-5 py-10 md:py-16">
+      <section className="px-5 py-10 md:py-16">
         <span id="13" />
         <h2 className="title text-center">{w['3ec2969'].text}</h2>
         <span className="divider mx-auto mt-5 mb-8" />
@@ -263,49 +194,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* מה ההורים מקבלים */}
-      <section className="mx-auto max-w-[1100px] px-5 py-10 md:py-14" aria-labelledby="parents-title">
-        <h2 id="parents-title" className="title text-center">שיתוף הפעולה איתכם</h2>
-        <span className="divider mx-auto my-5" />
-        <p className="mx-auto max-w-[760px]">אתם מלווים את הילד לאורך כל החיים, ואתם יודעים עליו הכי הרבה. לכן אתם העמיתים שלנו בתהליך הלמידה שלו. אנחנו מאמינות שתמיכה של כל המעגלים סביב הילד היא המפתח להצלחה.</p>
-        <div className="mt-6 grid gap-4 md:mt-8 md:grid-cols-3 md:gap-6">
-          {withParents.map((item) => (
-            <div key={item.title} className="card p-5 md:p-6">
-              <h3 className="text-[22px] font-extrabold">{item.title}</h3>
-              <p className="mt-2">{firstSentence(item.text)}</p>
-              <ReadMore about={item.title}>
-                <p className="mt-1">{item.text.slice(firstSentence(item.text).length + 1)}</p>
-              </ReadMore>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* המודל שלנו – בקצרה; ההסבר המלא במדריך */}
-      <section className="bg-sand px-5 py-10 md:py-16" aria-labelledby="model-title">
-        <span id="4" />
-        <span id="5" />
-        <div className="mx-auto max-w-[1100px] text-center">
-          <h2 id="model-title" className="title">מה מתרגלים בקבוצה</h2>
-          <span className="divider mx-auto my-5" />
-          <p className="mx-auto max-w-[760px] text-start">המפגש מובנה, צפוי וחוזר על עצמו. כשהילד יודע מה יקרה עכשיו ומה יבוא אחר כך, החרדה יורדת והקשב מתפנה ללמידה.</p>
-          <div className="mt-6 goals max-md:divide-y max-md:divide-brand-soft/60 max-md:px-5 md:mt-8 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-4">
-            {goals.map(([title, text]) => (
-              <div key={title} className="goal py-3 text-start md:p-5">
-                <h3 className="text-[21px] font-extrabold text-brand">{title}</h3>
-                <p className="md:mt-2">{text}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mx-auto mt-6 max-w-[760px] text-start">המודל שלנו אינטגרטיבי: הוא משלב עקרונות מהטיפול הפרא-רפואי, ניתוח התנהגות יישומי (ABA) וכלים מהמודל הרגשי-התנהגותי (CBT). לצד מטרות הקבוצה, לכל ילד יש גם מטרות אישיות.</p>
-          <a href="/מיומנויות-חברתיות-לילדים-על-הרצף/" className="link mt-4">
-            למדריך המלא להורים: מיומנויות חברתיות לילדים על הרצף
-          </a>
-        </div>
-      </section>
-
       {/* איך מתחילים */}
-      <section className="px-5 py-10 md:py-14" aria-labelledby="start-title">
+      <section className="bg-sand px-5 py-10 md:py-14" aria-labelledby="start-title">
         <div className="mx-auto max-w-[1100px] text-center">
           <h2 id="start-title" className="title">איך מתחילים</h2>
           <span className="divider mx-auto my-5" />
@@ -333,14 +223,17 @@ export default function Home() {
       {/* שאלות נפוצות */}
       <section id="faq" className="mx-auto max-w-[900px] px-5 py-10 md:py-14" aria-labelledby="faq-title">
         <div className="flex flex-col items-center">
-          <h2 id="faq-title" className="title text-center">
+          <h2 id="faq-title" className="title text-center max-md:text-[32px]">
             שאלות נפוצות על הקבוצה החברתית לילדים על הרצף
           </h2>
           <span className="divider my-5" />
           <p className="mb-6 text-center text-lg">ריכזנו כאן תשובות קצרות לשאלות נפוצות על הקבוצות.</p>
         </div>
         <div className="card p-5 md:p-8">
-          <Blocks blocks={[{ type: 'faq', items: homeFaq }]} />
+          <Blocks blocks={[{ type: 'faq', items: homeFaq.slice(0, 4) }]} />
+          <ReadMore about="שאלות נוספות">
+            <Blocks blocks={[{ type: 'faq', items: homeFaq.slice(4) }]} />
+          </ReadMore>
         </div>
       </section>
 
