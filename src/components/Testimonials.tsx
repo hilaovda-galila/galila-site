@@ -53,6 +53,10 @@ function Card({ item, colorIndex }: { item: Testimonial; colorIndex: number }) {
 // במחשב שלושה כרטיסים. החיצים מזיזים כרטיס אחד בכל לחיצה. אין מעבר אוטומטי – ההורה קורא בקצב שלו.
 export default function Testimonials({ items }: { items: Testimonial[] }) {
   const track = useRef<HTMLDivElement>(null)
+  // ההצמדה לכרטיס מופעלת רק כשנוגעים ברצועה: בטעינת העמוד היא יוצרת גלילה קטנה,
+  // ובגללה הדפדפן (וגוגל) מפסיק למדוד את מהירות הצגת התוכן המרכזי (LCP)
+  const [snap, setSnap] = useState(false)
+  const enableSnap = () => setSnap(true)
 
   // בעברית (RTL) "הבא" נמצא משמאל, ולכן גלילה קדימה היא בכיוון השלילי
   const move = (direction: 1 | -1) => {
@@ -69,7 +73,10 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
     <div className="mx-auto max-w-[1200px]" aria-roledescription="carousel" aria-label="הורים ממליצים">
       <div
         ref={track}
-        className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-1 pt-1 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        onPointerEnter={enableSnap}
+        onTouchStart={enableSnap}
+        onFocus={enableSnap}
+        className={`flex ${snap ? 'snap-x snap-mandatory' : ''} gap-5 overflow-x-auto scroll-smooth px-1 pt-1 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
       >
         {items.map((item, i) => (
           <div key={item.text} className="w-[85%] shrink-0 snap-start sm:w-[60%] md:w-[calc((100%-2.5rem)/3)]">
