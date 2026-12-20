@@ -12,6 +12,7 @@
     "deploy": "npm run build && node scripts/deploy-ftp.mjs"
   },
   "dependencies": {
+    "@fontsource/frank-ruhl-libre": "^5.3.1",
     "@fontsource/rubik": "^5.3.0",
     "@vercel/analytics": "^2.0.1",
     "react": "^19.1.0",

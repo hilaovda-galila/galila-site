@@ -75,7 +75,7 @@ export default function Contact({ intro = DEFAULT_INTRO, defaultArea = '' }: { i
       <span id="7" />
       <div className="mx-auto grid max-w-[1100px] gap-8 md:grid-cols-[1.4fr_1fr]">
         <div className="card p-6 md:p-9">
-          <h2 className="text-center text-[38px] leading-tight font-extrabold text-brand md:text-[46px]">צרו קשר</h2>
+          <h2 className="text-center text-[38px] leading-tight font-bold text-ink md:text-[46px]">צרו קשר</h2>
           <p className="mt-3 mb-6 text-center text-lg">{intro}</p>
           <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
             <label className="block">
@@ -114,7 +114,7 @@ export default function Contact({ intro = DEFAULT_INTRO, defaultArea = '' }: { i
         </div>
 
         <div className="p-2 md:p-6">
-          <h2 className="text-center text-[30px] leading-tight font-extrabold text-brand md:text-[34px]">פרטי התקשרות</h2>
+          <h2 className="text-center text-[30px] leading-tight font-bold text-ink md:text-[34px]">פרטי התקשרות</h2>
           <ul className="mx-auto mt-5 w-fit">
             {site.phones.map((phone) => (
               <Detail key={phone.href} icon={<PhoneIcon className={iconClass} />} href={phone.href}>

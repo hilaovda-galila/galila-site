@@ -314,6 +314,16 @@
       1024
     ]
   },
+  "/images/2026/12/galila-group-smiles.jpg": {
+    "w": 1600,
+    "h": 1200,
+    "variants": [
+      320,
+      640,
+      828,
+      1024
+    ]
+  },
   "/images/2026/12/gymnasia-room.jpg": {
     "w": 767,
     "h": 1024,
@@ -354,16 +364,6 @@
       320,
       640,
       828
-    ]
-  },
-  "/images/2026/12/hila-galit-portrait.jpg": {
-    "w": 1368,
-    "h": 1167,
-    "variants": [
-      320,
-      640,
-      828,
-      1024
     ]
   },
   "/images/2026/12/kriger-circle.jpg": {

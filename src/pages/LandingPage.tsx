@@ -44,7 +44,7 @@ export default function LandingPage({ page }: { page: Page }) {
         <header className="text-center">
           <h1 className="title">{page.h1}</h1>
           <span className="divider mx-auto my-5" />
-          {page.subtitle && <p className="text-[20px] leading-snug font-extrabold text-brand md:text-[23px]">{page.subtitle}</p>}
+          {page.subtitle && <p className="text-[20px] leading-snug font-bold text-ink md:text-[23px]">{page.subtitle}</p>}
         </header>
 
         <Rich html={page.intro} className="mt-6 text-lg" />
@@ -56,7 +56,7 @@ export default function LandingPage({ page }: { page: Page }) {
           const isFaq = section.h2.includes('שאלות נפוצות')
           return (
             <section key={section.h2} id={person?.id} className="mt-12 scroll-mt-6">
-              <h2 className="mb-4 text-[28px] leading-tight font-extrabold text-brand md:text-[34px]">{section.h2}</h2>
+              <h2 className="mb-4 text-[28px] leading-tight font-bold text-ink md:text-[34px]">{section.h2}</h2>
               {person?.image && (
                 <div className="mb-5 size-[150px] overflow-hidden rounded-full bg-powder ring-4 ring-brand-soft/50">
                   <Img name={person.image} alt={section.h2} sizes="150px" className="size-full object-cover object-top" />
@@ -100,7 +100,7 @@ export default function LandingPage({ page }: { page: Page }) {
         {/* שאלות נפוצות לעמוד שאין בו מקטע ייעודי להן */}
         {page.faq.length > 0 && !page.sections.some((s) => s.h2.includes('שאלות נפוצות')) && (
           <section className="mt-12">
-            <h2 className="mb-4 text-[28px] leading-tight font-extrabold text-brand md:text-[34px]">שאלות נפוצות</h2>
+            <h2 className="mb-4 text-[28px] leading-tight font-bold text-ink md:text-[34px]">שאלות נפוצות</h2>
             <Blocks blocks={[{ type: 'faq', items: page.faq }]} />
           </section>
         )}

@@ -21,7 +21,7 @@ export default function PostPage({ post }: { post: Post }) {
   return (
     <Layout title={post.metaTitle} contactIntro={POST_CONTACT_INTRO}>
       <article className="mx-auto max-w-[900px] px-5 py-8">
-        <h1 className="text-[34px] leading-tight font-extrabold text-brand md:text-[52px]">{post.title}</h1>
+        <h1 className="text-[34px] leading-tight font-bold text-ink md:text-[52px]">{post.title}</h1>
         <p className="mt-4 flex flex-wrap gap-x-5 text-sm text-ink/70">
           <time dateTime={post.date}>{post.dateText}</time>
           <span>{post.author}</span>
@@ -31,7 +31,7 @@ export default function PostPage({ post }: { post: Post }) {
 
         {/* קישור מכל כתבה אל הקבוצות עצמן */}
         <div className="card mt-10 p-6 text-center">
-          <p className="text-xl font-extrabold text-brand">הקבוצות החברתיות של גלילה</p>
+          <p className="text-xl font-bold text-ink">הקבוצות החברתיות של גלילה</p>
           <p className="mt-2">קבוצות קטנות לילדים וילדות על הרצף בגילאי 4–9, לתרגול מיומנויות חברתיות:</p>
           <ul className="mt-3 flex flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-6">
             {areas.map((area) => (
@@ -47,7 +47,7 @@ export default function PostPage({ post }: { post: Post }) {
         <aside className="mt-10 flex flex-col items-center gap-5 border-t-[3px] border-sun pt-8 text-center sm:flex-row sm:text-start">
           <Img name={author.image} alt={author.name} sizes="100px" className="size-[100px] shrink-0 rounded-full object-cover" />
           <div>
-            <p className="text-xl font-extrabold text-brand">{author.name}</p>
+            <p className="text-xl font-bold text-ink">{author.name}</p>
             <p className="mt-1">{author.bio}</p>
           </div>
         </aside>

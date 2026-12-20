@@ -45,7 +45,7 @@ export default function ComingSoon() {
               <path d="M8 5v14l11-7z" />
             </svg>
           </span>
-          <h2 id="soon-title" className="mt-5 text-[30px] leading-tight font-extrabold text-brand">
+          <h2 id="soon-title" className="mt-5 text-[30px] leading-tight font-bold text-ink">
             בקרוב!
           </h2>
           <p id="soon-text" className="mt-3 text-lg">

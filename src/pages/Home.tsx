@@ -10,6 +10,7 @@ import { PinIcon } from '../components/icons'
 import { areas, introVideo, shorts, youtubeChannel } from '../config/site'
 import { home } from '../content'
 import { parentSees } from '../content/homeStory'
+import { fitQuiz } from '../content/fitQuiz'
 import { testimonials } from '../content/testimonials'
 import { homeFaq } from '../content/homeFaq'
 
@@ -25,9 +26,9 @@ const placePhotos: Record<string, { name: string; alt: string; className: string
     className: 'aspect-[16/10] w-full bg-powder object-cover object-[50%_52%]',
   },
   'תל אביב': {
-    name: 'hila-galit-gymnasia.jpg',
-    alt: 'הילה עובדה וגלית ברנהולץ בחדר הפעילות בגימנסיה בתל אביב, ומאחוריהן מעגל כיסאות',
-    className: 'aspect-[16/10] w-full bg-powder object-cover object-top',
+    name: 'gymnasia-room.jpg',
+    alt: 'ילדים משחקים עם המנחה בחדר הפעילות בגימנסיה בתל אביב. פני הילדים מכוסות בסמיילי',
+    className: 'aspect-[16/10] w-full bg-powder object-cover object-[50%_32%]',
   },
 }
 
@@ -39,33 +40,28 @@ const team = [
 export default function Home() {
   return (
     <Layout title={home.metaTitle} contactIntro={w['9e3b821']?.html?.replace(/<[^>]+>/g, '')}>
-      {/* סרטון ההיכרות – לכל רוחב האתר, מתחת לתפריט */}
-      <section className="mx-auto max-w-site" aria-label="סרטון היכרות">
-        <BannerVideo id={introVideo.id} title={introVideo.title} />
-      </section>
-
-      {/* פתיח – הטקסט המקורי, ומתחתיו שלוש עובדות קצרות מהאתר */}
-      <section className="mx-auto flex max-w-site flex-col items-center gap-[11px] px-2.5 pt-6 pb-8 text-center md:pt-10 md:pb-10">
-        <h1 className="flex flex-col items-center gap-[11px] font-extrabold text-brand">
-          <span className="text-[32px] leading-tight md:text-[41px]">{w['4d9b430'].text}</span>
-          <span className="sr-only"> – </span>
-          <span className="text-[20px] leading-tight md:text-[23px]">{w['c7af937'].text}</span>
-        </h1>
-        <Rich html={w['20fdeab'].html} />
-        <a href="#contact" className="btn">
-          {w['cbf0f2c'].text}
-        </a>
-        <figure className="mt-4 w-full max-w-[600px] px-2.5">
-          <Img name="hila-galit-portrait.jpg" alt="גלית ברנהולץ והילה עובדה, המנחות של גלילה, מחייכות" loading="eager" sizes="(min-width: 640px) 600px, 92vw" className="aspect-[6/5] w-full rounded-2xl bg-powder object-cover" />
-          <figcaption className="mt-2 font-medium">מימין: הילה עובדה וגלית ברנהולץ, מנחות יחד את כל הקבוצות</figcaption>
+      {/* פתיח: מי אנחנו ולמי, לצד תמונה שלנו עם הילדים */}
+      <section className="mx-auto grid max-w-[1200px] items-center gap-8 px-5 pt-8 pb-12 md:grid-cols-[1fr_1.1fr] md:gap-14 md:pt-14 md:pb-20">
+        <div>
+          <h1>
+            <span className="block text-[38px] leading-[1.1] lg:text-[56px]">{w['4d9b430'].text}</span>
+            <span className="sr-only"> – </span>
+            <span className="mt-4 block font-sans text-[20px] leading-snug font-medium text-brand-deep md:text-[23px]">{w['c7af937'].text}</span>
+          </h1>
+          <p className="mt-4 md:text-[20px]">{w['20fdeab'].html?.replace(/<[^>]+>|🌈/g, '').trim()}.</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a href="#contact" className="btn">
+              {w['cbf0f2c'].text}
+            </a>
+            <a href={fitQuiz.path} className="link">
+              האם קבוצה מתאימה לילד שלי?
+            </a>
+          </div>
+        </div>
+        <figure>
+          <Img name="galila-group-smiles.jpg" alt="הילה עובדה וגלית ברנהולץ מחייכות יחד עם שלושה ילדים מהקבוצה. פני הילדים מכוסות בסמיילי" loading="eager" fetchPriority="high" sizes="(min-width: 1200px) 600px, (min-width: 768px) 50vw, 92vw" className="aspect-[4/3] w-full rounded-3xl bg-powder object-cover" />
+          <figcaption className="mt-3 text-center text-base text-ink/75">הילה וגלית עם ילדים מהקבוצה. הפנים מכוסות, כדי לשמור על פרטיות הילדים.</figcaption>
         </figure>
-        <ul className="mt-4 flex flex-wrap justify-center gap-2 text-base">
-          {['קבוצות קטנות, עד 8 ילדים בקבוצה', 'בחיפה ובתל אביב', 'מטפלת רגשית ומנתחת התנהגות'].map((item) => (
-            <li key={item} className="rounded-full bg-powder px-4 py-1.5 font-medium text-brand-deep">
-              {item}
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* מה ההורה חווה, ולמה הוקמה גלילה (במקום "אודותינו") */}
@@ -73,7 +69,7 @@ export default function Home() {
         <span id="2" />
         <div className="mx-auto grid max-w-[1100px] items-center gap-8 md:grid-cols-2">
           <div>
-            <h2 className="text-center text-[36px] leading-tight font-extrabold text-brand md:text-[46px]">{parentSees.title}</h2>
+            <h2 className="text-center text-[36px] leading-tight font-bold text-ink md:text-[46px]">{parentSees.title}</h2>
             <span className="divider mx-auto my-5" />
             <div className="mx-auto max-w-[480px] space-y-4">
               {parentSees.text.map((line) => (
@@ -82,8 +78,13 @@ export default function Home() {
               <p className="font-semibold">{parentSees.answer}</p>
             </div>
           </div>
-          <Img name="kids-holding-hands.jpg" alt="שני ילדים מהקבוצה הולכים יד ביד, מצולמים מהגב" loading="eager" sizes="(min-width: 768px) 530px, 100vw" className="aspect-[4/3] w-full rounded-2xl bg-powder object-cover" />
+          <Img name="gymnasia-walk.jpg" alt="ילדות וילדים מהקבוצה הולכים יחד בשביל, שתיים מהן יד ביד. מצולמים מהגב" loading="eager" sizes="(min-width: 768px) 530px, 100vw" className="aspect-[4/5] max-h-[560px] w-full rounded-3xl bg-powder object-cover object-[50%_70%]" />
         </div>
+      </section>
+
+      {/* סרטון ההיכרות – לכל רוחב האתר, מתחת לתפריט */}
+      <section className="mx-auto max-w-[1200px] px-5 py-12 md:py-20 [&>*]:overflow-hidden [&>*]:rounded-3xl" aria-label="סרטון היכרות">
+        <BannerVideo id={introVideo.id} title={introVideo.title} />
       </section>
 
       {/* השירותים שלנו */}
@@ -99,7 +100,7 @@ export default function Home() {
               <article key={area.name} className="card overflow-hidden text-center">
                 <Img {...placePhotos[area.name]} loading="eager" sizes="(min-width: 768px) 530px, 100vw" />
                 <div className="p-5 md:p-7">
-                  <h3 className="flex items-center justify-center gap-2 text-[28px] leading-tight font-extrabold text-brand">
+                  <h3 className="flex items-center justify-center gap-2 text-[28px] leading-tight font-bold text-ink">
                     <PinIcon className="size-6 shrink-0" />
                     {area.name}
                   </h3>
@@ -135,6 +136,17 @@ export default function Home() {
         </div>
       </section>
 
+      {/* השאלון להורים */}
+      <section className="px-5 pt-12 md:pt-20" aria-labelledby="quiz-title">
+        <div className="mx-auto max-w-[1100px] rounded-3xl bg-powder px-6 py-10 text-center md:px-12 md:py-14">
+          <h2 id="quiz-title" className="title">{fitQuiz.title}</h2>
+          <p className="mx-auto mt-4 max-w-[620px]">{fitQuiz.lead}</p>
+          <a href={fitQuiz.path} className="btn mt-6">
+            לשאלון הקצר
+          </a>
+        </div>
+      </section>
+
       {/* כל ההסברים על הקבוצה, ברובריקות */}
       <section className="mx-auto max-w-[1100px] px-5 py-10 md:py-16" aria-labelledby="group-title">
         <span id="4" />
@@ -151,7 +163,6 @@ export default function Home() {
         <span id="6" />
         <h2 className="title text-center">{w['718463c'].text}</h2>
         <p className="mx-auto mt-4 mb-6 max-w-[680px] md:mb-10">אחת השאלות הראשונות היא פשוטה: מי יהיה שם עם הילד שלי? אז נכיר. את כל הקבוצות אנחנו מנחות יחד, אחת מהעולם הרגשי ואחת מעולם ניתוח ההתנהגות.</p>
-        <Img name="hila-galit-working.jpg" alt="גלית והילה יושבות יחד ליד המחשב ומתכננות, עם ציוד המשחק של הקבוצה" sizes="(min-width: 1100px) 1100px, 100vw" className="mb-5 aspect-[4/3] w-full rounded-2xl bg-powder object-cover md:mb-8 md:aspect-[2/1]" />
         <div className="grid gap-4 md:grid-cols-2 md:gap-6">
           {team.map((member) => (
             <article key={member.name} className="card p-5 md:p-8 md:text-center">

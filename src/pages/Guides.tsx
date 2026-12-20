@@ -27,14 +27,14 @@ export default function Guides() {
         <section aria-labelledby="updates" className="card mx-auto mt-8 max-w-[760px] p-6 md:p-8">
           {sent ? (
             <div className="text-center" role="status">
-              <h2 id="updates" className="text-[26px] leading-tight font-extrabold text-brand md:text-[30px]">
+              <h2 id="updates" className="text-[26px] leading-tight font-bold text-ink md:text-[30px]">
                 תודה, נעדכן אתכם
               </h2>
               <p className="mt-2">כשהקורסים יהיו מוכנים, תקבלו מאיתנו הודעה.</p>
             </div>
           ) : (
             <>
-              <h2 id="updates" className="text-center text-[26px] leading-tight font-extrabold text-brand md:text-[30px]">
+              <h2 id="updates" className="text-center text-[26px] leading-tight font-bold text-ink md:text-[30px]">
                 רוצים לשמוע ראשונים?
               </h2>
               <LeadForm submitLabel="עדכנו אותי" onDone={() => setSent(true)} />

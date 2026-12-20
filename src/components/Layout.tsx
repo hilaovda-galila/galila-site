@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import { Link } from 'react-router'
 import { areas, paths, site, whatsappLink } from '../config/site'
+import { fitQuiz } from '../content/fitQuiz'
 import Contact from './Contact'
 import Header from './Header'
 import { WhatsAppIcon } from './icons'
@@ -55,6 +56,7 @@ export default function Layout({ title, children, contactIntro, contactArea, con
         <nav aria-label="קישורים בתחתית העמוד" className="mt-3 flex flex-wrap justify-center gap-x-5 text-base [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:gap-1">
           <Link to="/מיומנויות-חברתיות-לילדים-על-הרצף/" className="hover:underline">מיומנויות חברתיות לילדים על הרצף</Link>
           <Link to="/הצוות-שלנו/" className="hover:underline">הצוות שלנו</Link>
+          <Link to={fitQuiz.path} className="hover:underline">האם קבוצה מתאימה לילד שלי? שאלון להורים</Link>
           <Link to={paths.cases} className="hover:underline">תיאורי מקרה</Link>
           <Link to={paths.blog} className="hover:underline">בלוג</Link>
           {site.leadsEndpoint && <Link to={paths.downloads} className="hover:underline">חומרים להורדה בחינם</Link>}

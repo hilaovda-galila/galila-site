@@ -21,7 +21,7 @@ function NavItem({ href, label, className, onClick }: { href: string; label: str
 
 // לשונית: מלבן לחיץ בגובה 44 פיקסלים לפחות (נוח ללחיצה גם באצבע), עם מסגרת ברורה במיקוד מקלדת
 const tabClass =
-  'flex min-h-11 items-center justify-center rounded-lg border border-brand-soft bg-white px-3 py-2 text-center text-[17px] leading-tight font-medium text-brand-deep transition-colors hover:border-brand hover:bg-powder'
+  'flex min-h-11 items-center justify-center rounded-lg px-3 py-2 text-center text-[17px] leading-tight font-medium text-ink transition-colors hover:bg-powder hover:text-brand-deep max-lg:border max-lg:border-brand-soft max-lg:bg-white'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -37,8 +37,8 @@ export default function Header() {
           )}
         </Link>
 
-        {/* לשוניות כמלבנים לחיצים, 4 בשורה בשתי שורות */}
-        <nav className="hidden grow grid-cols-4 gap-2 lg:grid lg:max-w-[860px]" aria-label="ניווט ראשי">
+        {/* קישורים נקיים: שורה אחת במסך רחב, 4 בשורה במסך בינוני */}
+        <nav className="hidden grow grid-cols-4 gap-x-1 lg:grid lg:max-w-[760px] xl:flex xl:max-w-none xl:justify-center" aria-label="ניווט ראשי">
           {navLinks.map((link) => (
             <NavItem key={link.label} {...link} className={tabClass} />
           ))}

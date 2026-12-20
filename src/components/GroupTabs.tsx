@@ -4,7 +4,7 @@ import Img from './Img'
 import ReadMore from './ReadMore'
 import Tabs from './Tabs'
 
-const heading = 'text-[26px] leading-tight font-extrabold text-brand md:text-[32px]'
+const heading = 'text-[26px] leading-tight font-bold text-ink md:text-[32px]'
 const subheading = 'text-[21px] leading-tight font-extrabold'
 
 // כל מה שהורה רוצה לדעת על הקבוצה, ברובריקות (עמוד הבית)
@@ -17,7 +17,7 @@ export default function GroupTabs() {
           label: 'איך נראה מפגש',
           content: (
             <div className="grid gap-6 md:grid-cols-[1fr_1.5fr] md:gap-9">
-              <Img name="kids-walking-to-yard.jpg" alt="ילדי הקבוצה הולכים יחד לחצר, מצולמים מהגב" sizes="(min-width: 768px) 400px, 100vw" className="aspect-[16/10] w-full rounded-2xl bg-powder object-cover object-[40%_60%] md:aspect-[4/5]" />
+              <Img name="kriger-circle.jpg" alt="ילדי הקבוצה והמנחות יושבים יחד במעגל על כיסאות כחולים. פני הילדים מכוסות או מצולמות מהגב" sizes="(min-width: 768px) 400px, 100vw" className="aspect-[16/10] w-full rounded-2xl bg-powder object-cover object-center md:aspect-[4/5]" />
               <div>
                 <h3 className={heading}>איך נראה מפגש</h3>
                 {groupFormats.map((group) => (
@@ -61,7 +61,6 @@ export default function GroupTabs() {
           label: 'איך אנחנו עובדות',
           content: (
             <>
-              <Img name="writing-session-notes.jpg" alt="כתיבת סיכום אחרי מפגש, ליד המחשב וכרטיסיות התקשורת של גלילה" sizes="(min-width: 768px) 1000px, 100vw" className="mb-5 aspect-[16/9] w-full rounded-2xl bg-powder object-cover md:aspect-[3/1]" />
               <h3 className={heading}>איך אנחנו עובדות</h3>
               <div className="mt-4 grid gap-5 md:grid-cols-3 md:gap-8">
                 {workCycle.map((stage) => (

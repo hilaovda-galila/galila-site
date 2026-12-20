@@ -33,7 +33,7 @@ export default function Cases() {
     <Layout title="תיאורי מקרה מהקבוצה החברתית לילדים על הרצף | גלילה" contactIntro={CASES_CONTACT_INTRO}>
       <div className="mx-auto max-w-site px-5 py-8">
         <h1 className="title text-center">תיאורי מקרה מהקבוצה החברתית לילדים על הרצף</h1>
-        {intro && <p className="mx-auto mt-5 max-w-[1000px] text-center text-[20px] leading-snug font-extrabold text-brand md:text-[23px]">{intro.text}</p>}
+        {intro && <p className="mx-auto mt-5 max-w-[1000px] text-center text-[20px] leading-snug font-bold text-ink md:text-[23px]">{intro.text}</p>}
 
         {stories.map((story, i) => {
           const { heading, body } = splitStory(story.text.html)

@@ -10,6 +10,8 @@ import Cases from './pages/Cases'
 import CoursePage from './pages/CoursePage'
 import Courses, { coursesMeta } from './pages/Courses'
 import Downloads, { downloadsMeta } from './pages/Downloads'
+import FitQuiz from './pages/FitQuiz'
+import { fitQuiz } from './content/fitQuiz'
 import Guides, { guidesMeta } from './pages/Guides'
 import MyCourses from './pages/MyCourses'
 import { homeFaq } from './content/homeFaq'
@@ -43,6 +45,8 @@ export const pages: Page[] = [
     : { path: paths.courses, title: 'קורסים דיגיטליים – בקרוב | גלילה', description: 'בקרוב: קורסים דיגיטליים להורים מבית גלילה.', private: true, element: <ComingSoon /> },
   // חומרים להורדה: עד שמוגדרת כתובת השמירה (site.leadsEndpoint) העמוד לא נכנס למפת האתר ולגוגל
   { path: paths.downloads, ...downloadsMeta, private: !site.leadsEndpoint, element: <Downloads /> },
+  // השאלון להורים: האם הילד פנוי לקבוצה חברתית
+  { path: fitQuiz.path, title: fitQuiz.metaTitle, description: fitQuiz.description, element: <FitQuiz /> },
   // קורסים מקוונים – עד שיהיו מוכנים: "בקרוב" וטופס לעדכונים, מחוץ לגוגל
   { path: paths.guides, ...guidesMeta, private: true, element: <Guides /> },
   // עמוד לכל קורס – רק בתצוגה המקדימה של הקורסים (npm run dev:courses)

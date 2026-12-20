@@ -48,14 +48,14 @@ export default function Downloads() {
         <section aria-labelledby="unlock" className="card mx-auto mt-8 max-w-[760px] p-6 md:p-8">
           {unlocked ? (
             <div className="text-center" role="status">
-              <h2 id="unlock" className="text-[26px] leading-tight font-extrabold text-brand md:text-[30px]">
+              <h2 id="unlock" className="text-[26px] leading-tight font-bold text-ink md:text-[30px]">
                 הקבצים פתוחים להורדה
               </h2>
               <p className="mt-2">תודה! אפשר להוריד את כל הקבצים כאן למטה. כשנעלה חומרים חדשים, נעדכן אתכם.</p>
             </div>
           ) : (
             <>
-              <h2 id="unlock" className="text-center text-[26px] leading-tight font-extrabold text-brand md:text-[30px]">
+              <h2 id="unlock" className="text-center text-[26px] leading-tight font-bold text-ink md:text-[30px]">
                 השאירו פרטים, וכל הקבצים נפתחים
               </h2>
               <LeadForm submitLabel="לפתיחת הקבצים" onDone={unlock} />

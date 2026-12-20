@@ -16,7 +16,7 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
         switch (block.type) {
           case 'heading':
             return (
-              <h2 key={key} className="mt-10 mb-4 text-[30px] leading-tight font-extrabold text-brand md:text-[36px]">
+              <h2 key={key} className="mt-10 mb-4 text-[30px] leading-tight font-bold text-ink md:text-[36px]">
                 {block.text}
               </h2>
             )
