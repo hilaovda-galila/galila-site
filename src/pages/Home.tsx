@@ -258,17 +258,18 @@ export default function Home() {
         <div className="mx-auto max-w-[1100px] text-center">
           <h2 id="start-title" className="title">איך מתחילים</h2>
           <span className="divider mx-auto my-5" />
-          <ol className="mt-6 grid gap-3 md:mt-8 md:grid-cols-3 md:gap-6">
+          <ol className="mt-6 grid gap-3 md:mt-8 lg:grid-cols-3 lg:gap-6">
             {[
               ['השאירו פרטים', 'ממש כאן למטה: שם, טלפון, אזור וגיל הילד או הילדה.'],
               ['נחזור אליכם בשיחה טלפונית', 'שיחת הטלפון הראשונה ללא עלות.'],
-              ['מפגש היכרות', 'נפגש עם הילד ונכיר אותו דרך משחק משותף, תנועה ומוזיקה.'],
+              // [הלקוחה] (דצמבר 2026): מה קורה במפגש. לא לציין אם הוא בתשלום או בחינם
+              ['מפגש היכרות', 'הילה תשחק עם הילד ותבדוק אם היא מעניינת אותו ואם יש ביניהם תקשורת. גלית תכיר את הסיפור שלו דרך העיניים שלכם. וזו גם ההזדמנות שלכם להכיר אותנו.'],
             ].map(([title, text], i) => (
               <li key={title} className="card flex items-start gap-4 p-4 text-start md:p-6">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-lg font-extrabold text-ink">{i + 1}</span>
                 <div>
                   <h3 className="text-[22px] leading-tight font-extrabold">{title}</h3>
-                  <p className="mt-1">{text}</p>
+                  <p className="mt-1 text-pretty">{text}</p>
                 </div>
               </li>
             ))}
