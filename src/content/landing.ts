@@ -5,6 +5,8 @@ import data from './landing-pages.json'
 export type LandingPage = {
   path: string
   kind: 'city' | 'guide' | 'team'
+  // תמונה לשיתוף ברשתות (שם הקובץ מ-images.json); בלי – תמונת המותג
+  shareImage?: string
   area?: string
   title: string
   description: string

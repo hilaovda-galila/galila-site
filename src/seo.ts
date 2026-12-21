@@ -141,3 +141,35 @@ export function landingLd(page: LandingPage) {
   out.push(breadcrumbLd([{ name: 'ראשי', path: '/' }, ...(page.kind === 'guide' ? [{ name: 'בלוג', path: paths.blog }] : []), { name: page.h1, path: page.path }]))
   return out
 }
+
+// עמודים שמרכזים תוכן (הבלוג, תיאורי המקרה, חומרים להורדה): מה יש בעמוד, של מי, ואיפה הוא באתר
+export function sectionLd(page: { type: 'Blog' | 'CollectionPage' | 'WebPage'; name: string; description: string; path: string; posts?: Post[] }) {
+  const url = site.url + encodeURI(page.path)
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': page.type,
+      name: page.name,
+      description: page.description,
+      url,
+      inLanguage: 'he',
+      publisher: { '@id': ORG_ID },
+      about: { '@id': ORG_ID },
+      ...(page.posts
+        ? {
+            blogPost: page.posts.map((post) => ({
+              '@type': 'BlogPosting',
+              headline: post.title,
+              url: `${site.url}/${post.slug}/`,
+              datePublished: post.date,
+              image: abs(imageSrc(post.ogImage)),
+            })),
+          }
+        : {}),
+    },
+    breadcrumbLd([
+      { name: 'ראשי', path: '/' },
+      { name: page.name, path: page.path },
+    ]),
+  ]
+}

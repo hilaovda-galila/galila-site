@@ -32,12 +32,18 @@ export default function PostPage({ post }: { post: Post }) {
         {/* קישור מכל כתבה אל הקבוצות עצמן */}
         <div className="card mt-10 p-6 text-center">
           <p className="text-xl font-extrabold text-brand">הקבוצות החברתיות של גלילה</p>
-          <p className="mt-2">קבוצות קטנות לילדים וילדות על הרצף בגילאי 4–9, לתרגול מיומנויות חברתיות:</p>
+          <p className="mt-2">
+            קבוצות קטנות לילדים וילדות על הרצף בגילאי 4–9, לתרגול{' '}
+            <Link to={paths.socialSkills} className="font-medium text-brand-deep underline hover:text-sky">
+              מיומנויות חברתיות
+            </Link>
+            :
+          </p>
           <ul className="mt-3 flex flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-6">
             {areas.map((area) => (
               <li key={area.name}>
                 <Link to={area.page} className="font-medium text-brand-deep underline hover:text-sky">
-                  {area.name} – {area.groups[0].day}, {area.place}
+                  קבוצה חברתית ב{area.name} – {area.groups[0].day}, {area.place}
                 </Link>
               </li>
             ))}
