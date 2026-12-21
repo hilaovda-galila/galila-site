@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { QuizFlower } from '../components/Flower'
 import Layout from '../components/Layout'
 import { site, whatsappLink } from '../config/site'
-import { botNote, boundaryLine, decide, diagnosisNotes, fitQuiz, humble, painLines, questions, results, UNSURE, type Answers, youngNote, type Question } from '../content/fitQuiz'
+import { botNote, boundaryLine, decide, diagnosisNotes, fitQuiz, humble, painLines, questions, results, sorted, UNSURE, type Answers, youngNote, type Question } from '../content/fitQuiz'
 
 // "מה יעזור לילד שלכם למצוא חבר?" – שאלה אחת בכל פעם, ובסוף תשובה כתובה.
 // הכול קורה בדפדפן של ההורה: שום תשובה לא נשמרת ולא נשלחת, אלא אם ההורה בוחר לשלוח בוואטסאפ.
@@ -147,9 +147,9 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
   const id = decide(answers)
   const result = results[id]
   const chosen = (q: Question) => q.options.filter((option) => answers[q.id]?.includes(option.id))
-  const seen = questions.flatMap((q) => chosen(q).flatMap((option) => option.seen ?? []))
-  // עד שלוש מחשבות, כדי לא להעמיס
-  const maybe = questions.flatMap((q) => chosen(q).flatMap((option) => option.maybe ?? [])).slice(0, 3)
+  const { plus, hard } = sorted(answers)
+  // עד ארבע מחשבות, כדי לא להעמיס
+  const maybe = questions.flatMap((q) => chosen(q).flatMap((option) => option.maybe ?? [])).slice(0, 4)
   const painLine = painLines[answers.pain?.[0] ?? '']
   const diagnosisNote = diagnosisNotes[answers.diagnosis?.[0] ?? '']
   const message = [
@@ -168,9 +168,7 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-center font-medium text-brand-deep">
-          כיוון ראשוני לחשיבה
-        </p>
+        <p className="text-center font-medium text-brand-deep">כיוון ראשוני לחשיבה</p>
         <h2 ref={heading} tabIndex={-1} className="mt-1 text-center text-[30px] leading-tight outline-none md:text-[38px]">
           {result.title}
         </h2>
@@ -180,15 +178,20 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
       {id !== 'diagnosis' && diagnosisNote && <p className="rounded-2xl bg-sun/30 p-5">{diagnosisNote}</p>}
       <div>
         {painLine && <p>{painLine}</p>}
-        {seen.length > 0 && (
-          <details className="mt-2">
-            <summary className="link cursor-pointer">לראות מה סימנתם</summary>
-            <ul className="mt-2 list-disc space-y-1 ps-5">
-              {seen.map((line) => (
-                <li key={line}>{line}.</li>
-              ))}
-            </ul>
-          </details>
+        {[
+          ['מה שמראה עניין וקשר', plus],
+          ['מה שקשה לו כרגע', hard],
+        ].map(([title, lines]) =>
+          lines.length ? (
+            <div key={title as string} className="mt-4">
+              <h3 className="text-[21px]">{title}</h3>
+              <ul className="mt-2 list-disc space-y-1 ps-5">
+                {(lines as string[]).map((line) => (
+                  <li key={line}>{line}.</li>
+                ))}
+              </ul>
+            </div>
+          ) : null,
         )}
       </div>
       {(result.behind || maybe.length > 0) && (
@@ -215,7 +218,9 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
       )}
       {/* לבקשת הלקוחה: בסוף התשובה, בולט */}
       <p className="flex gap-3 rounded-2xl border-2 border-brand-deep bg-white p-5 text-[19px] leading-snug font-bold">
-        <span aria-hidden="true" className="text-[34px] leading-none text-brand">*</span>
+        <span aria-hidden="true" className="text-[34px] leading-none text-brand">
+          *
+        </span>
         <span>{botNote}</span>
       </p>
       <div className="border-t border-brand-soft/60 pt-6">

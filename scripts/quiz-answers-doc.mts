@@ -27,7 +27,7 @@ parts.push(`<h1>כל התשובות של השאלון "${esc(fitQuiz.title)}"</h
 <li><b>משפט הענווה</b>, זהה לכולם: <q>${esc(humble)}</q></li>
 <li>אם צריך: <b>הערה על גיל או אבחנה</b> (חלק ב)</li>
 <li><b>משפט לפי "מה הכי קשה לכם לראות"</b> (חלק ג)</li>
-<li>קישור "לראות מה סימנתם": רשימה של מה שההורה סימן, במילים של השאלון</li>
+<li>מה שההורה סימן, במילים של השאלון, בשתי רשימות: "מה שמראה עניין וקשר" ו"מה שקשה לו כרגע"</li>
 <li><b>מה יכול לעמוד מאחורי זה</b>: הפסקה של הכיוון, ועוד עד 3 משפטים לפי מה שסומן (חלק ד)</li>
 <li><b>מה כדאי לשקול</b>: הפסקה של הכיוון, ומשפט הגבול אם סומנה דחיפה או הרבצה (חלק ה)</li>
 <li><b>מה אפשר לנסות בבית</b> (בחלק מהכיוונים)</li>
@@ -54,7 +54,7 @@ parts.push(`<h2>חלק ג: המשפט לפי "מה הכי קשה לכם לראו
   .options.map((o) => `<li><b>${esc(o.label)}:</b> ${painLines[o.id] ? esc(painLines[o.id]) : '<i>אין משפט</i>'}</li>`)
   .join('')}</ul>`)
 const maybes = questions.flatMap((q) => q.options.filter((o) => o.maybe).map((o) => `<li><b>${esc(o.label)}</b> (${esc(q.q)}): ${esc(o.maybe!)}</li>`))
-parts.push(`<h2>חלק ד: משפטי "אולי" לפי מה שסומן</h2><p>מופיעים לכל היותר 3, לפי סדר השאלות.</p><ul>${maybes.join('')}</ul>`)
+parts.push(`<h2>חלק ד: משפטי "אולי" לפי מה שסומן</h2><p>מופיעים לכל היותר 4, לפי סדר השאלות.</p><ul>${maybes.join('')}</ul>`)
 parts.push(`<h2>חלק ה: משפט הגבול</h2><p>מופיע כשסומן "${esc(label('peers', 'pushes'))}" או "${esc(label('frustration', 'hits'))}":</p><p><q>${esc(boundaryLine({ frustration: ['hits'] })!)}</q></p>`)
 parts.push(`<h2>חלק ו: השאלות והאפשרויות</h2>${questions
   .map((q) => `<h3>${esc(q.q)}${q.multi ? ' <small>(אפשר לסמן כמה)</small>' : ''}</h3><ul>${q.options.map((o) => `${o.head ? `<li class="head">${esc(o.head)}</li>` : ''}<li>${esc(o.label)}</li>`).join('')}</ul>`)
