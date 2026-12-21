@@ -169,14 +169,13 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
     <div className="space-y-6">
       <div>
         <p className="text-center font-medium text-brand-deep">
-          כיוון ראשוני לחשיבה<span aria-hidden="true">*</span>
+          כיוון ראשוני לחשיבה
         </p>
         <h2 ref={heading} tabIndex={-1} className="mt-1 text-center text-[30px] leading-tight outline-none md:text-[38px]">
           {result.title}
         </h2>
       </div>
       <p>{humble}</p>
-      <p className="text-base text-ink/75">* {botNote}</p>
       {answers.age?.includes('young') && id !== 'young' && <p className="rounded-2xl bg-sun/30 p-5">{youngNote}</p>}
       {id !== 'diagnosis' && diagnosisNote && <p className="rounded-2xl bg-sun/30 p-5">{diagnosisNote}</p>}
       <div>
@@ -214,6 +213,11 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
           <p className="mt-2">{result.home}</p>
         </div>
       )}
+      {/* לבקשת הלקוחה: בסוף התשובה, בולט */}
+      <p className="flex gap-3 rounded-2xl border-2 border-brand-deep bg-white p-5 text-[19px] leading-snug font-bold">
+        <span aria-hidden="true" className="text-[34px] leading-none text-brand">*</span>
+        <span>{botNote}</span>
+      </p>
       <div className="border-t border-brand-soft/60 pt-6">
         <p className="text-[21px] leading-snug font-bold">{result.cta}</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
