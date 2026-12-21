@@ -1,7 +1,7 @@
 // יוצר את docs/quiz-answers.html: כל מה שהשאלון "האם הילד שלי מתאים לקבוצה חברתית?" יכול להגיד להורה,
 // ישירות מתוך src/content/fitQuiz.ts, כדי שהלקוחה תוכל לקרוא ולאשר. הרצה: node scripts/quiz-answers-doc.mts
 import { writeFileSync } from 'node:fs'
-import { botNote, boundaryLine, diagnosisNotes, fitQuiz, humble, painLines, questions, results, youngNote, type ResultId } from '../src/content/fitQuiz.ts'
+import { answerNote, boundaryLine, callText, callTitle, diagnosisNotes, fitQuiz, humble, painLines, questions, results, supportOnlyHard, youngNote, type ResultId } from '../src/content/fitQuiz.ts'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const label = (q: string, id: string) => questions.find((x) => x.id === q)!.options.find((o) => o.id === id)!.label
@@ -29,19 +29,19 @@ parts.push(`<h1>כל התשובות של השאלון "${esc(fitQuiz.title)}"</h
 <li><b>משפט לפי "מה הכי קשה לכם לראות"</b> (חלק ג)</li>
 <li>מה שההורה סימן, במילים של השאלון, בשתי רשימות: "מה שמראה עניין וקשר" ו"מה שקשה לו כרגע"</li>
 <li><b>מה יכול לעמוד מאחורי זה</b>: הפסקה של הכיוון, ועוד עד 3 משפטים לפי מה שסומן (חלק ד)</li>
-<li><b>מה כדאי לשקול</b>: הפסקה של הכיוון, ומשפט הגבול אם סומנה דחיפה או הרבצה (חלק ה)</li>
+<li><b>מה כדאי לשקול</b>: הפסקה של הכיוון, משפט הגבול אם סומנה דחיפה או הרבצה (חלק ה), ולפעמים קישור לסיפור מתיאורי המקרה</li>
 <li><b>מה אפשר לנסות בבית</b> (בחלק מהכיוונים)</li>
-<li><b>הכוכבית</b>, בסוף התשובה ובמסגרת בולטת, זהה לכולם: <q>* ${esc(botNote)}</q></li>
-<li><b>הזמנה לשיחה</b>, שני הטלפונים, ולפעמים קישור לסיפור מתיאורי המקרה</li>
+<li><b>הכוכבית</b>, בסוף התשובה ובמסגרת בולטת, זהה לכולם: <q>* ${esc(answerNote)}</q></li>
+<li><b>הזמנה לשיחה</b>, זהה לכולם: <q>${esc(callTitle)} ${esc(callText)}</q>, שני הטלפונים וכפתור "שליחת התשובות בוואטסאפ"</li>
 </ol>
 <h2>חלק א: 7 הכיוונים</h2>`)
 order.forEach((id, i) => {
   const r = results[id]
   parts.push(`<section><h3>${i + 1}. ${esc(r.title)}</h3><p class="when"><b>מתי:</b> ${esc(when[id])}</p><dl>
 ${r.behind ? `<dt>מה יכול לעמוד מאחורי זה</dt><dd>${esc(r.behind)}</dd>` : ''}
+${id === 'support' ? `<dt>ואם לא סומן אף דבר שמראה עניין בקשר</dt><dd>${esc(supportOnlyHard)}</dd>` : ''}
 <dt>מה כדאי לשקול</dt><dd>${esc(r.why)}</dd>
 ${r.home ? `<dt>מה אפשר לנסות בבית</dt><dd>${esc(r.home)}</dd>` : ''}
-<dt>הזמנה לשיחה</dt><dd>${esc(r.cta)}</dd>
 ${r.story ? `<dt>קישור לסיפור</dt><dd>${esc(r.story.text)}</dd>` : ''}
 </dl></section>`)
 })
@@ -55,7 +55,7 @@ parts.push(`<h2>חלק ג: המשפט לפי "מה הכי קשה לכם לראו
   .join('')}</ul>`)
 const maybes = questions.flatMap((q) => q.options.filter((o) => o.maybe).map((o) => `<li><b>${esc(o.label)}</b> (${esc(q.q)}): ${esc(o.maybe!)}</li>`))
 parts.push(`<h2>חלק ד: משפטי "אולי" לפי מה שסומן</h2><p>מופיעים לכל היותר 3, לפי סדר השאלות.</p><ul>${maybes.join('')}</ul>`)
-parts.push(`<h2>חלק ה: משפט הגבול</h2><p>מופיע כשסומן "${esc(label('peers', 'pushes'))}" או "${esc(label('frustration', 'hits'))}":</p><p><q>${esc(boundaryLine({ frustration: ['hits'] })!)}</q></p>`)
+parts.push(`<h2>חלק ה: משפט הגבול</h2><p>מופיע רק בכיוונים 1, 2 ו-4, כשסומן "${esc(label('peers', 'pushes'))}" או "${esc(label('frustration', 'hits'))}":</p><p><q>${esc(boundaryLine({ frustration: ['hits'] })!)}</q></p>`)
 parts.push(`<h2>חלק ו: השאלות והאפשרויות</h2>${questions
   .map((q) => `<h3>${esc(q.q)}${q.multi ? ' <small>(אפשר לסמן כמה)</small>' : ''}</h3><ul>${q.options.map((o) => `${o.head ? `<li class="head">${esc(o.head)}</li>` : ''}<li>${esc(o.label)}</li>`).join('')}</ul>`)
   .join('')}`)

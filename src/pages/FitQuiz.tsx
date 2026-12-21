@@ -1,16 +1,16 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { QuizFlower } from '../components/Flower'
+import { WhatsAppIcon } from '../components/icons'
 import Layout from '../components/Layout'
 import { site, whatsappLink } from '../config/site'
-import { botNote, boundaryLine, decide, diagnosisNotes, fitQuiz, humble, painLines, questions, results, sorted, UNSURE, type Answers, youngNote, type Question } from '../content/fitQuiz'
+import { answerNote, boundaryLine, callText, callTitle, decide, diagnosisNotes, fitQuiz, groupResults, humble, painLines, questions, results, sorted, supportOnlyHard, UNSURE, type Answers, youngNote, type Question } from '../content/fitQuiz'
 
 // "האם הילד שלי מתאים לקבוצה חברתית?" – שאלה אחת בכל פעם, ובסוף תשובה כתובה.
 // הכול קורה בדפדפן של ההורה: שום תשובה לא נשמרת ולא נשלחת, אלא אם ההורה בוחר לשלוח בוואטסאפ.
 export default function FitQuiz() {
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Answers>({})
-  const [note, setNote] = useState('')
   const top = useRef<HTMLDivElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const moved = useRef(false)
@@ -21,6 +21,18 @@ export default function FitQuiz() {
     heading.current?.focus({ preventScroll: true })
     if (top.current && top.current.getBoundingClientRect().top < 0) top.current.scrollIntoView()
   }, [step])
+
+  // מי שבחר גיל בחלונית הקופצת (QuizPopup) ממשיך ישר לשאלה השנייה
+  const fromPopup = (useLocation().state as { age?: string } | null)?.age
+  useEffect(() => {
+    if (!fromPopup) return
+    moved.current = true
+    setAnswers({ age: [fromPopup] })
+    setStep(1)
+    top.current?.scrollIntoView()
+    // ריענון של העמוד מתחיל את השאלון מההתחלה
+    window.history.replaceState({ ...window.history.state, usr: null }, '')
+  }, [fromPopup])
 
   const go = (next: number) => {
     moved.current = true
@@ -63,12 +75,9 @@ export default function FitQuiz() {
             {done ? (
               <Result
                 answers={answers}
-                note={note}
-                setNote={setNote}
                 heading={heading}
                 restart={() => {
                   setAnswers({})
-                  setNote('')
                   go(0)
                 }}
               />
@@ -101,7 +110,7 @@ export default function FitQuiz() {
                               {chosen ? '✓' : ''}
                             </span>
                           )}
-                          {option.label}
+                          <bdi dir={/^\d/.test(option.label) ? 'ltr' : 'rtl'}>{option.label}</bdi>
                         </button>
                       </Fragment>
                     )
@@ -137,17 +146,17 @@ export default function FitQuiz() {
 
 type ResultProps = {
   answers: Answers
-  note: string
-  setNote: (value: string) => void
   heading: React.RefObject<HTMLHeadingElement | null>
   restart: () => void
 }
 
-function Result({ answers, note, setNote, heading, restart }: ResultProps) {
+function Result({ answers, heading, restart }: ResultProps) {
   const id = decide(answers)
   const result = results[id]
   const chosen = (q: Question) => q.options.filter((option) => answers[q.id]?.includes(option.id))
   const { plus, hard } = sorted(answers)
+  const behind = id === 'support' && !plus.length ? supportOnlyHard : result.behind
+  const boundary = groupResults.includes(id) && boundaryLine(answers)
   // עד שלוש מחשבות, כדי לא להעמיס
   const maybe = questions.flatMap((q) => chosen(q).flatMap((option) => option.maybe ?? [])).slice(0, 3)
   const painLine = painLines[answers.pain?.[0] ?? '']
@@ -162,7 +171,6 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
           .map((option) => option.label)
           .join('; ')}`,
     ),
-    ...(note.trim() ? ['', `חשוב לי שתדעו: ${note.trim()}`] : []),
   ].join('\n')
 
   return (
@@ -196,10 +204,10 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
         )}
         </div>
       </div>
-      {(result.behind || maybe.length > 0) && (
+      {(behind || maybe.length > 0) && (
         <div>
           <h3 className="text-[22px] font-extrabold text-brand-deep md:text-[24px]">מה יכול לעמוד מאחורי זה</h3>
-          {result.behind && <p className="mt-2">{result.behind}</p>}
+          {behind && <p className="mt-2">{behind}</p>}
           {maybe.length > 0 && (
             <ul className="mt-2 list-disc space-y-2 ps-5">
               {maybe.map((line) => (
@@ -212,7 +220,14 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
       <div>
         <h3 className="text-[22px] font-extrabold text-brand-deep md:text-[24px]">מה כדאי לשקול</h3>
         <p className="mt-2">{result.why}</p>
-        {boundaryLine(answers) && <p className="mt-2">{boundaryLine(answers)}</p>}
+        {boundary && <p className="mt-2">{boundary}</p>}
+        {result.story && (
+          <p className="mt-1">
+            <Link to={result.story.href} className="link">
+              {result.story.text}
+            </Link>
+          </p>
+        )}
       </div>
       {result.home && (
         <div className="rounded-2xl bg-powder p-5">
@@ -221,16 +236,16 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
         </div>
       )}
       {/* לבקשת הלקוחה: בסוף התשובה, בולט */}
-      <p className="flex gap-3 rounded-2xl border-2 border-brand-deep bg-white p-5 text-[19px] leading-snug font-bold">
-        <span aria-hidden="true" className="text-[34px] leading-none text-brand">
+      <p className="flex gap-3 rounded-2xl border-2 border-brand-deep bg-white p-4 text-[17px] leading-snug font-medium md:text-[19px]">
+        <span aria-hidden="true" className="text-[28px] leading-none text-brand">
           *
         </span>
-        <span>{botNote}</span>
+        <span>{answerNote}</span>
       </p>
-      <div className="border-t border-brand-soft/60 pt-6">
-        <p className="text-center text-[21px] leading-snug font-bold">{result.cta}</p>
-        <p className="mt-4 text-center font-medium">בשיחה תדברו איתנו, {site.phones.map((phone) => phone.short).join(' ו')}:</p>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+      <div className="border-t border-brand-soft/60 pt-6 text-center">
+        <h3 className="text-[24px] font-extrabold text-brand-deep md:text-[28px]">{callTitle}</h3>
+        <p className="mt-1">{callText}</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {site.phones.map((phone) => (
             <a key={phone.href} href={phone.href} className="btn">
               <span className="block">
@@ -241,29 +256,10 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
               </span>
             </a>
           ))}
-        </div>
-        {result.story && (
-          <p className="mt-3 text-center">
-            <Link to={result.story.href} className="link inline-block py-2">
-              {result.story.text}
-            </Link>
-          </p>
-        )}
-        <div className="mt-6 border-t border-brand-soft/60 pt-6">
-          <h3 className="text-[22px] font-extrabold text-brand-deep md:text-[24px]">רוצים שנקרא את התשובות לפני השיחה?</h3>
-          <label className="mt-3 block">
-            <span className="mb-1.5 block">יש משהו שחשוב לכם שנדע עליו? (לא חובה)</span>
-            <textarea value={note} onChange={(event) => setNote(event.target.value)} rows={3} className="field" />
-          </label>
-          <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="btn-quiet mt-4">
+          <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="btn-quiet flex items-center justify-center gap-2.5 sm:col-span-2">
+            <WhatsAppIcon className="size-6 shrink-0" />
             שליחת התשובות בוואטסאפ
           </a>
-          <p className="mt-3 text-base text-ink/75">הכפתור פותח הודעה מוכנה, ורק אתם מחליטים אם לשלוח אותה.</p>
-          <p className="mt-3">
-            <a href={whatsappLink('שלום, מילאתי את השאלון באתר של גלילה ואשמח לדבר.')} target="_blank" rel="noopener noreferrer" className="link inline-block py-2">
-              או לכתוב לנו בוואטסאפ, בלי לשלוח את התשובות
-            </a>
-          </p>
         </div>
         <button type="button" onClick={restart} className="link mt-3 cursor-pointer">
           למלא מחדש
