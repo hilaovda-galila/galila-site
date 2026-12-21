@@ -5,7 +5,7 @@ import Layout from '../components/Layout'
 import { site, whatsappLink } from '../config/site'
 import { botNote, boundaryLine, decide, diagnosisNotes, fitQuiz, humble, painLines, questions, results, sorted, UNSURE, type Answers, youngNote, type Question } from '../content/fitQuiz'
 
-// "מה יעזור לילד שלכם למצוא חבר?" – שאלה אחת בכל פעם, ובסוף תשובה כתובה.
+// "האם הילד שלי מתאים לקבוצה חברתית?" – שאלה אחת בכל פעם, ובסוף תשובה כתובה.
 // הכול קורה בדפדפן של ההורה: שום תשובה לא נשמרת ולא נשלחת, אלא אם ההורה בוחר לשלוח בוואטסאפ.
 export default function FitQuiz() {
   const [step, setStep] = useState(0)

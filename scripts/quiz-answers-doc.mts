@@ -1,4 +1,4 @@
-// יוצר את docs/quiz-answers.html: כל מה שהשאלון "מה יעזור לילד שלכם למצוא חבר?" יכול להגיד להורה,
+// יוצר את docs/quiz-answers.html: כל מה שהשאלון "האם הילד שלי מתאים לקבוצה חברתית?" יכול להגיד להורה,
 // ישירות מתוך src/content/fitQuiz.ts, כדי שהלקוחה תוכל לקרוא ולאשר. הרצה: node scripts/quiz-answers-doc.mts
 import { writeFileSync } from 'node:fs'
 import { botNote, boundaryLine, diagnosisNotes, fitQuiz, humble, painLines, questions, results, youngNote, type ResultId } from '../src/content/fitQuiz.ts'
