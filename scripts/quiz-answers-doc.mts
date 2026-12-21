@@ -1,7 +1,7 @@
 // יוצר את docs/quiz-answers.html: כל מה שהשאלון "האם הילד שלי מתאים לקבוצה חברתית?" יכול להגיד להורה,
 // ישירות מתוך src/content/fitQuiz.ts, כדי שהלקוחה תוכל לקרוא ולאשר. הרצה: node scripts/quiz-answers-doc.mts
 import { writeFileSync } from 'node:fs'
-import { answerNote, boundaryLine, callText, callTitle, diagnosisNotes, fitQuiz, humble, painLines, questions, results, supportOnlyHard, youngNote, type ResultId } from '../src/content/fitQuiz.ts'
+import { answerNote, boundaryLine, callText, callTitle, diagnosisNotes, fitQuiz, humble, painLines, questions, results, stories, supportOnlyHard, youngNote, type ResultId } from '../src/content/fitQuiz.ts'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const label = (q: string, id: string) => questions.find((x) => x.id === q)!.options.find((o) => o.id === id)!.label
@@ -29,7 +29,8 @@ parts.push(`<h1>כל התשובות של השאלון "${esc(fitQuiz.title)}"</h
 <li><b>משפט לפי "מה הכי קשה לכם לראות"</b> (חלק ג)</li>
 <li>מה שההורה סימן, במילים של השאלון, בשתי רשימות: "מה שמראה עניין וקשר" ו"מה שקשה לו כרגע"</li>
 <li><b>מה יכול לעמוד מאחורי זה</b>: הפסקה של הכיוון, ועוד עד 3 משפטים לפי מה שסומן (חלק ד)</li>
-<li><b>מה כדאי לשקול</b>: הפסקה של הכיוון, משפט הגבול אם סומנה דחיפה או הרבצה (חלק ה), ולפעמים קישור לסיפור מתיאורי המקרה</li>
+<li><b>מה כדאי לשקול</b>: הפסקה של הכיוון, משפט הגבול אם סומנה דחיפה או הרבצה (חלק ה)</li>
+<li><b>סיפור דומה מהקבוצה שלנו</b>: קישור לתיאור המקרה שדומה למה שסומן (חלק ו)</li>
 <li><b>מה אפשר לנסות בבית</b> (בחלק מהכיוונים)</li>
 <li><b>הכוכבית</b>, בסוף התשובה ובמסגרת בולטת, זהה לכולם: <q>* ${esc(answerNote)}</q></li>
 <li><b>הזמנה לשיחה</b>, זהה לכולם: <q>${esc(callTitle)} ${esc(callText)}</q>, שני הטלפונים וכפתור "שליחת התשובות בוואטסאפ"</li>
@@ -42,7 +43,7 @@ ${r.behind ? `<dt>מה יכול לעמוד מאחורי זה</dt><dd>${esc(r.beh
 ${id === 'support' ? `<dt>ואם לא סומן אף דבר שמראה עניין בקשר</dt><dd>${esc(supportOnlyHard)}</dd>` : ''}
 <dt>מה כדאי לשקול</dt><dd>${esc(r.why)}</dd>
 ${r.home ? `<dt>מה אפשר לנסות בבית</dt><dd>${esc(r.home)}</dd>` : ''}
-${r.story ? `<dt>קישור לסיפור</dt><dd>${esc(r.story.text)}</dd>` : ''}
+${r.story ? `<dt>הסיפור, אם שום תיאור מקרה לא דומה למה שסומן</dt><dd>${esc(stories.find((s) => s.id === r.story)!.text)}</dd>` : ''}
 </dl></section>`)
 })
 parts.push(`<h2>חלק ב: הערות על גיל ואבחנה</h2><ul>
@@ -56,7 +57,10 @@ parts.push(`<h2>חלק ג: המשפט לפי "מה הכי קשה לכם לראו
 const maybes = questions.flatMap((q) => q.options.filter((o) => o.maybe).map((o) => `<li><b>${esc(o.label)}</b> (${esc(q.q)}): ${esc(o.maybe!)}</li>`))
 parts.push(`<h2>חלק ד: משפטי "אולי" לפי מה שסומן</h2><p>מופיעים לכל היותר 3, לפי סדר השאלות.</p><ul>${maybes.join('')}</ul>`)
 parts.push(`<h2>חלק ה: משפט הגבול</h2><p>מופיע רק בכיוונים 1, 2 ו-4, כשסומן "${esc(label('peers', 'pushes'))}" או "${esc(label('frustration', 'hits'))}":</p><p><q>${esc(boundaryLine({ frustration: ['hits'] })!)}</q></p>`)
-parts.push(`<h2>חלק ו: השאלות והאפשרויות</h2>${questions
+parts.push(`<h2>חלק ו: סיפור דומה מתיאורי המקרה</h2><p>ילד שהתשובה מזכירה בשמו תמיד מקבל קישור. חוץ ממנו נבחרים הסיפורים שהכי דומים למה שסומן, בדרך כלל עד שניים. בכיוונים 3, 5, 6 ו-7, שלא מציעים קבוצה כרגע, מופיע רק קישור לילד שהתשובה הזכירה בשמו, בלי הטקסט.</p><ul>${stories
+  .map((s) => `<li><b>${esc(s.name)}:</b> ${esc(s.text)} <q>בואו לקרוא עוד על ${esc(s.name)}</q><br><small>מופיע כשסומן: ${Object.entries(s.match).flatMap(([q, ids]) => ids.map((id) => esc(label(q, id)))).join('; ')}</small></li>`)
+  .join('')}</ul>`)
+parts.push(`<h2>חלק ז: השאלות והאפשרויות</h2>${questions
   .map((q) => `<h3>${esc(q.q)}${q.multi ? ' <small>(אפשר לסמן כמה)</small>' : ''}</h3><ul>${q.options.map((o) => `${o.head ? `<li class="head">${esc(o.head)}</li>` : ''}<li>${esc(o.label)}</li>`).join('')}</ul>`)
   .join('')}`)
 

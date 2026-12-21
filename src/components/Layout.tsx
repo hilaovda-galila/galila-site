@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import { Link } from 'react-router'
 import { areas, paths, site, whatsappLink } from '../config/site'
@@ -26,11 +26,31 @@ export default function Layout({ title, children, contactIntro, contactArea, con
     document.title = title
   }, [title])
 
+  const shownPath = useRef('')
   // מעבר בין עמודים: גלילה לראש העמוד, או אל העוגן אם יש
   useEffect(() => {
     const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
-    if (target) target.scrollIntoView()
-    else window.scrollTo(0, 0)
+    const arriving = shownPath.current !== pathname
+    shownPath.current = pathname
+    if (!target) {
+      window.scrollTo(0, 0)
+      return
+    }
+    // בכניסה לעמוד קופצים מיד: גלילה מונפשת נקטעת לפעמים בזמן הטעינה, והמבקר נשאר בראש העמוד
+    target.scrollIntoView(arriving ? { behavior: 'instant' } : undefined)
+    if (!arriving) return
+    // הגופן והתמונות שנטענים משנים גבהים: שומרים על היישור בשניות הראשונות, ומפסיקים ברגע שהמבקר נוגע בעמוד
+    const align = new ResizeObserver(() => target.scrollIntoView({ behavior: 'instant' }))
+    const touches = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+    const stop = () => {
+      align.disconnect()
+      clearTimeout(timer)
+      touches.forEach((name) => window.removeEventListener(name, stop))
+    }
+    const timer = window.setTimeout(stop, 4000)
+    touches.forEach((name) => window.addEventListener(name, stop, { passive: true }))
+    align.observe(document.body)
+    return stop
   }, [pathname, hash])
 
   return (

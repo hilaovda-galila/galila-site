@@ -283,8 +283,63 @@ export const diagnosisNotes: Record<string, string> = {
   no: 'הקבוצות שלנו מיועדות לילדים וילדות המאובחנים על הרצף. אם עדיין אין אבחנה, נשמח לדבר בטלפון ולחשוב יחד.',
 }
 
+// [הלקוחה] (21.12.2026): בסוף התשובה, קישור לתיאור המקרה שדומה למה שההורה סימן ("בואו לקרוא עוד על דוד").
+// match: הסימונים שמופיעים גם בתיאור המקרה עצמו. text: עובדות מתוך תיאור המקרה בלבד, על הילד ההוא ולא על הילד של ההורה
+export type StoryId = 'alin' | 'uri' | 'tom' | 'david' | 'neta'
+export type Story = { id: StoryId; name: string; text: string; href: string; match: Partial<Record<QuestionId, string[]>> }
+const caseStory = (n: number) => `/גלילה-קבוצות-חברתיות-2/#story-${n}`
+export const stories: Story[] = [
+  {
+    id: 'david',
+    name: 'דוד',
+    text: 'דוד רצה מאוד להיות חלק, ולא ידע איך. במשחק הילה נצמדה אליו והחזיקה לו יד, ולאט לאט צמצמה את העזרה.',
+    href: caseStory(4),
+    match: { peers: ['tries', 'watches', 'self', 'flees'], pain: ['rejected', 'annoying'] },
+  },
+  {
+    id: 'alin',
+    name: 'אלין',
+    text: 'כשאלין הפסידה במשחק, היא פרצה בבכי ובצעקות. הדגמנו מול הקבוצה איך אומרים שקשה, בלי לצעוק.',
+    href: caseStory(1),
+    match: { frustration: ['adult', 'unfair', 'throws'], pain: ['fights'] },
+  },
+  {
+    id: 'tom',
+    name: 'טום',
+    text: 'בגן טום היה שוב ושוב במאבקים. החלטנו מראש לא להיכנס אליהם, ונתנו לו לבחור: להשתתף, או רק לצפות מהצד.',
+    href: caseStory(3),
+    match: { withYou: ['struggle'], frustration: ['throws'], group: ['copiesTrouble', 'refuses'] },
+  },
+  {
+    id: 'uri',
+    name: 'אורי',
+    text: 'אורי רצה מאוד להשתתף, אבל נתקע כשהיה צריך לדבר מול הקבוצה. הוא ידע לקרוא, אז הכנו לו כרטיסיות עם מילים.',
+    href: caseStory(2),
+    match: { express: ['reads'] },
+  },
+  {
+    id: 'neta',
+    name: 'נטע',
+    text: 'נטע בחרה שוב ושוב בילדה שדחתה אותה. הראינו לה בתרשים פשוט אילו אפשרויות יש לה, ומה מרגישים אחרי כל בחירה.',
+    href: caseStory(5),
+    match: { peers: ['one'], pain: ['rejected'] },
+  },
+]
+
+// קודם כל ילד שהתשובה עצמה מזכירה בשמו (shown), ואחריו הדומים ביותר, עד שניים.
+// אם אין דמיון: סיפור אחד לפי הכיוון, בלי להגיד שהוא דומה.
+// כשהתשובה לא מציעה קבוצה כרגע: רק ילד שהוזכר בשמו, כדי שסיפור הצלחה מקבוצה לא יסתור את מה שנאמר להורה
+export function findStories(a: Answers, shown: string, result: ResultId): { similar: boolean; list: Story[] } {
+  const score = (s: Story) => Object.entries(s.match).reduce((n, [q, ids]) => n + ids.filter((id) => a[q as QuestionId]?.includes(id)).length, 0)
+  const named = stories.filter((s) => shown.includes(s.name))
+  if (!groupResults.includes(result)) return { similar: false, list: named }
+  const close = stories.filter((s) => !named.includes(s) && score(s) > 0).sort((x, y) => score(y) - score(x))
+  const list = [...named, ...close.slice(0, Math.max(0, 2 - named.length))]
+  return list.length ? { similar: true, list } : { similar: false, list: stories.filter((s) => s.id === results[result].story) }
+}
+
 // behind: מה יכול לעמוד מאחורי זה · why: מה כדאי לשקול · home: מה אפשר לנסות בבית. הכול בלשון אפשרות, לא קביעה
-export type Result = { title: string; behind?: string; why: string; home?: string; story?: { text: string; href: string } }
+export type Result = { title: string; behind?: string; why: string; home?: string; story?: StoryId }
 
 // כשלא סומן אף דבר שמראה עניין בקשר, לא אומרים להורה שסימן כזה
 export const supportOnlyHard = 'סימנתם רגעים שקשים לו. מבחוץ הם יכולים להיראות כמו חוסר רצון, וזה לא תמיד כך.'
@@ -300,7 +355,7 @@ export const results: Record<ResultId, Result> = {
     why: 'חברות קשה ללמוד רק מול מבוגר, כי מבוגר נוטה להתאים את עצמו לילד. לכן המפגש בקבוצה מדמה מפגש חברתי אמיתי: הילדים מחליטים יחד ולא תלויים במבוגר, ואנחנו שם כדי לעזור במידה, ולעזור פחות ממפגש למפגש.',
     // [אלין]
     home: 'כשיש ויכוח בין ילדים, אפשר לנסות לא למהר לפתור אותו במקומו, ולשאול: "מה אפשר לעשות?"',
-    story: { text: 'דוד רצה מאוד להיות חלק, ולא ידע איך. כך עזרנו לו', href: '/גלילה-קבוצות-חברתיות-2/#story-4' },
+    story: 'david',
   },
   support: {
     title: 'אולי קבוצה יכולה להתאים לו, עם ליווי קרוב בהתחלה',
@@ -309,7 +364,7 @@ export const results: Record<ResultId, Result> = {
     why: 'אנחנו מחפשות את החוזקה של כל ילד, עוזרות לו בדיוק במה שצריך, ומפחיתות את העזרה ממפגש למפגש.',
     // [הורים]: הכנה מראש, תמונות, סימן מוסכם
     home: 'לפני יציאה למקום עם ילדים, אפשר להסביר לו מה צפוי לקרות, להראות תמונות של המקום, ולקבוע סימן מוסכם למקרה שהוא רוצה ללכת.',
-    story: { text: 'אורי נתקע מול הקבוצה, עד שמצאנו את החוזקה שלו', href: '/גלילה-קבוצות-חברתיות-2/#story-2' },
+    story: 'uri',
   },
   connection: {
     title: 'אולי כדאי להתחיל מהקשר עצמו, לפני קבוצה',

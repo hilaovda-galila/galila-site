@@ -1,10 +1,10 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
 import { QuizFlower } from '../components/Flower'
 import { WhatsAppIcon } from '../components/icons'
 import Layout from '../components/Layout'
 import { site, whatsappLink } from '../config/site'
-import { answerNote, boundaryLine, callText, callTitle, decide, diagnosisNotes, fitQuiz, groupResults, humble, painLines, questions, results, sorted, supportOnlyHard, UNSURE, type Answers, youngNote, type Question } from '../content/fitQuiz'
+import { answerNote, boundaryLine, callText, callTitle, decide, diagnosisNotes, findStories, fitQuiz, groupResults, humble, painLines, questions, results, sorted, supportOnlyHard, UNSURE, type Answers, youngNote, type Question } from '../content/fitQuiz'
 
 // "האם הילד שלי מתאים לקבוצה חברתית?" – שאלה אחת בכל פעם, ובסוף תשובה כתובה.
 // הכול קורה בדפדפן של ההורה: שום תשובה לא נשמרת ולא נשלחת, אלא אם ההורה בוחר לשלוח בוואטסאפ.
@@ -160,6 +160,7 @@ function Result({ answers, heading, restart }: ResultProps) {
   // עד שלוש מחשבות, כדי לא להעמיס
   const maybe = questions.flatMap((q) => chosen(q).flatMap((option) => option.maybe ?? [])).slice(0, 3)
   const painLine = painLines[answers.pain?.[0] ?? '']
+  const { similar, list: stories } = findStories(answers, [painLine, ...maybe].join(' '), id)
   const diagnosisNote = diagnosisNotes[answers.diagnosis?.[0] ?? '']
   const message = [
     'שלום, מילאתי את השאלון באתר של גלילה.',
@@ -221,14 +222,27 @@ function Result({ answers, heading, restart }: ResultProps) {
         <h3 className="text-[22px] font-extrabold text-brand-deep md:text-[24px]">מה כדאי לשקול</h3>
         <p className="mt-2">{result.why}</p>
         {boundary && <p className="mt-2">{boundary}</p>}
-        {result.story && (
-          <p className="mt-1">
-            <Link to={result.story.href} className="link">
-              {result.story.text}
-            </Link>
-          </p>
-        )}
       </div>
+      {stories.length > 0 && (
+        <div className="rounded-2xl border border-brand-soft bg-white p-5">
+          <h3 className="text-[22px] font-extrabold text-brand-deep md:text-[24px]">{!groupResults.includes(id) ? 'מתוך תיאורי המקרה שלנו' : !similar ? 'סיפור מהקבוצה שלנו' : stories.length > 1 ? 'סיפורים דומים מהקבוצה שלנו' : 'סיפור דומה מהקבוצה שלנו'}</h3>
+          {/* בלשונית נפרדת: כדי שההורה לא יאבד את התשובה שלו */}
+          <ul className="mt-2 space-y-6">
+            {stories.map((story) => (
+              <li key={story.id}>
+                {groupResults.includes(id) && <p>{story.text}</p>}
+                <a href={story.href} target="_blank" rel="noopener" className="btn-quiet mt-3 flex min-h-11 w-full items-center justify-center gap-2 py-2.5 sm:w-fit">
+                  בואו לקרוא עוד על {story.name}
+                  <span className="sr-only"> (נפתח בלשונית חדשה)</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0">
+                    <path d="M10 5H5v14h14v-5M14 4h6v6M20 4l-9 9" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {result.home && (
         <div className="rounded-2xl bg-powder p-5">
           <h3 className="text-[22px] font-extrabold text-brand-deep md:text-[24px]">מה אפשר לנסות בבית</h3>
