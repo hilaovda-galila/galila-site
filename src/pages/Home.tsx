@@ -193,7 +193,7 @@ export default function Home() {
         <h2 id="group-title" className="title text-center">הכול על הקבוצה</h2>
         <span className="divider mx-auto my-5" />
         <ul className="mx-auto mb-10 grid max-w-[900px] gap-4 text-center text-[19px] leading-snug font-semibold md:mb-14 md:grid-cols-3 md:gap-8 md:text-[21px]">
-          {['לכל ילד 2 עד 5 מטרות אישיות', 'אחרי המפגש: עדכון בקבוצת הוואטסאפ של ההורים', 'כל 4 חודשים בערך: דוח מפורט ופגישה מקוונת איתכם'].map((line) => (
+          {['לכל ילד 2 עד 5 מטרות אישיות', 'אחרי המפגש: עדכון בקבוצת הוואטסאפ של ההורים', 'כל 4 חודשים בערך: דוח מפורט ומפגש עמיתים מקוון איתכם'].map((line) => (
             <li key={line} className="text-balance">
               {line}
             </li>
