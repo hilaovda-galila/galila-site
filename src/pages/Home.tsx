@@ -47,12 +47,10 @@ export default function Home() {
           <span className="mt-3 block text-[21px] leading-snug font-medium text-brand-deep md:text-[28px]">{w['c7af937'].text}</span>
         </h1>
         <p className="mx-auto mt-4 max-w-[640px] md:text-[21px]">{w['20fdeab'].html?.replace(/<[^>]+>|🌈/g, '').trim()}.</p>
-        <div className="mt-6 flex flex-col items-center justify-center gap-x-7 gap-y-2 md:flex-row">
+        {/* בלי קישור לשאלון כאן (הלקוחה, 21.12.2026: הפתיח עמוס מדי). הוא קופץ בכניסה ויש לו מקטע בהמשך */}
+        <div className="mt-6">
           <a href="#contact" className="btn px-9 py-4 md:text-[19px]">
             {CTA}
-          </a>
-          <a href={fitQuiz.path} className="link">
-            שאלון קצר: {fitQuiz.title}
           </a>
         </div>
         <p className="mt-5 text-base">
