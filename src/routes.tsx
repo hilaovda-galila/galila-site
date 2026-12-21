@@ -15,7 +15,7 @@ import { fitQuiz } from './content/fitQuiz'
 import Guides, { guidesMeta } from './pages/Guides'
 import MyCourses from './pages/MyCourses'
 import { homeFaq } from './content/homeFaq'
-import { faqLd, landingLd, organizationLd, postLd } from './seo'
+import { faqLd, landingLd, organizationLd, postLd, sectionLd } from './seo'
 import { landingPages } from './content/landing'
 import LandingPage from './pages/LandingPage'
 import Home from './pages/Home'
@@ -36,17 +36,17 @@ export type Page = {
 
 // כל עמודי האתר, בכתובות המקוריות שלהם
 export const pages: Page[] = [
-  { path: '/', title: home.metaTitle, description: home.description, image: imageSrc('IMG-20230523-WA0016.jpg'), jsonLd: [organizationLd, faqLd(homeFaq)], element: <Home /> },
-  { path: paths.blog, ...blogMeta, element: <Blog /> },
-  { path: paths.cases, title: 'תיאורי מקרה מהקבוצה החברתית לילדים על הרצף | גלילה', description: cases.description, element: <Cases /> },
+  { path: '/', title: home.metaTitle, description: home.description, jsonLd: [organizationLd, faqLd(homeFaq)], element: <Home /> },
+  { path: paths.blog, ...blogMeta, jsonLd: sectionLd({ type: 'Blog', name: 'בלוג להורים לילדים על הרצף', description: blogMeta.description, path: paths.blog, posts }), element: <Blog /> },
+  { path: paths.cases, title: 'תיאורי מקרה מהקבוצה החברתית לילדים על הרצף | גלילה', description: cases.description, jsonLd: sectionLd({ type: 'CollectionPage', name: 'תיאורי מקרה מהקבוצה החברתית', description: cases.description, path: paths.cases }), element: <Cases /> },
   // עד שהקורסים נפתחים (COURSES_OPEN) שני העמודים מציגים חלונית "בקרוב" ולא נכנסים למפת האתר
   COURSES_OPEN
     ? { path: paths.courses, ...coursesMeta, element: <Courses /> }
     : { path: paths.courses, title: 'קורסים דיגיטליים – בקרוב | גלילה', description: 'בקרוב: קורסים דיגיטליים להורים מבית גלילה.', private: true, element: <ComingSoon /> },
   // חומרים להורדה: עד שמוגדרת כתובת השמירה (site.leadsEndpoint) העמוד לא נכנס למפת האתר ולגוגל
-  { path: paths.downloads, ...downloadsMeta, private: !site.leadsEndpoint, element: <Downloads /> },
+  { path: paths.downloads, ...downloadsMeta, private: !site.leadsEndpoint, jsonLd: sectionLd({ type: 'WebPage', name: 'חומרים להורדה בחינם', description: downloadsMeta.description, path: paths.downloads }), element: <Downloads /> },
   // השאלון להורים: האם הילד פנוי לקבוצה חברתית
-  { path: fitQuiz.path, title: fitQuiz.metaTitle, description: fitQuiz.description, element: <FitQuiz /> },
+  { path: fitQuiz.path, title: fitQuiz.metaTitle, description: fitQuiz.description, jsonLd: sectionLd({ type: 'WebPage', name: fitQuiz.title, description: fitQuiz.description, path: fitQuiz.path }), element: <FitQuiz /> },
   // קורסים מקוונים – עד שיהיו מוכנים: "בקרוב" וטופס לעדכונים, מחוץ לגוגל
   { path: paths.guides, ...guidesMeta, private: true, element: <Guides /> },
   // עמוד לכל קורס – רק בתצוגה המקדימה של הקורסים (npm run dev:courses)
@@ -62,7 +62,7 @@ export const pages: Page[] = [
     element: COURSES_OPEN ? <MyCourses /> : <ComingSoon />,
   },
   // עמודי הערים, מדריך המיומנויות החברתיות ועמוד הצוות
-  ...landingPages.map((page) => ({ path: page.path, title: page.title, description: page.description, jsonLd: landingLd(page), element: <LandingPage page={page} /> })),
+  ...landingPages.map((page) => ({ path: page.path, title: page.title, description: page.description, image: page.shareImage && imageSrc(page.shareImage), jsonLd: landingLd(page), element: <LandingPage page={page} /> })),
   ...posts.map((post) => ({
     path: `/${post.slug}/`,
     title: post.metaTitle,

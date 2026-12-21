@@ -108,7 +108,7 @@ export default function FitQuiz() {
                   })}
                 </div>
                 {question.multi && (
-                  <div className={`mt-6 text-center ${picked.length ? 'max-md:sticky max-md:bottom-0 max-md:z-20 max-md:-mx-6 max-md:bg-white/95 max-md:py-3' : ''}`}>
+                  <div className={`mt-6 text-center ${picked.length ? 'max-md:sticky max-md:bottom-0 max-md:z-20 max-md:-mx-6 max-md:border-t max-md:border-brand-soft max-md:bg-white/95 max-md:py-3 max-md:shadow-[0_-6px_12px_rgba(0,0,0,0.06)]' : ''}`}>
                     <button
                       type="button"
                       disabled={picked.length === 0}
@@ -128,7 +128,7 @@ export default function FitQuiz() {
             )}
           </div>
 
-          <p className="mx-auto mt-6 max-w-[620px] text-center text-base text-ink/75">התשובות שלכם לא נשמרות באתר. השאלון הוא כלי לחשיבה, ולא אבחון או תחליף לייעוץ מקצועי.</p>
+          <p className="mx-auto mt-6 max-w-[620px] text-center text-base text-ink/75">התשובות שלכם לא נשמרות באתר.{!done && ' השאלון הוא כלי לחשיבה, ולא אבחון או תחליף לייעוץ מקצועי.'}</p>
         </div>
       </section>
     </Layout>
@@ -148,8 +148,8 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
   const result = results[id]
   const chosen = (q: Question) => q.options.filter((option) => answers[q.id]?.includes(option.id))
   const { plus, hard } = sorted(answers)
-  // עד ארבע מחשבות, כדי לא להעמיס
-  const maybe = questions.flatMap((q) => chosen(q).flatMap((option) => option.maybe ?? [])).slice(0, 4)
+  // עד שלוש מחשבות, כדי לא להעמיס
+  const maybe = questions.flatMap((q) => chosen(q).flatMap((option) => option.maybe ?? [])).slice(0, 3)
   const painLine = painLines[answers.pain?.[0] ?? '']
   const diagnosisNote = diagnosisNotes[answers.diagnosis?.[0] ?? '']
   const message = [
@@ -178,13 +178,14 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
       {id !== 'diagnosis' && diagnosisNote && <p className="rounded-2xl bg-sun/30 p-5">{diagnosisNote}</p>}
       <div>
         {painLine && <p>{painLine}</p>}
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
         {[
-          ['מה שמראה עניין וקשר', plus],
-          ['מה שקשה לו כרגע', hard],
-        ].map(([title, lines]) =>
+          ['מה שמראה עניין וקשר', plus, 'bg-powder'],
+          ['מה שקשה לו כרגע', hard, 'border border-brand-soft bg-white'],
+        ].map(([title, lines, box]) =>
           lines.length ? (
-            <div key={title as string} className="mt-4">
-              <h3 className="text-[21px]">{title}</h3>
+            <div key={title as string} className={`rounded-2xl p-5 ${box}`}>
+              <h3 className="text-[22px] font-extrabold text-brand-deep md:text-[24px]">{title}</h3>
               <ul className="mt-2 list-disc space-y-1 ps-5">
                 {(lines as string[]).map((line) => (
                   <li key={line}>{line}.</li>
@@ -193,26 +194,29 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
             </div>
           ) : null,
         )}
+        </div>
       </div>
       {(result.behind || maybe.length > 0) && (
         <div>
-          <h3 className="text-[21px]">מה יכול לעמוד מאחורי זה</h3>
+          <h3 className="text-[22px] font-extrabold text-brand-deep md:text-[24px]">מה יכול לעמוד מאחורי זה</h3>
           {result.behind && <p className="mt-2">{result.behind}</p>}
-          {maybe.map((line) => (
-            <p key={line} className="mt-2">
-              {line}
-            </p>
-          ))}
+          {maybe.length > 0 && (
+            <ul className="mt-2 list-disc space-y-2 ps-5">
+              {maybe.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
       <div>
-        <h3 className="text-[21px]">מה כדאי לשקול</h3>
+        <h3 className="text-[22px] font-extrabold text-brand-deep md:text-[24px]">מה כדאי לשקול</h3>
         <p className="mt-2">{result.why}</p>
         {boundaryLine(answers) && <p className="mt-2">{boundaryLine(answers)}</p>}
       </div>
       {result.home && (
         <div className="rounded-2xl bg-powder p-5">
-          <h3 className="text-[21px]">מה אפשר לנסות בבית</h3>
+          <h3 className="text-[22px] font-extrabold text-brand-deep md:text-[24px]">מה אפשר לנסות בבית</h3>
           <p className="mt-2">{result.home}</p>
         </div>
       )}
@@ -224,8 +228,9 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
         <span>{botNote}</span>
       </p>
       <div className="border-t border-brand-soft/60 pt-6">
-        <p className="text-[21px] leading-snug font-bold">{result.cta}</p>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <p className="text-center text-[21px] leading-snug font-bold">{result.cta}</p>
+        <p className="mt-4 text-center font-medium">בשיחה תדברו איתנו, {site.phones.map((phone) => phone.short).join(' ו')}:</p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {site.phones.map((phone) => (
             <a key={phone.href} href={phone.href} className="btn">
               <span className="block">
@@ -237,20 +242,15 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
             </a>
           ))}
         </div>
-        <p className="mt-2 text-center">
-          <a href={whatsappLink('שלום, מילאתי את השאלון באתר של גלילה ואשמח לדבר.')} target="_blank" rel="noopener noreferrer" className="link">
-            לכתוב לנו בוואטסאפ, בלי לשלוח את התשובות
-          </a>
-        </p>
         {result.story && (
-          <p className="text-center">
-            <Link to={result.story.href} className="link">
+          <p className="mt-3 text-center">
+            <Link to={result.story.href} className="link inline-block py-2">
               {result.story.text}
             </Link>
           </p>
         )}
         <div className="mt-6 border-t border-brand-soft/60 pt-6">
-          <h3 className="text-[21px]">רוצים שנקרא את התשובות לפני השיחה?</h3>
+          <h3 className="text-[22px] font-extrabold text-brand-deep md:text-[24px]">רוצים שנקרא את התשובות לפני השיחה?</h3>
           <label className="mt-3 block">
             <span className="mb-1.5 block">יש משהו שחשוב לכם שנדע עליו? (לא חובה)</span>
             <textarea value={note} onChange={(event) => setNote(event.target.value)} rows={3} className="field" />
@@ -259,6 +259,11 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
             שליחת התשובות בוואטסאפ
           </a>
           <p className="mt-3 text-base text-ink/75">הכפתור פותח הודעה מוכנה, ורק אתם מחליטים אם לשלוח אותה.</p>
+          <p className="mt-3">
+            <a href={whatsappLink('שלום, מילאתי את השאלון באתר של גלילה ואשמח לדבר.')} target="_blank" rel="noopener noreferrer" className="link inline-block py-2">
+              או לכתוב לנו בוואטסאפ, בלי לשלוח את התשובות
+            </a>
+          </p>
         </div>
         <button type="button" onClick={restart} className="link mt-3 cursor-pointer">
           למלא מחדש

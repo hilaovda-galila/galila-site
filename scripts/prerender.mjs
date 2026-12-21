@@ -28,6 +28,8 @@ if (missing.length) {
   process.exit(1)
 }
 
+const SHARE_IMAGE = '/images/brand/share.jpg'
+
 for (const page of pageList) {
   const head = [
     `<title>${escape(page.title)}</title>`,
@@ -36,8 +38,13 @@ for (const page of pageList) {
     `<meta property="og:title" content="${escape(page.title)}" />`,
     `<meta property="og:description" content="${escape(page.description)}" />`,
     `<meta property="og:url" content="${absolute(page.path)}" />`,
-    page.image ? `<meta property="og:image" content="${site.url}${page.image}" />` : '',
-    `<meta name="twitter:card" content="${page.image ? 'summary_large_image' : 'summary'}" />`,
+    // תמונה לשיתוף בוואטסאפ, בפייסבוק ובאינסטגרם. עמוד בלי תמונה משלו מקבל את תמונת המותג (scripts/share-image.mjs)
+    `<meta property="og:image" content="${site.url}${encodeURI(page.image ?? SHARE_IMAGE)}" />`,
+    ...(page.image ? [] : ['<meta property="og:image:width" content="1200" />', '<meta property="og:image:height" content="630" />']),
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:locale" content="he_IL" />',
+    '<meta property="og:site_name" content="גלילה – קבוצות חברתיות" />',
+    '<meta name="twitter:card" content="summary_large_image" />',
     page.private ? '<meta name="robots" content="noindex" />' : '',
     // נתונים מובנים: "<" מוחלף כדי שהטקסט לא יוכל לסגור את תגית הסקריפט
     ...(page.jsonLd ?? []).map((data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`),
