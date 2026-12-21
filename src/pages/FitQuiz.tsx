@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { QuizFlower } from '../components/Flower'
 import Layout from '../components/Layout'
 import { site, whatsappLink } from '../config/site'
-import { boundaryLine, decide, diagnosisNotes, fitQuiz, humble, painLines, questions, results, UNSURE, type Answers, youngNote, type Question } from '../content/fitQuiz'
+import { botNote, boundaryLine, decide, diagnosisNotes, fitQuiz, humble, painLines, questions, results, UNSURE, type Answers, youngNote, type Question } from '../content/fitQuiz'
 
 // "מה יעזור לילד שלכם למצוא חבר?" – שאלה אחת בכל פעם, ובסוף תשובה כתובה.
 // הכול קורה בדפדפן של ההורה: שום תשובה לא נשמרת ולא נשלחת, אלא אם ההורה בוחר לשלוח בוואטסאפ.
@@ -168,12 +168,15 @@ function Result({ answers, note, setNote, heading, restart }: ResultProps) {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-center font-medium text-brand-deep">כיוון ראשוני לחשיבה</p>
+        <p className="text-center font-medium text-brand-deep">
+          כיוון ראשוני לחשיבה<span aria-hidden="true">*</span>
+        </p>
         <h2 ref={heading} tabIndex={-1} className="mt-1 text-center text-[30px] leading-tight outline-none md:text-[38px]">
           {result.title}
         </h2>
       </div>
       <p>{humble}</p>
+      <p className="text-base text-ink/75">* {botNote}</p>
       {answers.age?.includes('young') && id !== 'young' && <p className="rounded-2xl bg-sun/30 p-5">{youngNote}</p>}
       {id !== 'diagnosis' && diagnosisNote && <p className="rounded-2xl bg-sun/30 p-5">{diagnosisNote}</p>}
       <div>

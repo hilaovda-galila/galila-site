@@ -1,7 +1,7 @@
 // יוצר את docs/quiz-answers.html: כל מה שהשאלון "מה יעזור לילד שלכם למצוא חבר?" יכול להגיד להורה,
 // ישירות מתוך src/content/fitQuiz.ts, כדי שהלקוחה תוכל לקרוא ולאשר. הרצה: node scripts/quiz-answers-doc.mts
 import { writeFileSync } from 'node:fs'
-import { boundaryLine, diagnosisNotes, fitQuiz, humble, painLines, questions, results, youngNote, type ResultId } from '../src/content/fitQuiz.ts'
+import { botNote, boundaryLine, diagnosisNotes, fitQuiz, humble, painLines, questions, results, youngNote, type ResultId } from '../src/content/fitQuiz.ts'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const label = (q: string, id: string) => questions.find((x) => x.id === q)!.options.find((o) => o.id === id)!.label
@@ -25,6 +25,7 @@ parts.push(`<h1>כל התשובות של השאלון "${esc(fitQuiz.title)}"</h
 <ol>
 <li><b>כותרת הכיוון</b> (אחד מ-7 הכיוונים שבהמשך)</li>
 <li><b>משפט הענווה</b>, זהה לכולם: <q>${esc(humble)}</q></li>
+<li><b>הכוכבית</b>, זהה לכולם (ליד "כיוון ראשוני לחשיבה*"): <q>${esc(botNote)}</q></li>
 <li>אם צריך: <b>הערה על גיל או אבחנה</b> (חלק ב)</li>
 <li><b>משפט לפי "מה הכי קשה לכם לראות"</b> (חלק ג)</li>
 <li>קישור "לראות מה סימנתם": רשימה של מה שההורה סימן, במילים של השאלון</li>
