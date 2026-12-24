@@ -43,7 +43,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* פתיח: למי אנחנו ומה הצעד הבא. בטלפון הכול עד "קשרי חברות אמיתיים" נכנס במסך הראשון (הלקוחה, 24.12.2026) */}
+      {/* פתיח: למי אנחנו ומה הצעד הבא. בטלפון הכול, כולל הכפתור ושני הטלפונים, נכנס במסך הראשון (הלקוחה, 24.12.2026) */}
       <section className="mx-auto max-w-[1000px] px-5 pt-4 pb-12 text-center md:pt-5 md:pb-24 lg:pt-1">
         <BrandName className="w-[132px] md:w-[210px]" textClass="mt-1 text-[18px] md:text-[26px]" />
         <h1 className="mt-3 md:mt-5">
@@ -54,16 +54,16 @@ export default function Home() {
         <p className="mx-auto mt-2 max-w-[640px] text-balance max-md:leading-snug md:mt-4 md:text-[21px]">{w['20fdeab'].html?.replace(/<[^>]+>|🌈/g, '').trim()}.</p>
         {/* בלי קישור לשאלון כאן (הלקוחה, 21.12.2026: הפתיח עמוס מדי). הוא קופץ בכניסה ויש לו מקטע בהמשך */}
         <div className="mt-4 md:mt-6">
-          <a href="#contact" className="btn px-9 py-4 md:text-[19px]">
+          <a href="#contact" className="btn px-9 py-3 md:py-4 md:text-[19px]">
             {CTA}
           </a>
         </div>
-        <p className="mt-3 text-base md:mt-5">
-          <span className="max-md:block">מעדיפים להתקשר?</span>{' '}
+        <p className="mt-1 text-base max-md:flex max-md:justify-center max-md:gap-x-4 md:mt-5">
+          <span className="max-md:sr-only">מעדיפים להתקשר?</span>{' '}
           {site.phones.map((phone, i) => (
             <span key={phone.href}>
               {i > 0 && <span aria-hidden="true" className="max-md:hidden"> · </span>}
-              <a href={phone.href} className="inline-flex min-h-11 items-center gap-1 px-1 font-semibold whitespace-nowrap text-brand-deep underline hover:text-ink">
+              <a href={phone.href} className="inline-flex min-h-11 items-center gap-1 font-semibold max-md:text-[15px] max-[350px]:text-[14px] md:px-1 whitespace-nowrap text-brand-deep underline hover:text-ink">
                 {phone.short} <span dir="ltr">{phone.display}</span>
               </a>
             </span>
