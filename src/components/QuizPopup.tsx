@@ -8,7 +8,6 @@ import { FlowerMark } from './Flower'
 // בעמוד השאלון. זו חלונית קטנה בתחתית ולא חלון שמכסה את העמוד: אפשר להמשיך לקרוא גם בלי לסגור,
 // וגוגל מוריד בדירוג אתרים שחלון קופץ מסתיר בהם את התוכן בטלפון.
 const KEY = 'galila-quiz-popup'
-const DAYS = 30
 // חמש שניות אחרי הכניסה, גם בטלפון וגם במחשב (הלקוחה, 24.12.2026)
 const DELAY = 5000
 // עמודים שבהם ההורה כבר באמצע פעולה אחרת
@@ -20,9 +19,13 @@ function atForm() {
   return !!form && form.top < window.innerHeight && form.bottom > 0
 }
 
-function seenLately() {
+// קופצת בכל כניסה וגם ברענון (הלקוחה, 24.12.2026: "שתמיד יקפוץ"). רק מי שסגר אותה ועובר בין עמודים
+// בתוך האתר, באותו ביקור, לא מקבל אותה שוב בכל עמוד
+function closedThisVisit() {
   try {
-    return Date.now() - Number(localStorage.getItem(KEY) ?? 0) < DAYS * 24 * 60 * 60 * 1000
+    const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+    const fromInside = document.referrer.startsWith(window.location.origin) && entry?.type !== 'reload'
+    return fromInside && sessionStorage.getItem(KEY) !== null
   } catch {
     return false
   }
@@ -30,9 +33,9 @@ function seenLately() {
 
 function remember() {
   try {
-    localStorage.setItem(KEY, String(Date.now()))
+    sessionStorage.setItem(KEY, '1')
   } catch {
-    // דפדפן שחוסם שמירה: החלונית פשוט תופיע שוב בביקור הבא
+    // דפדפן שחוסם שמירה: החלונית פשוט תופיע שוב
   }
 }
 
@@ -58,7 +61,7 @@ export default function QuizPopup() {
   }, [path])
 
   useEffect(() => {
-    if (closed || !here || seenLately()) return
+    if (closed || !here || closedThisVisit()) return
     let timer = 0
     const show = () => {
       // לא קופצים באמצע מילוי טופס
@@ -108,11 +111,11 @@ export default function QuizPopup() {
       aria-labelledby="quiz-popup-title"
       className="fixed inset-x-3 bottom-3 z-40 max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border-2 border-brand bg-white p-5 pb-2 text-center max-[359px]:p-3 max-[359px]:pb-1 shadow-[0_8px_40px_rgba(29,30,28,0.25)] transition duration-300 motion-safe:starting:translate-y-8 motion-safe:starting:opacity-0 md:inset-x-auto md:start-6 md:bottom-6 md:w-[320px]"
     >
-      <button type="button" onClick={close} aria-label="סגירת השאלון" className="absolute end-1 top-1 flex size-11 cursor-pointer items-center justify-center rounded-full text-[28px] leading-none text-ink hover:bg-powder">
+      <button type="button" onClick={close} aria-label="סגירת השאלון" className="absolute end-2 top-2 flex size-11 cursor-pointer items-center justify-center rounded-full bg-powder text-[30px] leading-none font-semibold text-ink hover:bg-brand-soft">
         <span aria-hidden="true">×</span>
       </button>
       <FlowerMark className="mx-auto size-12 max-md:hidden [@media(max-height:600px)]:hidden" />
-      <p id="quiz-popup-title" className="px-8 text-[21px] max-[359px]:text-[18px] leading-tight font-extrabold text-brand-deep md:mt-2 md:px-2 md:text-[23px]">
+      <p id="quiz-popup-title" className="px-11 text-[21px] max-[359px]:text-[18px] leading-tight font-extrabold text-brand-deep md:mt-2 md:px-2 md:text-[23px]">
         {fitQuiz.title}
       </p>
       <p className="mt-1 text-base text-ink/75">שאלה 1 מתוך {QUESTION_COUNT}</p>
@@ -135,7 +138,7 @@ export default function QuizPopup() {
           </button>
         ))}
       </div>
-      <button type="button" onClick={close} className="link mt-1 cursor-pointer">
+      <button type="button" onClick={close} className="btn-quiet mt-3 mb-3 w-full cursor-pointer px-2">
         לא עכשיו, להמשיך לקרוא באתר
       </button>
     </div>
