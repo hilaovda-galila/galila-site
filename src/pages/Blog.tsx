@@ -22,11 +22,10 @@ export default function Blog() {
         </nav>
         <h1 className="title mb-4 text-center">בלוג להורים לילדים על הרצף</h1>
         <p className="mx-auto mb-10 max-w-3xl text-center text-[17px] text-ink/80">
-          כאן תמצאו מאמרים מקצועיים ונגישים להורים לילדים על הרצף, מבית גלילה –{' '}
-          <a href="/#3" className="text-brand-deep hover:text-sky">הקבוצות החברתיות</a>{' '}
-          <Link to={areas[0].page} className="text-brand-deep hover:text-sky">בחיפה</Link>{' '}
-          <Link to={areas[1].page} className="text-brand-deep hover:text-sky">ובתל אביב</Link>. רוצים להכיר את מי שעומדות מאחורי הקבוצות? הכירו את{' '}
-          <a href="/#6" className="text-brand-deep hover:text-sky">הצוות שלנו</a>.
+          כאן תמצאו מאמרים מקצועיים ונגישים להורים לילדים על הרצף, מבית גלילה. הקבוצות שלנו:{' '}
+          <Link to={areas[0].page} className="text-brand-deep underline underline-offset-2 hover:text-sky">קבוצה חברתית בחיפה</Link>{' '}
+          ו<Link to={areas[1].page} className="text-brand-deep underline underline-offset-2 hover:text-sky">קבוצה חברתית בתל אביב</Link>. רוצים להכיר את מי שעומדות מאחורי הקבוצות? הכירו את{' '}
+          <a href="/#6" className="text-brand-deep underline underline-offset-2 hover:text-sky">הצוות שלנו</a>.
         </p>
 
         <div className="grid gap-x-[30px] gap-y-[35px] md:grid-cols-2 lg:grid-cols-3">

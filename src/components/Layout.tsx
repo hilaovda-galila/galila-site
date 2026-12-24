@@ -73,7 +73,7 @@ export default function Layout({ title, children, contactIntro, contactArea, con
         <div className="mx-auto grid max-w-[1100px] gap-8 text-center md:grid-cols-3 md:text-start [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline-offset-2 [&_a:hover]:underline">
           <div>
             <p className="text-lg font-extrabold">הקבוצות שלנו</p>
-            <ul className="mt-1">
+            <ul className="mt-1 space-y-3">
               {areas.map((area) => (
                 <li key={area.name}>
                   <Link to={area.page}>
