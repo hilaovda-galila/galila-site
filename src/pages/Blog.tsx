@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import Img from '../components/Img'
 import Layout from '../components/Layout'
+import { areas } from '../config/site'
 import { posts } from '../content/posts'
 
 export const blogMeta = {
@@ -22,7 +23,9 @@ export default function Blog() {
         <h1 className="title mb-4 text-center">בלוג להורים לילדים על הרצף</h1>
         <p className="mx-auto mb-10 max-w-3xl text-center text-[17px] text-ink/80">
           כאן תמצאו מאמרים מקצועיים ונגישים להורים לילדים על הרצף, מבית גלילה –{' '}
-          <a href="/#3" className="text-brand-deep hover:text-sky">הקבוצות החברתיות</a> בחיפה ובתל אביב. רוצים להכיר את מי שעומדות מאחורי הקבוצות? הכירו את{' '}
+          <a href="/#3" className="text-brand-deep hover:text-sky">הקבוצות החברתיות</a>{' '}
+          <Link to={areas[0].page} className="text-brand-deep hover:text-sky">בחיפה</Link>{' '}
+          <Link to={areas[1].page} className="text-brand-deep hover:text-sky">ובתל אביב</Link>. רוצים להכיר את מי שעומדות מאחורי הקבוצות? הכירו את{' '}
           <a href="/#6" className="text-brand-deep hover:text-sky">הצוות שלנו</a>.
         </p>
 

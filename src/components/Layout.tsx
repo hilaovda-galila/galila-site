@@ -77,7 +77,7 @@ export default function Layout({ title, children, contactIntro, contactArea, con
               {areas.map((area) => (
                 <li key={area.name}>
                   <Link to={area.page}>
-                    {area.name} – {area.place}, {area.address.split(',')[0]} · {area.groups[0].day}
+                    קבוצה חברתית ב{area.name} – {area.place}, {area.address.split(',')[0]} · {area.groups[0].day}
                   </Link>
                 </li>
               ))}

@@ -113,7 +113,7 @@ export default function Home() {
                     ))}
                   </ul>
                   <a href={area.page} className="link mt-4">
-                    כל הפרטים על הקבוצה ב{area.name}
+                    קבוצה חברתית לילדים על הרצף ב{area.name}: כל הפרטים
                   </a>
                   <a
                     href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(area.address)}`}
