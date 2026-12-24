@@ -16,6 +16,12 @@ const pastOpening = () => !window.matchMedia(PHONE).matches || window.scrollY > 
 // עמודים שבהם ההורה כבר באמצע פעולה אחרת
 const quiet: string[] = [fitQuiz.path, paths.downloads, paths.guides, paths.courses, paths.myCourses]
 
+// מי שהגיע לטופס יצירת הקשר לא צריך שאלון מעליו
+function atForm() {
+  const form = document.getElementById('contact')?.getBoundingClientRect()
+  return !!form && form.top < window.innerHeight && form.bottom > 0
+}
+
 function seenLately() {
   try {
     return Date.now() - Number(localStorage.getItem(KEY) ?? 0) < DAYS * 24 * 60 * 60 * 1000
@@ -59,16 +65,19 @@ export default function QuizPopup() {
     const show = () => {
       // לא קופצים באמצע מילוי טופס
       if (document.activeElement?.matches('input, textarea, select')) timer = window.setTimeout(show, DELAY)
-      else setOpen(true)
+      else if (pastOpening() && !atForm()) {
+        window.removeEventListener('scroll', onScroll)
+        setOpen(true)
+      }
     }
+    // בודקים רק כשהגלילה נעצרת, כדי שהחלונית לא תקפוץ מתחת לאצבע או בדרך לטופס
     const onScroll = () => {
-      if (!pastOpening()) return
-      window.removeEventListener('scroll', onScroll)
-      show()
+      clearTimeout(timer)
+      timer = window.setTimeout(show, 400)
     }
     timer = window.setTimeout(() => {
-      if (pastOpening()) show()
-      else window.addEventListener('scroll', onScroll, { passive: true })
+      window.addEventListener('scroll', onScroll, { passive: true })
+      show()
     }, DELAY)
     return () => {
       clearTimeout(timer)

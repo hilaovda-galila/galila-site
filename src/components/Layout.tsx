@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import { Link } from 'react-router'
 import { areas, paths, site, whatsappLink } from '../config/site'
@@ -25,6 +25,15 @@ export default function Layout({ title, children, contactIntro, contactArea, con
   useEffect(() => {
     document.title = title
   }, [title])
+
+  // בעמוד הבית, בטלפון עם מסך נמוך: כפתור הוואטסאפ מופיע רק אחרי הפתיח, כדי שלא יכסה את מספרי הטלפון
+  const [atTop, setAtTop] = useState(true)
+  useEffect(() => {
+    const update = () => setAtTop(window.scrollY < 200)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [pathname])
 
   const shownPath = useRef('')
   // מעבר בין עמודים: גלילה לראש העמוד, או אל העוגן אם יש
@@ -122,7 +131,7 @@ export default function Layout({ title, children, contactIntro, contactArea, con
         target="_blank"
         rel="noopener noreferrer"
         aria-label="צ'אט בוואטסאפ"
-        className={`fixed end-5 bottom-[15px] z-30 rounded-full bg-whatsapp p-3 text-white shadow-md transition-transform hover:scale-110 md:end-[30px] md:bottom-[45px] ${floatOnPhone ? '' : 'max-md:hidden'}`}
+        className={`fixed end-5 bottom-[15px] z-30 rounded-full bg-whatsapp p-3 text-white shadow-md transition-transform hover:scale-110 md:end-[30px] md:bottom-[45px] ${floatOnPhone ? '' : 'max-md:hidden'} ${pathname === '/' && atTop ? 'max-md:[@media(max-height:660px)]:invisible' : ''}`}
       >
         <WhatsAppIcon className="size-8 md:size-[42px]" />
       </a>

@@ -159,7 +159,7 @@ export default function Home() {
         <h2 className="title text-center">{w['718463c'].text}</h2>
         <span className="divider mx-auto my-5" />
         <p className="mx-auto mb-8 max-w-[680px] text-center text-balance md:mb-12">אחת השאלות הראשונות היא פשוטה: מי יהיה שם עם הילד שלי? אז נכיר. את כל הקבוצות אנחנו מנחות יחד, אחת מהעולם הרגשי ואחת מעולם ניתוח ההתנהגות.</p>
-        <div className="grid grid-cols-2 items-start gap-3 md:items-stretch md:gap-6">
+        <div className="grid grid-cols-2 items-start gap-3 max-md:has-[[aria-expanded=true]]:grid-cols-1 md:items-stretch md:gap-6">
           {team.map((member) => (
             <article key={member.name} className="card p-3 pt-5 text-center md:p-8">
               <div className="mb-4 flex flex-col items-center gap-3">
@@ -177,13 +177,13 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <p className="mx-auto mt-10 max-w-[760px] text-center text-balance max-md:hidden">
+        <p className="mx-auto mt-7 max-w-[760px] text-center text-balance md:mt-10">
           אנחנו עובדות יחד כבר הרבה שנים, וקוראות אחת את השנייה. כל אחת מגיעה עם נקודת מבט שונה, והחיבור בינינו יוצר משהו באמצע, שהוא מאוד בריא לילד.
         </p>
-        <blockquote className="mx-auto mt-7 max-w-[820px] text-center text-[21px] leading-snug font-semibold text-balance text-brand-deep md:text-[30px]">
+        <blockquote className="mx-auto mt-5 max-md:hidden max-w-[820px] text-center text-[21px] leading-snug font-semibold text-balance text-brand-deep md:text-[30px]">
           "ביחד ולחוד אנחנו אוהבות לרדת לפרטים הקטנים, לנתח תהליכים ארוכים וליצור משמעות בחיים של ילדים."
         </blockquote>
-        <div className="mt-6 text-center">
+        <div className="mt-6 text-center max-md:hidden">
           <a href="/הצוות-שלנו/" className="btn-quiet">
             עוד על הצוות
           </a>
@@ -212,14 +212,14 @@ export default function Home() {
         <span id="5" />
         <h2 id="group-title" className="title text-center">הכול על הקבוצה</h2>
         <span className="divider mx-auto my-5" />
-        <ul className="mx-auto mb-10 grid max-w-[900px] max-md:hidden gap-4 text-center text-[19px] leading-snug font-semibold md:mb-14 md:grid-cols-3 md:gap-8 md:text-[21px]">
+        <ul className="mx-auto mb-7 grid max-w-[900px] gap-2 text-center text-[17px] leading-snug font-semibold md:mb-14 md:grid-cols-3 md:gap-8 md:text-[21px]">
           {['לכל ילד 2 עד 5 מטרות אישיות', 'אחרי המפגש: עדכון בקבוצת הוואטסאפ של ההורים', 'כל 4 חודשים בערך: דוח מפורט ומפגש עמיתים מקוון איתכם'].map((line) => (
             <li key={line} className="text-balance">
               {line}
             </li>
           ))}
         </ul>
-        <p className="mb-5 text-center">בחרו מה מעניין אתכם:</p>
+        <p className="mb-5 text-center max-md:hidden">בחרו מה מעניין אתכם:</p>
         <GroupTabs />
         </div>
       </section>
@@ -238,8 +238,8 @@ export default function Home() {
 
       {/* להורים: שאלות נפוצות וסרטוני טיפים, בלשוניות */}
       <section className="mx-auto max-w-[1000px] px-5 pb-20 md:pb-36">
-        <span id="faq" />
-        <span id="tips" />
+        <span id="faq" className="block scroll-mt-6" />
+        <span id="tips" className="block scroll-mt-6" />
         <Tabs
           label="שאלות וטיפים להורים"
           columns="grid-cols-2 mx-auto max-w-[620px]"
@@ -254,7 +254,7 @@ export default function Home() {
                     <div className="[&>div]:my-0 [&>div]:border-t-0">
                       <Blocks blocks={[{ type: 'faq', items: homeFaq.slice(0, 4) }]} />
                     </div>
-                    <ReadMore about="שאלות נוספות">
+                    <ReadMore about="שאלות נוספות" showAbout>
                       <div className="[&>div]:my-0 [&>div]:border-t-0">
                         <Blocks blocks={[{ type: 'faq', items: homeFaq.slice(4) }]} />
                       </div>
