@@ -88,7 +88,7 @@ export default function ShortsSequence({ videos }: { videos: Video[] }) {
   }, [])
 
   return (
-    <div ref={section} className="swipe self-stretch md:mx-auto md:grid md:w-full md:max-w-[720px] md:grid-cols-2 md:gap-6 max-md:[&>*]:w-[62%]">
+    <div ref={section} className="swipe self-stretch max-md:pt-1 md:mx-auto md:grid md:w-full md:max-w-[720px] md:grid-cols-2 md:gap-6 max-md:[&>*]:w-[62%]">
       {videos.map((video, i) => (
         <article key={video.id} className={`card overflow-hidden p-3 transition-shadow ${i === active ? 'ring-2 ring-brand' : ''}`}>
           {i === active ? (

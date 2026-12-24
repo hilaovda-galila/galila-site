@@ -25,7 +25,9 @@ export default function GroupTabs() {
                     <h4 className={subheading}>
                       {group.title} <span className="text-lg font-medium text-brand-deep">{group.ages}</span>
                     </h4>
-                    <p className="mt-1">{group.text}</p>
+                    <ReadMore about={group.title}>
+                      <p className="mt-1">{group.text}</p>
+                    </ReadMore>
                   </div>
                 ))}
                 <h4 className={`mt-4 ${subheading}`}>{groupsTogether.title}</h4>

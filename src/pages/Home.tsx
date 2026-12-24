@@ -117,7 +117,7 @@ export default function Home() {
           <div className="grid w-full gap-5 md:grid-cols-2 md:gap-8">
             {areas.map((area) => (
               <article key={area.name} className={`card overflow-hidden text-center ${city === area.name ? '' : 'max-md:hidden'}`}>
-                <h3 className={`py-6 text-[34px] leading-tight font-extrabold ${placeColor[area.name]}`}>{area.name}</h3>
+                <h3 className={`max-md:sr-only py-6 text-[34px] leading-tight font-extrabold ${placeColor[area.name]}`}>{area.name}</h3>
                 <div className="p-5 pt-4 md:p-7 md:pt-5">
                   <p className="mt-1 text-ink/75">
                     {area.place} · {area.address}
