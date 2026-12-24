@@ -5,7 +5,7 @@ import { useLocation } from 'react-router'
 // hashes: עוגנים (למשל "4" בקישור /#4) שפותחים את הרובריקה הזו.
 export type Tab = { label: string; hashes?: string[]; content: ReactNode }
 
-export default function Tabs({ tabs, label }: { tabs: Tab[]; label: string }) {
+export default function Tabs({ tabs, label, columns = 'grid-cols-2 md:grid-cols-3 lg:grid-cols-6' }: { tabs: Tab[]; label: string; columns?: string }) {
   const [active, setActive] = useState(0)
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
   const id = useId()
@@ -29,7 +29,7 @@ export default function Tabs({ tabs, label }: { tabs: Tab[]; label: string }) {
 
   return (
     <div>
-      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-6">
+      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className={`grid gap-2 ${columns}`}>
         {tabs.map((tab, i) => (
           <button
             key={tab.label}

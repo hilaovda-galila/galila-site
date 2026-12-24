@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import BannerVideo from '../components/BannerVideo'
 import Blocks, { Rich } from '../components/Blocks'
 import GroupTabs from '../components/GroupTabs'
@@ -6,6 +7,7 @@ import Img from '../components/Img'
 import Layout from '../components/Layout'
 import ReadMore from '../components/ReadMore'
 import ShortsSequence from '../components/ShortsSequence'
+import Tabs from '../components/Tabs'
 import Testimonials from '../components/Testimonials'
 import { areas, introVideo, shorts, site, youtubeChannel } from '../config/site'
 import { home } from '../content'
@@ -27,6 +29,9 @@ const team = [
 ]
 
 export default function Home() {
+  // בטלפון רואים עיר אחת בכל פעם; במחשב שתיהן זו לצד זו
+  const [city, setCity] = useState(areas[0].name)
+
   return (
     <Layout title={home.metaTitle}>
       {/* סרטון ההיכרות לכל הרוחב; הרקע עולה לתוכו בקשת, ובראשה הפרח של הלוגו */}
@@ -67,11 +72,11 @@ export default function Home() {
       </section>
 
       {/* מה ההורה חווה, ולמה הוקמה גלילה (במקום "אודותינו") */}
-      <section id="about" className="overflow-hidden bg-sand px-5 py-12 md:py-24">
+      <section id="about" className="overflow-hidden bg-sand px-5 py-10 md:py-24">
         <span id="2" />
-        <div className="mx-auto grid max-w-[1100px] items-center gap-10 md:grid-cols-2 md:gap-14">
+        <div className="mx-auto grid max-w-[1100px] items-center gap-6 md:grid-cols-2 md:gap-14">
           <div className="text-center">
-            <h2 className="text-[36px] leading-tight font-extrabold text-ink md:text-[46px]">{parentSees.title}</h2>
+            <h2 className="text-[30px] leading-tight font-extrabold text-ink md:text-[46px]">{parentSees.title}</h2>
             <span className="divider mx-auto my-5" />
             <div className="mx-auto max-w-[480px] space-y-4">
               {parentSees.text.map((line) => (
@@ -80,23 +85,38 @@ export default function Home() {
               <p className="font-semibold">{parentSees.answer}</p>
             </div>
           </div>
+          <div className="max-md:mx-auto max-md:w-[250px]">
           <FlowerPhoto>
             <Img name="galila-walk-together.jpg" alt="ילדי הקבוצה הולכים יחד עם גלית לאור השקיעה, שניים מהם יד ביד. מצולמים מהגב" sizes="(min-width: 768px) 400px, 75vw" className="size-full object-cover object-top" />
           </FlowerPhoto>
+          </div>
         </div>
       </section>
 
       {/* השירותים שלנו */}
-      <section id="adven" className="px-5 py-12 md:py-24">
+      <section id="adven" className="px-5 py-10 md:py-24">
         <span id="3" />
         <div className="mx-auto flex max-w-[1100px] flex-col items-center">
           <h2 className="title text-center">הקבוצות שלנו</h2>
           <span className="divider my-5" />
           <p className="mb-10 max-w-[640px] text-center">מיומנויות חברתיות לילדים על הרצף, בקבוצות קטנות של עד 8 ילדים, לפי גיל.</p>
 
+          <div role="group" aria-label="בחירת עיר" className="mb-4 grid w-full grid-cols-2 gap-2 md:hidden">
+            {areas.map((area) => (
+              <button
+                key={area.name}
+                type="button"
+                aria-pressed={city === area.name}
+                onClick={() => setCity(area.name)}
+                className={`min-h-12 cursor-pointer rounded-full border px-3 text-[19px] font-semibold transition-colors ${city === area.name ? 'border-brand bg-brand' : 'border-brand-soft bg-white'}`}
+              >
+                {area.name}
+              </button>
+            ))}
+          </div>
           <div className="grid w-full gap-5 md:grid-cols-2 md:gap-8">
             {areas.map((area) => (
-              <article key={area.name} className="card overflow-hidden text-center">
+              <article key={area.name} className={`card overflow-hidden text-center ${city === area.name ? '' : 'max-md:hidden'}`}>
                 <h3 className={`py-6 text-[34px] leading-tight font-extrabold ${placeColor[area.name]}`}>{area.name}</h3>
                 <div className="p-5 pt-4 md:p-7 md:pt-5">
                   <p className="mt-1 text-ink/75">
@@ -139,26 +159,28 @@ export default function Home() {
         <h2 className="title text-center">{w['718463c'].text}</h2>
         <span className="divider mx-auto my-5" />
         <p className="mx-auto mb-8 max-w-[680px] text-center text-balance md:mb-12">אחת השאלות הראשונות היא פשוטה: מי יהיה שם עם הילד שלי? אז נכיר. את כל הקבוצות אנחנו מנחות יחד, אחת מהעולם הרגשי ואחת מעולם ניתוח ההתנהגות.</p>
-        <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+        <div className="grid grid-cols-2 items-start gap-3 md:items-stretch md:gap-6">
           {team.map((member) => (
-            <article key={member.name} className="card p-6 text-center md:p-8">
+            <article key={member.name} className="card p-3 pt-5 text-center md:p-8">
               <div className="mb-4 flex flex-col items-center gap-3">
-              <div className="size-[116px] shrink-0 overflow-hidden rounded-full bg-powder ring-4 ring-sky ring-offset-4 ring-offset-white md:size-[200px]">
+              <div className="size-[104px] shrink-0 overflow-hidden rounded-full bg-powder ring-4 ring-sky ring-offset-4 ring-offset-white md:size-[200px]">
                 <Img name={w[member.image].image} alt={w[member.name].text} sizes="200px" className="size-full object-cover object-top" />
               </div>
-              <h3 className="text-[28px] leading-tight md:text-[30px] font-semibold text-ink">
+              <h3 className="text-[20px] leading-tight md:text-[30px] font-semibold text-ink">
                 <a href={member.href} className="inline-flex min-h-11 items-center hover:text-brand-deep">{w[member.name].text}</a>
               </h3>
-              <p className="-mt-3 text-[20px] font-medium text-brand-deep">{site.phones.find((phone) => phone.name === w[member.name].text)?.role}</p>
+              <p className="-mt-3 text-[17px] font-medium md:text-[20px] text-brand-deep">{site.phones.find((phone) => phone.name === w[member.name].text)?.role}</p>
               </div>
-              <Rich html={w[member.text].html} />
+              <ReadMore about={w[member.name].text ?? ''}>
+                <Rich html={w[member.text].html} />
+              </ReadMore>
             </article>
           ))}
         </div>
-        <p className="mx-auto mt-10 max-w-[760px] text-center text-balance">
+        <p className="mx-auto mt-10 max-w-[760px] text-center text-balance max-md:hidden">
           אנחנו עובדות יחד כבר הרבה שנים, וקוראות אחת את השנייה. כל אחת מגיעה עם נקודת מבט שונה, והחיבור בינינו יוצר משהו באמצע, שהוא מאוד בריא לילד.
         </p>
-        <blockquote className="mx-auto mt-5 max-w-[820px] text-center text-[24px] leading-snug font-semibold text-balance text-brand-deep md:text-[30px]">
+        <blockquote className="mx-auto mt-7 max-w-[820px] text-center text-[21px] leading-snug font-semibold text-balance text-brand-deep md:text-[30px]">
           "ביחד ולחוד אנחנו אוהבות לרדת לפרטים הקטנים, לנתח תהליכים ארוכים וליצור משמעות בחיים של ילדים."
         </blockquote>
         <div className="mt-6 text-center">
@@ -170,7 +192,7 @@ export default function Home() {
       </section>
 
       {/* הורים ממליצים */}
-      <section className="px-5 py-12 md:py-24">
+      <section className="px-5 py-10 md:py-24">
         <span id="13" />
         <h2 className="title text-center">{w['3ec2969'].text}</h2>
         <span className="divider mx-auto mt-5 mb-8" />
@@ -184,13 +206,13 @@ export default function Home() {
       </section>
 
       {/* כל ההסברים על הקבוצה, ברובריקות */}
-      <section className="bg-sand px-5 py-12 md:py-24" aria-labelledby="group-title">
+      <section className="bg-sand px-5 py-10 md:py-24" aria-labelledby="group-title">
         <div className="mx-auto max-w-[1100px]">
         <span id="4" />
         <span id="5" />
         <h2 id="group-title" className="title text-center">הכול על הקבוצה</h2>
         <span className="divider mx-auto my-5" />
-        <ul className="mx-auto mb-10 grid max-w-[900px] gap-4 text-center text-[19px] leading-snug font-semibold md:mb-14 md:grid-cols-3 md:gap-8 md:text-[21px]">
+        <ul className="mx-auto mb-10 grid max-w-[900px] max-md:hidden gap-4 text-center text-[19px] leading-snug font-semibold md:mb-14 md:grid-cols-3 md:gap-8 md:text-[21px]">
           {['לכל ילד 2 עד 5 מטרות אישיות', 'אחרי המפגש: עדכון בקבוצת הוואטסאפ של ההורים', 'כל 4 חודשים בערך: דוח מפורט ומפגש עמיתים מקוון איתכם'].map((line) => (
             <li key={line} className="text-balance">
               {line}
@@ -203,10 +225,10 @@ export default function Home() {
       </section>
 
       {/* השאלון להורים */}
-      <section className="px-5 py-12 md:py-24" aria-labelledby="quiz-title">
-        <div className="relative mx-auto max-w-[1100px] overflow-hidden rounded-3xl bg-powder px-6 py-10 text-center md:px-12 md:py-16">
-          <QuizFlower lit={1} center="?" className="mx-auto mb-5 size-[104px] md:size-[128px]" />
-          <h2 id="quiz-title" className="title">{fitQuiz.title}</h2>
+      <section className="px-5 py-10 md:py-24" aria-labelledby="quiz-title">
+        <div className="relative mx-auto max-w-[1100px] overflow-hidden rounded-3xl bg-powder px-5 py-7 text-center md:px-12 md:py-16">
+          <QuizFlower lit={1} center="?" className="mx-auto mb-4 size-[72px] md:mb-5 md:size-[128px]" />
+          <h2 id="quiz-title" className="title max-md:text-[28px]">{fitQuiz.title}</h2>
           <p className="mx-auto mt-4 max-w-[620px]">{fitQuiz.lead}</p>
           <a href={fitQuiz.path} className="btn mt-6">
             לשאלון הקצר
@@ -214,42 +236,49 @@ export default function Home() {
         </div>
       </section>
 
-      {/* תובנות וטיפים מהשטח */}
-      <section id="tips" className="mx-auto max-w-[1100px] px-5 pb-12 md:pb-24" aria-labelledby="tips-title">
-        <div className="flex flex-col items-center">
-          <h2 id="tips-title" className="title text-center">
-            תובנות וטיפים מהשטח
-          </h2>
-          <span className="divider my-5" />
-          <p className="mb-6 max-w-[640px] text-center md:mb-10">סרטונים קצרים מערוץ היוטיוב של גלילה, עם כלים מעשיים להורים לילדים על הרצף.</p>
-
-          <ShortsSequence videos={shorts} />
-
-          <a href={youtubeChannel} target="_blank" rel="noopener noreferrer" className="btn-quiet mt-8 leading-snug">
-            לצפייה בכל הסרטונים והטיפים בערוץ היוטיוב שלנו
-          </a>
-        </div>
-      </section>
-
-      {/* שאלות נפוצות */}
-      <section id="faq" className="mx-auto max-w-[900px] px-5 pt-6 pb-20 md:pt-8 md:pb-36" aria-labelledby="faq-title">
-        <div className="flex flex-col items-center">
-          <h2 id="faq-title" className="title text-center max-md:text-[32px]">
-            שאלות נפוצות על הקבוצה החברתית לילדים על הרצף
-          </h2>
-          <span className="divider my-5" />
-          <p className="mb-6 text-center text-lg">ריכזנו כאן תשובות קצרות לשאלות נפוצות על הקבוצות.</p>
-        </div>
-        <div className="card p-5 md:p-8">
-          <div className="[&>div]:my-0 [&>div]:border-t-0">
-            <Blocks blocks={[{ type: 'faq', items: homeFaq.slice(0, 4) }]} />
-          </div>
-          <ReadMore about="שאלות נוספות">
-            <div className="[&>div]:my-0 [&>div]:border-t-0">
-              <Blocks blocks={[{ type: 'faq', items: homeFaq.slice(4) }]} />
-            </div>
-          </ReadMore>
-        </div>
+      {/* להורים: שאלות נפוצות וסרטוני טיפים, בלשוניות */}
+      <section className="mx-auto max-w-[1000px] px-5 pb-20 md:pb-36">
+        <span id="faq" />
+        <span id="tips" />
+        <Tabs
+          label="שאלות וטיפים להורים"
+          columns="grid-cols-2 mx-auto max-w-[620px]"
+          tabs={[
+            {
+              label: 'שאלות נפוצות',
+              hashes: ['faq'],
+              content: (
+                <>
+                  <h2 className="title mb-6 text-center max-md:text-[28px] md:text-[42px]">שאלות נפוצות על הקבוצה החברתית לילדים על הרצף</h2>
+                  <div className="card p-5 md:p-8">
+                    <div className="[&>div]:my-0 [&>div]:border-t-0">
+                      <Blocks blocks={[{ type: 'faq', items: homeFaq.slice(0, 4) }]} />
+                    </div>
+                    <ReadMore about="שאלות נוספות">
+                      <div className="[&>div]:my-0 [&>div]:border-t-0">
+                        <Blocks blocks={[{ type: 'faq', items: homeFaq.slice(4) }]} />
+                      </div>
+                    </ReadMore>
+                  </div>
+                </>
+              ),
+            },
+            {
+              label: 'סרטוני טיפים',
+              hashes: ['tips'],
+              content: (
+                <div className="flex flex-col items-center">
+                  <h2 className="title text-center max-md:text-[28px] md:text-[42px]">תובנות וטיפים מהשטח</h2>
+                  <p className="mt-3 mb-6 max-w-[640px] text-center md:mb-10">סרטונים קצרים מערוץ היוטיוב של גלילה, עם כלים מעשיים להורים לילדים על הרצף.</p>
+                  <ShortsSequence videos={shorts} />
+                  <a href={youtubeChannel} target="_blank" rel="noopener noreferrer" className="btn-quiet mt-8 leading-snug">
+                    לצפייה בכל הסרטונים והטיפים בערוץ היוטיוב שלנו
+                  </a>
+                </div>
+              ),
+            },
+          ]}
+        />
       </section>
 
       {/* איך מתחילים */}
