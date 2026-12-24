@@ -2,11 +2,12 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import { useLocation } from 'react-router'
 
 // רובריקות: רואים תוכן של אחת בכל פעם. כל התוכן נמצא תמיד ב-HTML, ולכן גוגל קורא את כולו.
+// startClosed: הכול סגור עד שלוחצים, ולחיצה נוספת על אותה רובריקה סוגרת אותה.
 // hashes: עוגנים (למשל "4" בקישור /#4) שפותחים את הרובריקה הזו.
 export type Tab = { label: string; hashes?: string[]; content: ReactNode }
 
-export default function Tabs({ tabs, label, columns = 'grid-cols-2 md:grid-cols-3 lg:grid-cols-6' }: { tabs: Tab[]; label: string; columns?: string }) {
-  const [active, setActive] = useState(0)
+export default function Tabs({ tabs, label, startClosed = false, columns = 'grid-cols-2 md:grid-cols-3 lg:grid-cols-6' }: { tabs: Tab[]; label: string; startClosed?: boolean; columns?: string }) {
+  const [active, setActive] = useState(startClosed ? -1 : 0)
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
   const id = useId()
   const { hash } = useLocation()
@@ -20,7 +21,7 @@ export default function Tabs({ tabs, label, columns = 'grid-cols-2 md:grid-cols-
   // מקלדת: חיצים עוברים בין הרובריקות (בעברית חץ שמאלה = הבאה)
   const onKeyDown = (event: KeyboardEvent) => {
     const last = tabs.length - 1
-    const next = { ArrowLeft: active === last ? 0 : active + 1, ArrowRight: active === 0 ? last : active - 1, Home: 0, End: last }[event.key]
+    const next = { ArrowLeft: active === last ? 0 : active + 1, ArrowRight: active <= 0 ? last : active - 1, Home: 0, End: last }[event.key]
     if (next === undefined) return
     event.preventDefault()
     setActive(next)
@@ -41,8 +42,8 @@ export default function Tabs({ tabs, label, columns = 'grid-cols-2 md:grid-cols-
             id={`${id}-tab-${i}`}
             aria-controls={`${id}-panel-${i}`}
             aria-selected={i === active}
-            tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
+            tabIndex={i === Math.max(active, 0) ? 0 : -1}
+            onClick={() => setActive(startClosed && i === active ? -1 : i)}
             className={`min-h-12 cursor-pointer rounded-full border px-3 py-2 text-[17px] leading-tight font-semibold transition-colors ${
               i === active ? 'border-brand bg-brand text-ink' : 'border-brand-soft bg-white text-ink hover:bg-powder'
             }`}

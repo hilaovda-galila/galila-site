@@ -219,7 +219,9 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <p className="mb-5 text-center max-md:hidden">בחרו מה מעניין אתכם:</p>
+        {/* התמונה קבועה מעל הרובריקות, גם כשהכול סגור וגם כשעוברים ביניהן (הלקוחה, 24.12.2026) */}
+        <Img name="IMG_20230822_182639.jpg" alt="הילה וגלית עומדות עם ארבעה ילדים מהקבוצה מול ציורים שתלו על הגדר, מצולמים מהגב" sizes="(min-width: 768px) 640px, 100vw" className="mx-auto mb-7 aspect-[16/10] w-full max-w-[640px] rounded-2xl bg-powder object-cover object-center" />
+        <p className="mb-5 text-center">בחרו מה מעניין אתכם:</p>
         <GroupTabs />
         </div>
       </section>

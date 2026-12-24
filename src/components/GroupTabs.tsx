@@ -1,6 +1,5 @@
 import { groupFormats, groupsTogether } from '../content/groups'
 import { goals, profile, withParents, workCycle, workStories } from '../content/homeStory'
-import Img from './Img'
 import ReadMore from './ReadMore'
 import Tabs from './Tabs'
 
@@ -12,12 +11,12 @@ export default function GroupTabs() {
   return (
     <Tabs
       label="הכול על הקבוצה"
+      startClosed
       tabs={[
         {
           label: 'איך נראה מפגש',
           content: (
-            <div className="grid gap-6 md:grid-cols-[1fr_1.5fr] md:gap-9">
-              <Img name="IMG_20230822_182639.jpg" alt="הילה וגלית עומדות עם ארבעה ילדים מהקבוצה מול ציורים שתלו על הגדר, מצולמים מהגב" sizes="(min-width: 768px) 400px, 100vw" className="aspect-[16/10] w-full rounded-2xl bg-powder object-cover object-center md:aspect-[4/5]" />
+            <div className="max-w-[760px]">
               <div>
                 <h3 className={heading}>איך נראה מפגש</h3>
                 {groupFormats.map((group, i) => (
