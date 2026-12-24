@@ -5,14 +5,9 @@
 // כלל (לבקשת הלקוחה, 21.12.2026): לא ממציאים. כל אפשרות וכל משפט נשענים על מה שגלילה עצמה סיפרה: תיאורי המקרה,
 // ההמלצות, הכתבות, סיכום דרך העבודה ותשובות הלקוחה. המקור כתוב בהערה ליד כל אפשרות.
 
-export const fitQuiz = {
-  path: '/האם-קבוצה-חברתית-מתאימה-לילד-שלי/',
-  // [הלקוחה] (21.12.2026): השם במקום "מה יעזור לילד שלכם למצוא חבר?"
-  title: 'האם הילד שלי מתאים לקבוצה חברתית?',
-  lead: 'שמונה שאלות קצרות על מה שאתם רואים בבית, בגן ובגינה. בסוף תקבלו כיוון ראשוני לחשיבה: אולי קבוצה חברתית, ואולי כדאי להתחיל ממקום אחר, ולמה.',
-  metaTitle: 'האם קבוצה חברתית מתאימה לילד שלי? שאלון להורים | גלילה',
-  description: 'שאלון קצר להורים לילדים על הרצף: האם הילד פנוי עכשיו לקבוצה חברתית, או שכדאי להתחיל ממקום אחר. בסוף כיוון ראשוני לחשיבה.',
-}
+import { firstQuestion, fitQuiz, QUESTION_COUNT } from './fitQuizMeta.ts'
+
+export { fitQuiz }
 
 export type QuestionId = 'age' | 'diagnosis' | 'peers' | 'withYou' | 'express' | 'frustration' | 'group' | 'pain'
 // לכל שאלה: מזהי התשובות שסומנו (בשאלות עם multi אפשר לסמן כמה)
@@ -33,16 +28,7 @@ const other: Option = { id: 'other', head: 'לא מצאתם?', label: 'משהו 
 // [פרופיל] = השאלות ששואלים על ילד חדש; [מטרות] = התנהגויות להגביר ולהפחית; [הלקוחה] = מה שהלקוחה אמרה;
 // [PDA] [חיבוק] [הורים] [אספרגר] = הכתבות בבלוג של גלילה
 export const questions: Question[] = [
-  {
-    id: 'age',
-    q: 'בן כמה הילד, או בת כמה הילדה?',
-    options: [
-      { id: 'young', label: 'פחות מ-4' },
-      { id: '4-6', label: '4–6' },
-      { id: '7-9', label: '7–9' },
-      { id: 'older', label: 'יותר מ-9' },
-    ],
-  },
+  firstQuestion,
   {
     id: 'diagnosis',
     q: 'האם הוא מאובחן על הרצף האוטיסטי?',
@@ -200,6 +186,8 @@ export const questions: Question[] = [
     ],
   },
 ]
+
+if (questions.length !== QUESTION_COUNT) throw new Error('fitQuizMeta.ts: QUESTION_COUNT לא תואם למספר השאלות')
 
 export type ResultId = 'group' | 'support' | 'connection' | 'talk' | 'young' | 'older' | 'diagnosis'
 const has = (a: Answers, q: QuestionId, ...ids: string[]) => ids.some((id) => a[q]?.includes(id))

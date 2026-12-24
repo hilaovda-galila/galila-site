@@ -3,6 +3,7 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import App from './App'
+import PageView, { preparePage } from './components/PageView'
 import { site } from './config/site'
 import './index.css'
 
@@ -10,14 +11,21 @@ const root = document.getElementById('root')!
 const app = (
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <App>
+        <PageView />
+      </App>
     </BrowserRouter>
   </StrictMode>
 )
 
 // עמודים שנוצרו מראש בזמן הבנייה כבר מכילים HTML (כולל 404.html)
-if (root.hasChildNodes()) hydrateRoot(root, app)
-else createRoot(root).render(app)
+const start = () => {
+  if (root.hasChildNodes()) hydrateRoot(root, app)
+  else createRoot(root).render(app)
+}
+// קודם יורד הקוד של העמוד הזה, ורק אז העמוד הופך לפעיל. עד אז רואים וקוראים את ה-HTML המוכן
+// (אם ההורדה נכשלה, העמוד נשאר קריא והקישורים בו עובדים כרגיל)
+preparePage(location.pathname).then(start, () => {})
 
 // סטטיסטיקת כניסות אנונימית של Vercel (בלי עוגיות ובלי פרטים מזהים): כמה מבקרים, אילו עמודים,
 // ומאיפה הגיעו – כולל הפניות מעוזרי בינה מלאכותית. אוספת נתונים רק באתר החי, ורק אחרי

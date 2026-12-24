@@ -10,7 +10,7 @@ import Testimonials from '../components/Testimonials'
 import { areas, introVideo, shorts, site, youtubeChannel } from '../config/site'
 import { home } from '../content'
 import { parentSees } from '../content/homeStory'
-import { fitQuiz } from '../content/fitQuiz'
+import { fitQuiz } from '../content/fitQuizMeta'
 import { testimonials } from '../content/testimonials'
 import { homeFaq } from '../content/homeFaq'
 

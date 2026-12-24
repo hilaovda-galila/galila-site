@@ -2,7 +2,8 @@ import { Rich } from '../components/Blocks'
 import { areas } from '../config/site'
 import Img from '../components/Img'
 import Layout from '../components/Layout'
-import { cases, type Block } from '../content'
+import type { Block } from '../content'
+import { cases } from '../content/cases'
 
 const CASES_CONTACT_INTRO = 'השאירו פרטים, ונחזור אליכם בשיחה טלפונית ללא עלות, כדי לתאם מפגש היכרות.'
 

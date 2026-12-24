@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import Img from '../components/Img'
 import Layout from '../components/Layout'
-import { posts } from '../content'
+import { posts } from '../content/posts'
 
 export const blogMeta = {
   title: 'בלוג להורים לילדים על הרצף: ידע וכלים מעשיים | גלילה',

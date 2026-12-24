@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { paths } from '../config/site'
-import { fitQuiz, questions } from '../content/fitQuiz'
+import { firstQuestion as first, fitQuiz, QUESTION_COUNT } from '../content/fitQuizMeta'
 import { FlowerMark } from './Flower'
 
 // השאלון שקופץ בכניסה לאתר (לבקשת הלקוחה, 21.12.2026): השאלה הראשונה כבר כאן, ולחיצה על גיל ממשיכה לשאלה השנייה
@@ -80,7 +80,6 @@ export default function QuizPopup() {
   }, [visible])
 
   if (!visible) return null
-  const first = questions[0]
 
   return (
     <div
@@ -95,7 +94,7 @@ export default function QuizPopup() {
       <p id="quiz-popup-title" className="px-8 text-[21px] max-[359px]:text-[18px] leading-tight font-extrabold text-brand-deep md:mt-2 md:px-2 md:text-[23px]">
         {fitQuiz.title}
       </p>
-      <p className="mt-1 text-base text-ink/75">שאלה 1 מתוך {questions.length}</p>
+      <p className="mt-1 text-base text-ink/75">שאלה 1 מתוך {QUESTION_COUNT}</p>
       <p id="quiz-popup-q" className="mt-1 leading-snug font-semibold">
         {first.q}
       </p>

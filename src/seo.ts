@@ -2,7 +2,8 @@
 // ועוזרי בינה מלאכותית קוראים ישירות. נכנס ל-HTML של כל עמוד בזמן הבנייה (scripts/prerender.mjs).
 import { imageSrc } from './components/Img'
 import { areas, paths, site, youtubeChannel } from './config/site'
-import { author, type Post } from './content'
+import type { Post } from './content'
+import { author } from './content/posts'
 import type { LandingPage } from './content/landing'
 
 const abs = (path?: string) => (path ? site.url + path : undefined)

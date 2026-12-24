@@ -4,14 +4,17 @@ import ComingSoon from './components/ComingSoon'
 import { imageSrc } from './components/Img'
 import { COURSES_OPEN, coursePath, courses } from './content/courses'
 import { paths, redirects, site } from './config/site'
-import { cases, home, posts } from './content'
+import { home } from './content'
+import { cases } from './content/cases'
+import { posts } from './content/posts'
+import { normalizePath } from './lib/path'
 import Blog, { blogMeta } from './pages/Blog'
 import Cases from './pages/Cases'
 import CoursePage from './pages/CoursePage'
 import Courses, { coursesMeta } from './pages/Courses'
 import Downloads, { downloadsMeta } from './pages/Downloads'
 import FitQuiz from './pages/FitQuiz'
-import { fitQuiz } from './content/fitQuiz'
+import { fitQuiz } from './content/fitQuizMeta'
 import Guides, { guidesMeta } from './pages/Guides'
 import MyCourses from './pages/MyCourses'
 import { homeFaq } from './content/homeFaq'
@@ -34,7 +37,7 @@ export type Page = {
   element: ReactElement
 }
 
-// כל עמודי האתר, בכתובות המקוריות שלהם
+// כל עמודי האתר, בכתובות המקוריות שלהם. הקובץ משמש רק בזמן הבנייה; מה שהדפדפן טוען לכל עמוד: pageLoaders.tsx
 export const pages: Page[] = [
   { path: '/', title: home.metaTitle, description: home.description, jsonLd: [organizationLd, faqLd(homeFaq)], element: <Home /> },
   { path: paths.blog, ...blogMeta, jsonLd: sectionLd({ type: 'Blog', name: 'בלוג להורים לילדים על הרצף', description: blogMeta.description, path: paths.blog, posts }), element: <Blog /> },
@@ -72,16 +75,6 @@ export const pages: Page[] = [
     element: <PostPage post={post} />,
   })),
 ]
-
-export function normalizePath(pathname: string) {
-  let path = pathname
-  try {
-    path = decodeURIComponent(pathname)
-  } catch {
-    // נתיב עם קידוד שגוי נשאר כמו שהוא
-  }
-  return path.endsWith('/') ? path : `${path}/`
-}
 
 export function resolve(pathname: string): ReactElement {
   const path = normalizePath(pathname)

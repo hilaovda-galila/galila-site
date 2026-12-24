@@ -8,13 +8,39 @@ const root = path.resolve(import.meta.dirname, '..')
 const dist = path.join(root, 'dist')
 const serverDir = path.join(root, 'dist-server')
 
-const { render, pageList, site, redirects } = await import(pathToFileURL(path.join(serverDir, 'entry-server.js')).href)
+const { render, pageList, site, redirects, missingLoaders, pageComponent } = await import(pathToFileURL(path.join(serverDir, 'entry-server.js')).href)
 // קובצי הגופן העברי נטענים מראש, יחד עם העמוד – כך הטקסט מוצג מיד ב-Rubik ולא "קופץ" כשהגופן מגיע
 const fontPreloads = (await readdir(path.join(dist, 'assets')))
   .filter((f) => /^(rubik-hebrew-[4568]00)-normal-.*\.woff2$/.test(f))
   .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`)
   .join('\n    ')
 const template = (await readFile(path.join(dist, 'index.html'), 'utf8')).replace('</head>', () => `  ${fontPreloads}\n  </head>`)
+
+const noLoader = await missingLoaders()
+if (noLoader.length) {
+  console.error(`src/pageLoaders.tsx: חסר או שגוי עבור ${noLoader.join(', ')}`)
+  process.exit(1)
+}
+
+// הקוד והתוכן של כל עמוד מתחילים לרדת יחד עם ה-HTML, ולא רק אחרי שהקובץ הראשי רץ
+const manifest = JSON.parse(await readFile(path.join(dist, '.vite', 'manifest.json'), 'utf8'))
+const entryFile = Object.values(manifest).find((item) => item.isEntry).file
+function chunkFiles(key, seen = new Set()) {
+  const item = manifest[key]
+  if (!item) throw new Error(`אין קובץ בנייה עבור ${key}`)
+  if (seen.has(item.file)) return seen
+  seen.add(item.file)
+  item.imports?.forEach((next) => chunkFiles(next, seen))
+  return seen
+}
+function pagePreloads(pagePath) {
+  const name = pageComponent(pagePath)
+  const keys = [name === 'ComingSoon' ? 'src/components/ComingSoon.tsx' : `src/pages/${name}.tsx`]
+  if (name === 'LandingPage') keys.push('src/content/landing.ts')
+  return [...new Set(keys.flatMap((key) => [...chunkFiles(key)]))]
+    .filter((file) => file !== entryFile)
+    .map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`)
+}
 
 const escape = (s = '') => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const absolute = (p) => site.url + encodeURI(p)
@@ -45,6 +71,7 @@ for (const page of pageList) {
     '<meta property="og:locale" content="he_IL" />',
     '<meta property="og:site_name" content="גלילה – קבוצות חברתיות" />',
     '<meta name="twitter:card" content="summary_large_image" />',
+    ...pagePreloads(page.path),
     page.private ? '<meta name="robots" content="noindex" />' : '',
     // נתונים מובנים: "<" מוחלף כדי שהטקסט לא יוכל לסגור את תגית הסקריפט
     ...(page.jsonLd ?? []).map((data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`),
@@ -145,5 +172,6 @@ await writeFile(
   '<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex"\n</IfModule>\n',
 )
 
+await rm(path.join(dist, '.vite'), { recursive: true, force: true })
 await rm(serverDir, { recursive: true, force: true })
 console.log(`Prerendered ${pageList.length} pages`)

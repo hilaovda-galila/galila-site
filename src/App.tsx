@@ -1,14 +1,12 @@
-import { useLocation } from 'react-router'
+import { Suspense, type ReactNode } from 'react'
 import QuizPopup from './components/QuizPopup'
-import { resolve } from './routes'
 
-export default function App() {
-  const { pathname } = useLocation()
+export default function App({ children }: { children: ReactNode }) {
   return (
     <>
       {/* לפני העמוד: כדי שגם מי שגולש במקלדת יגיע לחלונית מיד */}
       <QuizPopup />
-      {resolve(pathname)}
+      <Suspense>{children}</Suspense>
     </>
   )
 }

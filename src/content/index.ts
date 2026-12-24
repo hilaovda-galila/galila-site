@@ -1,8 +1,6 @@
 // התוכן המקורי של האתר, כפי שחולץ מהארכיון. גיבוי קריא נמצא ב-content-archive/*.md
-import authorJson from './author.json'
-import casesJson from './cases.json'
+// הכתבות (posts.ts) ותיאורי המקרה (cases.ts) בקבצים נפרדים, כדי שעמוד הבית לא יוריד אותם לטלפון.
 import homeJson from './home.json'
-import postsJson from './posts.json'
 
 export type Block = {
   id?: string
@@ -31,9 +29,6 @@ export type Post = {
 
 export type Testimonial = { text: string; name: string; title: string; image: string }
 
-export const posts = postsJson as Post[]
-export const author = authorJson as { name: string; bio: string; image: string }
-export const cases = casesJson as { metaTitle: string; description: string; blocks: Block[] }
 export const home = homeJson as unknown as {
   metaTitle: string
   description: string

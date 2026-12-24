@@ -4,8 +4,9 @@ import Img from '../components/Img'
 import Layout from '../components/Layout'
 import { FacebookIcon, InstagramIcon, MailIcon, UsersIcon } from '../components/icons'
 import { areas, paths, site } from '../config/site'
-import { author, posts, type Post } from '../content'
-import { fitQuiz } from '../content/fitQuiz'
+import type { Post } from '../content'
+import { fitQuiz } from '../content/fitQuizMeta'
+import { author, posts } from '../content/posts'
 
 const POST_CONTACT_INTRO = 'השאירו פרטים, ונחזור אליכם בשיחה טלפונית ללא עלות, כדי לתאם מפגש היכרות.'
 
