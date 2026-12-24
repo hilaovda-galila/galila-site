@@ -9,10 +9,8 @@ import { FlowerMark } from './Flower'
 // וגוגל מוריד בדירוג אתרים שחלון קופץ מסתיר בהם את התוכן בטלפון.
 const KEY = 'galila-quiz-popup'
 const DAYS = 30
-const DELAY = 2500
-// בטלפון החלונית מכסה חצי מסך, ולכן היא מחכה עד שההורה גולל מתחת לפתיח (הלקוחה, 24.12.2026: בכניסה רואים את כל הפתיח)
-const PHONE = '(max-width: 767px)'
-const pastOpening = () => !window.matchMedia(PHONE).matches || window.scrollY > window.innerHeight * 0.6
+// חמש שניות אחרי הכניסה, גם בטלפון וגם במחשב (הלקוחה, 24.12.2026)
+const DELAY = 5000
 // עמודים שבהם ההורה כבר באמצע פעולה אחרת
 const quiet: string[] = [fitQuiz.path, paths.downloads, paths.guides, paths.courses, paths.myCourses]
 
@@ -65,7 +63,7 @@ export default function QuizPopup() {
     const show = () => {
       // לא קופצים באמצע מילוי טופס
       if (document.activeElement?.matches('input, textarea, select')) timer = window.setTimeout(show, DELAY)
-      else if (pastOpening() && !atForm()) {
+      else if (!atForm()) {
         window.removeEventListener('scroll', onScroll)
         setOpen(true)
       }
