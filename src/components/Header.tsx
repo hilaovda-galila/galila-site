@@ -30,7 +30,7 @@ export default function Header() {
         <Link to="/" aria-label={`${site.name}, קבוצות חברתיות – לעמוד הבית`} className="flex shrink-0 items-center gap-1.5 md:gap-2.5">
           {/* הלוגו לרוחב: הפרח, ולידו השם בגודל שאפשר לקרוא */}
           <FlowerMark className="size-[44px] max-[359px]:size-[34px] md:size-[64px]" />
-          <BrandName className="w-[76px] max-[359px]:w-[62px] md:w-[104px]" textClass="mt-0.5 text-[12px] max-[359px]:text-[10px] md:text-[16px]" />
+          <BrandName className="w-[76px] max-[359px]:w-[62px] md:w-[104px]" textClass="mt-0.5 text-[10px] max-[359px]:text-[8.5px] md:text-[13.5px]" />
         </Link>
 
         {/* קישורים נקיים: שורה אחת במסך רחב, 4 בשורה במסך בינוני */}
