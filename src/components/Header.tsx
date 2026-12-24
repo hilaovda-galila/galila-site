@@ -26,11 +26,14 @@ export default function Header() {
 
   return (
     <header id="1" className="relative z-10 border-b-2 border-white/25 bg-cream">
-      <div className="mx-auto flex max-w-site items-center justify-between gap-2 px-3 py-2 md:gap-3">
-        <Link to="/" aria-label={`${site.name}, קבוצות חברתיות – לעמוד הבית`} className="flex shrink-0 items-center gap-1.5 md:gap-2.5">
+      {/* בטלפון (הלקוחה, 24.12.2026): התפריט מימין, הפרח לבדו באמצע ומוביל לעמוד הבית, "ליצירת קשר" משמאל */}
+      <div className="mx-auto flex max-md:grid max-md:grid-cols-[1fr_auto_1fr] max-w-site items-center justify-between gap-2 px-3 py-2 md:gap-3">
+        <Link to="/" aria-label={`${site.name}, קבוצות חברתיות – לעמוד הבית`} className="flex shrink-0 items-center max-md:order-2 md:gap-2.5">
           {/* הלוגו לרוחב: הפרח, ולידו השם בגודל שאפשר לקרוא */}
-          <FlowerMark className="size-[44px] max-[359px]:size-[34px] md:size-[64px]" />
-          <BrandName className="w-[76px] max-[359px]:w-[62px] md:w-[104px]" textClass="mt-0.5 text-[10px] max-[359px]:text-[8.5px] md:text-[13.5px]" />
+          <FlowerMark className="size-[48px] md:size-[64px]" />
+          <span className="max-md:hidden">
+            <BrandName className="w-[104px]" textClass="mt-0.5 text-[13.5px]" />
+          </span>
         </Link>
 
         {/* קישורים נקיים: שורה אחת במסך רחב, 4 בשורה במסך בינוני */}
@@ -42,7 +45,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="flex size-11 items-center justify-center ms-auto rounded-full bg-powder text-ink transition-colors hover:bg-brand-soft lg:hidden"
+          className="flex size-11 items-center justify-center max-md:order-1 md:ms-auto rounded-full bg-powder text-ink transition-colors hover:bg-brand-soft lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? 'סגירת תפריט' : 'פתיחת תפריט'}
@@ -60,7 +63,7 @@ export default function Header() {
             event.preventDefault()
             form.scrollIntoView()
           }}
-          className="btn inline-flex min-h-11 shrink-0 items-center px-3 py-2 text-base font-extrabold md:px-6">
+          className="btn inline-flex min-h-11 shrink-0 max-md:order-3 max-md:justify-self-end items-center px-3 py-2 text-base font-extrabold md:px-6">
           ליצירת קשר
         </a>
       </div>

@@ -37,12 +37,12 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
               <div key={key} className="my-5 border-t border-ink/15">
                 {block.items?.map((item) => (
                   <details key={item.q} className="group border-b border-ink/15">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-medium marker:hidden">
+                    <summary className="flex cursor-pointer list-none items-center gap-4 py-4 max-md:gap-3 md:justify-between text-lg font-medium marker:hidden">
                       {item.q}
-                      <span className="text-2xl leading-none text-brand group-open:hidden" aria-hidden="true">
+                      <span className="w-4 shrink-0 text-center text-2xl leading-none text-brand group-open:hidden max-md:order-first" aria-hidden="true">
                         +
                       </span>
-                      <span className="hidden text-2xl leading-none text-brand group-open:inline" aria-hidden="true">
+                      <span className="hidden w-4 shrink-0 text-center text-2xl leading-none text-brand group-open:inline max-md:order-first" aria-hidden="true">
                         −
                       </span>
                     </summary>

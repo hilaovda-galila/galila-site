@@ -74,12 +74,13 @@ export default function Layout({ title, children, contactIntro, contactArea, con
       <main id="main">{children}</main>
       {contact && <Contact intro={contactIntro} defaultArea={contactArea} />}
 
+      {/* בטלפון נשארת רק שורת הזכויות: הלקוחה ביקשה להוריד את השאר, כי הוא חוזר על מה שכבר בעמוד (24.12.2026) */}
       {/* פוטר: הקבוצות בכל עיר (שם, כתובת, יום) וקישורים לעמודים המרכזיים – עוזר גם לגוגל להבין את מבנה האתר */}
-      <footer className="bg-brand px-5 pt-10 pb-24 text-ink md:pb-10">
-        <div className="mb-8">
+      <footer className="bg-brand px-5 py-3 text-ink md:py-10">
+        <div className="mb-8 max-md:hidden">
           <BrandName className="w-[150px]" textClass="mt-1 text-[19px]" />
         </div>
-        <div className="mx-auto grid max-w-[1100px] gap-8 text-center md:grid-cols-3 md:text-start [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline-offset-2 [&_a:hover]:underline">
+        <div className="mx-auto grid max-w-[1100px] gap-8 text-center max-md:hidden md:grid-cols-3 md:text-start [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline-offset-2 [&_a:hover]:underline">
           <div>
             <p className="text-lg font-extrabold">הקבוצות שלנו</p>
             <ul className="mt-1 space-y-3">
@@ -123,7 +124,7 @@ export default function Layout({ title, children, contactIntro, contactArea, con
             </ul>
           </div>
         </div>
-        <p className="mt-8 text-center text-sm">© {new Date().getFullYear()} {site.name} – קבוצות חברתיות. כל הזכויות שמורות.</p>
+        <p className="text-center text-sm max-md:ps-0 max-md:pe-16 md:mt-8">© {new Date().getFullYear()} {site.name} – קבוצות חברתיות. כל הזכויות שמורות.</p>
       </footer>
 
       <a
