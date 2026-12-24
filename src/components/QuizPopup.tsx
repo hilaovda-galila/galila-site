@@ -10,6 +10,9 @@ import { FlowerMark } from './Flower'
 const KEY = 'galila-quiz-popup'
 const DAYS = 30
 const DELAY = 2500
+// בטלפון החלונית מכסה חצי מסך, ולכן היא מחכה עד שההורה גולל מתחת לפתיח (הלקוחה, 24.12.2026: בכניסה רואים את כל הפתיח)
+const PHONE = '(max-width: 767px)'
+const pastOpening = () => !window.matchMedia(PHONE).matches || window.scrollY > window.innerHeight * 0.6
 // עמודים שבהם ההורה כבר באמצע פעולה אחרת
 const quiet: string[] = [fitQuiz.path, paths.downloads, paths.guides, paths.courses, paths.myCourses]
 
@@ -58,8 +61,19 @@ export default function QuizPopup() {
       if (document.activeElement?.matches('input, textarea, select')) timer = window.setTimeout(show, DELAY)
       else setOpen(true)
     }
-    timer = window.setTimeout(show, DELAY)
-    return () => clearTimeout(timer)
+    const onScroll = () => {
+      if (!pastOpening()) return
+      window.removeEventListener('scroll', onScroll)
+      show()
+    }
+    timer = window.setTimeout(() => {
+      if (pastOpening()) show()
+      else window.addEventListener('scroll', onScroll, { passive: true })
+    }, DELAY)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [closed, here])
 
   const close = () => {

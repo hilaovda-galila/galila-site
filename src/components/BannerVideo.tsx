@@ -92,7 +92,7 @@ export default function BannerVideo({ id, title }: { id: string; title: string }
   }
 
   return (
-    <div className="relative aspect-[16/10] overflow-hidden bg-sand md:aspect-[16/7] lg:aspect-[16/4.5]">
+    <div className="relative aspect-[16/7.5] overflow-hidden bg-sand md:aspect-[16/7] lg:aspect-[16/4.5]">
       {/* תמונת הפתיחה נשמרת באתר עצמו (scripts/banner-thumbnail.mjs) ונטענת בעדיפות גבוהה, כי היא התוכן הראשון שרואים */}
       <img
         src="/images/banner/intro-video-1280.jpg"

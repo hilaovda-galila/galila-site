@@ -34,26 +34,26 @@ export default function Home() {
         <BannerVideo id={introVideo.id} title={introVideo.title} />
         <Arch className="-bottom-px h-[58px] w-[300px] text-cream lg:h-[110px] lg:w-[58%]" />
         <div className="pointer-events-none absolute -bottom-[14px] left-1/2 -translate-x-1/2 lg:bottom-[6px]">
-          <FlowerMark className="size-[84px] lg:size-[124px]" />
+          <FlowerMark className="size-[72px] md:size-[84px] lg:size-[124px]" />
         </div>
       </section>
 
-      {/* פתיח: למי אנחנו ומה הצעד הבא */}
-      <section className="mx-auto max-w-[1000px] px-5 pt-5 pb-12 text-center md:pb-24 lg:pt-1">
-        <BrandName className="w-[170px] md:w-[210px]" textClass="mt-1 text-[22px] md:text-[26px]" />
-        <h1 className="mt-5">
-          <span className="block text-[32px] leading-[1.14] font-extrabold md:text-[48px]">{w['4d9b430'].text}</span>
+      {/* פתיח: למי אנחנו ומה הצעד הבא. בטלפון הכול עד "קשרי חברות אמיתיים" נכנס במסך הראשון (הלקוחה, 24.12.2026) */}
+      <section className="mx-auto max-w-[1000px] px-5 pt-4 pb-12 text-center md:pt-5 md:pb-24 lg:pt-1">
+        <BrandName className="w-[132px] md:w-[210px]" textClass="mt-1 text-[18px] md:text-[26px]" />
+        <h1 className="mt-3 md:mt-5">
+          <span className="block text-[25px] leading-[1.18] font-extrabold md:text-[48px] md:leading-[1.14]">{w['4d9b430'].text}</span>
           <span className="sr-only"> – </span>
-          <span className="mt-3 block text-[21px] leading-snug font-medium text-brand-deep md:text-[28px]">{w['c7af937'].text}</span>
+          <span className="mt-2 block text-[18px] leading-snug md:mt-3 font-medium text-brand-deep md:text-[28px]">{w['c7af937'].text}</span>
         </h1>
-        <p className="mx-auto mt-4 max-w-[640px] md:text-[21px]">{w['20fdeab'].html?.replace(/<[^>]+>|🌈/g, '').trim()}.</p>
+        <p className="mx-auto mt-2 max-w-[640px] text-balance max-md:leading-snug md:mt-4 md:text-[21px]">{w['20fdeab'].html?.replace(/<[^>]+>|🌈/g, '').trim()}.</p>
         {/* בלי קישור לשאלון כאן (הלקוחה, 21.12.2026: הפתיח עמוס מדי). הוא קופץ בכניסה ויש לו מקטע בהמשך */}
-        <div className="mt-6">
+        <div className="mt-4 md:mt-6">
           <a href="#contact" className="btn px-9 py-4 md:text-[19px]">
             {CTA}
           </a>
         </div>
-        <p className="mt-5 text-base">
+        <p className="mt-3 text-base md:mt-5">
           <span className="max-md:block">מעדיפים להתקשר?</span>{' '}
           {site.phones.map((phone, i) => (
             <span key={phone.href}>
