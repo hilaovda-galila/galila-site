@@ -24,6 +24,7 @@ import LandingPage from './pages/LandingPage'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import PostPage from './pages/PostPage'
+import Privacy, { privacyMeta } from './pages/Privacy'
 
 export type Page = {
   path: string
@@ -50,6 +51,7 @@ export const pages: Page[] = [
   { path: paths.downloads, ...downloadsMeta, private: !site.leadsEndpoint, jsonLd: sectionLd({ type: 'WebPage', name: 'חומרים להורדה בחינם', description: downloadsMeta.description, path: paths.downloads }), element: <Downloads /> },
   // השאלון להורים: האם הילד פנוי לקבוצה חברתית
   { path: fitQuiz.path, title: fitQuiz.metaTitle, description: fitQuiz.description, jsonLd: sectionLd({ type: 'WebPage', name: fitQuiz.title, description: fitQuiz.description, path: fitQuiz.path }), element: <FitQuiz /> },
+  { path: paths.privacy, ...privacyMeta, element: <Privacy /> },
   // קורסים מקוונים – עד שיהיו מוכנים: "בקרוב" וטופס לעדכונים, מחוץ לגוגל
   { path: paths.guides, ...guidesMeta, private: true, element: <Guides /> },
   // עמוד לכל קורס – רק בתצוגה המקדימה של הקורסים (npm run dev:courses)

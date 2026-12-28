@@ -41,6 +41,10 @@ const loaders: Record<string, Loader> = {
     const { default: Guides } = await import('./pages/Guides')
     return <Guides />
   },
+  [paths.privacy]: async () => {
+    const { default: Privacy } = await import('./pages/Privacy')
+    return <Privacy />
+  },
   [paths.courses]: COURSES_OPEN
     ? async () => {
         const { default: Courses } = await import('./pages/Courses')

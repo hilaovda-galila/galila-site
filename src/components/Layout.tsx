@@ -124,7 +124,7 @@ export default function Layout({ title, children, contactIntro, contactArea, con
             </ul>
           </div>
         </div>
-        <p className="text-center text-sm max-md:ps-0 max-md:pe-16 md:mt-8">© {new Date().getFullYear()} {site.name} – קבוצות חברתיות. כל הזכויות שמורות.</p>
+        <p className="text-center text-sm max-md:ps-0 max-md:pe-16 md:mt-8">© {new Date().getFullYear()} {site.name} – קבוצות חברתיות. כל הזכויות שמורות. <Link to={paths.privacy} className="whitespace-nowrap underline underline-offset-2">מדיניות פרטיות</Link></p>
       </footer>
 
       <a

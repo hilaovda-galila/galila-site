@@ -11,7 +11,7 @@ const KEY = 'galila-quiz-popup'
 // חמש שניות אחרי הכניסה, גם בטלפון וגם במחשב (הלקוחה, 24.12.2026)
 const DELAY = 5000
 // עמודים שבהם ההורה כבר באמצע פעולה אחרת
-const quiet: string[] = [fitQuiz.path, paths.downloads, paths.guides, paths.courses, paths.myCourses]
+const quiet: string[] = [fitQuiz.path, paths.downloads, paths.guides, paths.courses, paths.myCourses, paths.privacy]
 
 // מי שהגיע לטופס יצירת הקשר לא צריך שאלון מעליו
 function atForm() {
