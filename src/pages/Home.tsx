@@ -158,27 +158,26 @@ export default function Home() {
         <span id="6" />
         <h2 className="title text-center">{w['718463c'].text}</h2>
         <span className="divider mx-auto my-5" />
-        <p className="mx-auto mb-8 max-w-[680px] text-center text-balance md:mb-12">אחת השאלות הראשונות היא פשוטה: מי יהיה שם עם הילד שלי? אז נכיר. את כל הקבוצות אנחנו מנחות יחד, אחת מהעולם הרגשי ואחת מעולם ניתוח ההתנהגות.</p>
-        <div className="grid grid-cols-2 items-start gap-3 max-md:has-[[aria-expanded=true]]:grid-cols-1 md:items-stretch md:gap-6">
+        <p className="mx-auto mb-8 max-w-[680px] text-center text-balance md:mb-12">מי יהיה שם עם הילד שלי? את כל הקבוצות אנחנו מנחות יחד: הילה, מטפלת רגשית באומנויות (M.A) עם התמחות בחינוך מיוחד, וגלית, מנתחת התנהגות (M.A) שמדריכה מנתחות התנהגות בגני תקשורת. שתינו מביאות לקבוצה ניסיון בעבודה עם ילדים על הרצף בגני תקשורת.</p>
+        <div className="grid gap-4 md:grid-cols-2 md:gap-6">
           {team.map((member) => (
-            <article key={member.name} className="card p-3 pt-5 text-center md:p-8">
+            <article key={member.name} className="card p-5 text-center md:p-8">
               <div className="mb-4 flex flex-col items-center gap-3">
               <div className="size-[104px] shrink-0 overflow-hidden rounded-full bg-powder ring-4 ring-sky ring-offset-4 ring-offset-white md:size-[200px]">
                 <Img name={w[member.image].image} alt={w[member.name].text} sizes="200px" className="size-full object-cover object-top" />
               </div>
-              <h3 className="text-[20px] leading-tight md:text-[30px] font-semibold text-ink">
+              <h3 className="text-[24px] leading-tight md:text-[30px] font-semibold text-ink">
                 <a href={member.href} className="inline-flex min-h-11 items-center hover:text-brand-deep">{w[member.name].text}</a>
               </h3>
               <p className="-mt-3 text-[17px] font-medium md:text-[20px] text-brand-deep">{site.phones.find((phone) => phone.name === w[member.name].text)?.role}</p>
               </div>
-              <ReadMore about={w[member.name].text ?? ''}>
-                <Rich html={w[member.text].html} />
-              </ReadMore>
+              {/* ההשכלה והניסיון תמיד גלויים, גם בטלפון (הלקוחה, 29.12.2026) */}
+              <Rich html={w[member.text].html} />
             </article>
           ))}
         </div>
         <p className="mx-auto mt-7 max-w-[760px] text-center text-balance md:mt-10">
-          אנחנו עובדות יחד כבר הרבה שנים, וקוראות אחת את השנייה. כל אחת מגיעה עם נקודת מבט שונה, והחיבור בינינו יוצר משהו באמצע, שהוא מאוד בריא לילד.
+          אנחנו עובדות יחד כבר כ-9 שנים, ומספיק לנו מבט כדי להבין אחת את השנייה. כל אחת מביאה נקודת מבט מקצועית משלה, והחיבור ביניהן יוצר גישה שלמה ומאוזנת, שמותאמת לכל ילד.
         </p>
         <blockquote className="mx-auto mt-5 max-md:hidden max-w-[820px] text-center text-[21px] leading-snug font-semibold text-balance text-brand-deep md:text-[30px]">
           "ביחד ולחוד אנחנו אוהבות לרדת לפרטים הקטנים, לנתח תהליכים ארוכים וליצור משמעות בחיים של ילדים."
